@@ -2229,9 +2229,8 @@ Standard scale.
 
 **Image needs to be inserted**
 
-## Practical Work in R
 
-In the theory part above, we learned the concepts. Now we do the same things in R: first descriptive statistics and plots, then regression, and at the end the normal distribution and the CLT.
+## Practical Work in R
 
 ### Loading Data Sets and Libraries
 
