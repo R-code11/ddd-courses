@@ -1,33 +1,2239 @@
----
-title: "Computational Statistics: Class Notes"
-subtitle: "R notes on data cleaning, plots, EDA and regression"
-author: "Ramesh Beniwal"
-date: today
-format:
-  html:
-    toc: true
-    toc-depth: 3
-    toc-location: left
-    code-copy: true
-  typst:
-    toc: true
-editor: visual
-execute:
-  warning: false
-  message: false
-  error: true     # if one chunk fails, the page still renders and shows the error
----
+## Computational Statistics
 
-```{r}
-#| label: setup-folders
-#| include: false
-# The regression chunks save results into a folder called "Results".
-dir.create("Results", showWarnings = FALSE)
-```
+- **Simulation:** A technique with the help of which we can generate more data (more data = more precision).
+- **Sampling Distributions:** Important and new in this course.
+- Basic Regression Models.
+- Foundations of Inference.
+- CLT (Central Limit Theorem).
+- EDA and Data Visualization.
 
-These notes follow the Computational Statistics class in R. They start with loading and cleaning data, then move to exploratory analysis and plots, and finish with regression.
+## Descriptive Statistics
 
-## Loading datasets and library
+### Measures of Central Tendency
+
+- To check the direction of the data structure, which means checking the average of the data.
+- Different methods are used to pull the data towards a point.
+
+### Measures of Dispersion
+
+- To check or measure the spread of the data (pushing back).
+
+**Variance:**
+
+- The spread of the data is measured through variance.
+
+Example 1: 1, 3, 5, 7, 8
+
+- There is a difference between the data points and the central value.
+
+Example 2: 7, 7, 7, 7
+
+- Zero variance because there is no distance between the data points.
+- Outliers lead to an increase in variance.
+
+Example: 1, 3, 7, 8, 100
+
+Here, 100 is an outlier.
+
+### Mean
+
+$$
+\bar{x}=\frac{\sum x_i}{n}
+$$
+
+Where:
+
+- $x_i$ = Data
+- $n$ = Number of observations
+
+### Median
+
+- Arrange the data in ascending order.
+- It depends on the number of observations.
+
+For an odd number of observations:
+
+$$
+\frac{n+1}{2}
+$$
+
+For an even number of observations:
+
+$$
+\text{Median}= \frac{\left(\frac n2\right)+\left(\frac n2+1\right)}{2}
+$$
+
+### Mode
+
+- Mode is the value that occurs the maximum number of times.
+- In one dataset, there can be more than one mode.
+- If there are two modes, it is called a **Bimodal Mode**.
+
+### Grouped Data
+
+**Range:**
+
+- Range is used for the comparison of data (by range).
+
+| Marks | Frequency |
+|-------|-----------|
+| 10–20 | 2         |
+| 20–30 | 1         |
+| 30–40 | 3         |
+
+- Frequency represents the number of times the data is represented.
+
+- This is the data.
+
+- We only know the range, not the exact numbers, in the case of grouped data.
+
+- Where is the central data hidden within the range of the dataset? (Middle class)
+
+**Cumulative Frequency**
+
+- Sum of all the observation frequencies.
+- It gives the total data points.
+
+$$
+\sum f=N
+$$
+
+Where:
+
+- $N$ = Total number of observations.
+
+- $cf$ = Cumulative frequency.
+
+- Divide $N$ by 2.
+
+- The number obtained after dividing is used to check the cumulative frequency and identify which frequency includes this value to find the median class.
+
+**Median Formula:**
+
+$$
+Median=L+\left(\frac{N/2-cf}{f}\right)\times h
+$$
+
+Where:
+
+- $L$ = Lower limit of the median class.
+
+- $cf$ = Cumulative frequency before the median class.
+
+- $f$ = Frequency of the median class.
+
+- $h$ = Size of the class interval.
+
+- For mode, look at the frequency ($f$) to identify the modal class.
+
+- For median, look at the cumulative frequency.
+
+**Mode Formula:**
+
+$$
+Mode=L+\left(\frac{f_1-f_0}{2f_1-f_0-f_2}\right)\times h
+$$
+
+Where:
+
+- $L$ = Lower limit of the modal class.
+- $f_1$ = Modal class frequency.
+- $f_0$ = Frequency of the class before the modal class.
+- $f_2$ = Frequency of the class after the modal class.
+- $h$ = Class interval size.
+
+### Variance
+
+- Because of outliers, the data has more variance.
+- It measures, on average, how far the data is in both directions (right and left) from any central tendency (mostly the mean).
+- We find the central point (mostly the mean).
+
+$$
+\frac{\sum(x_i-\bar{x})^2}{n}
+$$
+
+- Variance is the average of the squared deviations.
+
+**Mean Deviation:**
+
+$$
+(x_i-\bar{x})
+$$
+
+- The average of the deviations is always zero.
+
+$$
+\sum(x_i-\bar{x})=0
+$$
+
+- So, we add one more column:
+
+$$
+(x_i-\bar{x})^2
+$$
+
+- Instead of creating $(x_i-\bar{x})$, we can create the modulus:
+
+$$
+|x_i-\bar{x}|
+$$
+
+Example:
+
+$$
+|-5|=+5
+$$
+
+- There will be a difference between $(x_i-\bar{x})$ and the absolute value.
+- Outliers are given high importance in this calculation.
+
+## Types of Variables
+
+### Numerical
+
+**Discrete**
+
+- Magnitude matters here.
+- Example: 21 is more than 20.
+- There are no points in between, or the values are separate.
+- Example: Age cannot be 1.5 if we consider only completed years. We have to include months.
+
+**Continuous**
+
+- Magnitude matters.
+- It can be measured in points or decimal values.
+
+### Categorical
+
+**Ordinal**
+
+- In categorical variables, magnitude does not matter.
+- Ordinal categories have an order.
+- Example: Good, Normal, Bad.
+- Order matters.
+
+**Nominal**
+
+- Example: State (region).
+- Order does not matter.
+
+### Coding Categorical Variables
+
+- We should assign some numbers to categorical variables because computers do not understand characters.
+
+Example:
+
+- North – 1
+- South – 2
+- East – 3
+- West – 4
+
+But the mean does not make any sense here.
+
+**Summary Statistics:**
+
+- Categorical statistics do not matter in this case.
+
+- For this, we need to create a binary variable for each category (0 and 1) and calculate a separate central tendency for each one.
+
+- If we have only two categories (Rural and Urban), this is a binary variable.
+
+**Dummy Variable:**
+
+- For this dummy variable, if we have 1 as Rural and 0 as Urban, the variable name can only be Rural, not Urban, because Urban is coded as 0.
+- If the mean comes to 0.6, it means that 60% of the population comes under Rural.
+
+**Proportion (not mean, in the case of binary variables):**
+
+Example:
+
+$$
+0.62\ \text{Rural}
+$$
+
+This means 62% of the population comes under Rural.
+
+- Proportion is the part of the full sample, showing how much of the sample is represented as a percentage.
+
+### Format of Summary Statistics
+
+Example:
+
+| Variable | Mean | SD      | Min | Max |
+|----------|------|---------|-----|-----|
+| Age      | 0.2  | 0.4     | 0   | 19  |
+| Religion | –    | (Blank) | –   | –   |
+| Central  | 0.8  | 0.4     | 0   | 1   |
+| South    | 0.2  | 0.1     | 0   | 1   |
+
+### How to Explain the Summary Statistics Table and Mostly Categorical Variables
+
+Example:
+
+- Out of a 100% sample, 30% come from the North, 60% from the South, and 10% from the West.
+
+$$
+North+South+West=100\%
+$$
+
+## Relationship Between Two Variables
+
+### Analysing the Relationship Between Two Variables
+
+We use different methods:
+
+- Type of association (+, – or independent).
+
+Example:
+
+- More hours of study lead to better grades. These are related variables.
+
+There are two types of relationships:
+
+**1. Association**
+
+- A simple relationship.
+- If one variable is moving upwards, what happens to the other variable?
+- It is not specific about the magnitude of the movement.
+- If one variable is moving, the other variable is also moving.
+- We do not know which one is the dependent variable.
+
+**To identify association:**
+
+1.  Firstly, plot a scatter plot for association.
+2.  Plot the data on the graph.
+
+**Image needs to be inserted**
+
+Types of association:
+
+- **Positive Association:** Both variables move in the same direction.
+- **Negative Association:** One variable increases while the other decreases.
+- **Independent:** There is no clear relationship between the variables.
+
+**2. Causation**
+
+Example:
+
+- One year of additional education leads to a certain amount of change in income.
+
+- Here, we talk about the magnitude of the change.
+
+- Does education alone lead to a change in income?
+
+- If not, other factors may also decide the ability.
+
+**Association and Causation are not the same.**
+
+- Association shows whether variables move together.
+- Causation explains whether a change in one variable leads to a change in another variable.
+
+**To understand association:**
+
+1.  Sign (+, –, 0).
+2.  Magnitude (stronger or weaker).
+
+Magnitude is measured by the correlation coefficient.
+
+### To Check the Magnitude of the Association
+
+- We need the correlation coefficient.
+
+Example:
+
+| Income | Education |
+|--------|-----------|
+| 20     | 5         |
+| 30     | 6         |
+| 40     | 7         |
+| 50     | 12        |
+
+**Correlation Coefficient:**
+
+- To check how much positive or negative relationship exists, we use the Karl Pearson coefficient.
+- It checks the signs of deviations from the mean of each variable.
+
+**Sign of Deviations:**
+
+| X   | Y   | Result |
+|-----|-----|--------|
+| \+  | \+  | \+     |
+| –   | –   | \+     |
+| \+  | –   | –      |
+| –   | \+  | –      |
+
+**Formula:**
+
+$$
+\sum(x_i-\bar{x})(y_i-\bar{y})
+$$
+
+- This is the numerator.
+
+- We need to take care of the units in the formula because they can create a problem.
+
+- This formula is unit-dependent.
+
+- To make it unit-free, we divide by the standard deviation of both variables.
+
+- Variance is in units squared if we use the variance formula.
+
+- That is why we use standard deviation.
+
+**Standard Deviation:**
+
+$$
+SD=\sqrt{\frac{\sum(x_i-\bar{x})^2}{n}}
+$$
+
+- The units will again become simple units.
+
+**Correlation Coefficient Formula:**
+
+$$
+r= \frac{\sum(x_i-\bar{x})(y_i-\bar{y})}
+{\sqrt{\sum(x_i-\bar{x})^2\sum(y_i-\bar{y})^2}}
+$$
+
+### Correlation Coefficient
+
+$$
+r=\frac{Cov(x,y)}{\sigma_x\cdot\sigma_y}
+$$
+
+$$
+= \frac{\frac{\sum(x_i-\bar{x})(y_i-\bar{y})}{n}}
+{\sqrt{\frac{\sum(x_i-\bar{x})^2}{n}}\cdot
+\sqrt{\frac{\sum(y_i-\bar{y})^2}{n}}}
+$$
+
+- We need to calculate the average; that is why we divide by $n$.
+
+**Karl Pearson's Number:**
+
+- It lies between -1 and +1.
+
+$$
+-1\leq r\leq +1
+$$
+
+- Negative values indicate negative association.
+- Positive values indicate positive association.
+
+**Comparison of Association:**
+
+- Stronger and greater.
+
+- Weaker and lower.
+
+- It shows the strength of the linear relationship.
+
+**Degree of Association**
+
+## Population and Sample
+
+### Population Parameter
+
+- A population parameter is a single number calculated from the population data.
+
+Examples of parameters:
+
+- Mean.
+- Standard Deviation.
+
+### Sample Data
+
+- Sample data is a subset of the population data.
+
+- Again, we calculate sample statistics using the sample data.
+
+- We do not know the total population, so we guess through estimation using sample data.
+
+- A population parameter is fixed but unknown.
+
+Example:
+
+- Height is fixed if we check it again.
+
+- Unknown means we can select any sample.
+
+## Sampling
+
+### How Do We Do Sampling?
+
+- The population is decided by the sample question or research question.
+
+### Two Ways of Sampling
+
+**1. Probability Sampling**
+
+**(a) Simple Random Sampling**
+
+- Each unit has an equal and independent chance of being selected.
+
+**Steps:**
+
+1.  Assign a number to each unit in the population.
+2.  Use a random number generator.
+3.  Select the sample.
+
+**Limitations:**
+
+- Requires a full list of the population.
+- May not capture subgroup diversity unless the sample is large.
+- Creates problems in subgroup comparison.
+
+**(b) Stratified Sampling**
+
+- The population is divided into different subgroups, and these are known as strata.
+
+Example: Age, gender, etc.
+
+- Random samples are selected from each stratum.
+
+**Two Methods:**
+
+1.  **Proportionally:** The same ratio as the population.
+2.  **Disproportionally:** When groups are very different in number.
+
+- This ensures that small groups can also be represented.
+
+**2. Non-Probability Sampling**
+
+- Convenience Sampling.
+
+- Purposive Sampling.
+
+- Snowball Sampling.
+
+- Quota Sampling.
+
+- These methods do not allow generalisation and are more prone to biased estimates.
+
+**3. Cluster Sampling**
+
+- We divide the population into different segments.
+- We select whole divisions randomly, rather than taking a sample from each segment.
+- We survey all units within each cluster.
+
+**Multistage Random Sampling:**
+
+- We survey randomly selected units from each selected cluster.
+
+- It is helpful when the population is geographically spread.
+
+**4. Systematic Sampling**
+
+- The first pick is random, and after that, we choose every $k^{th}$ value from the list.
+
+## Association, Causation and Experiments
+
+### Association and Causation
+
+Example:
+
+- If an increase in one year of education leads to a change in income of ₹1 lakh, this represents the magnitude of the relationship.
+
+- We bring causation into the picture by looking at experiments.
+
+- Establishing a causal relationship is very difficult because there are several variables affecting the same variable that we are not aware of.
+
+Example:
+
+- Ability of a person.
+
+### Experiments
+
+- Studies where researchers assign treatments to participants to observe their responses.
+- Treatments could be drugs, interventions, programmes, etc.
+- Experiments are crucial for establishing causal relationships.
+
+**Population Divided into Two Groups:**
+
+- To one group, we give the treatment.
+- To another group, we give nothing.
+- After that, we can check the difference.
+
+**1. Treatment Groups**
+
+**2. Control Groups**
+
+- They should be similar in all other characteristics to the population.
+
+- Target group – Control group.
+
+- We have controlled all other characteristics, and only because of this variable, the impact is now clear.
+
+Example:
+
+- The average age of the treatment group is the same as that of the control group.
+- Age and its impact are the same in both groups.
+
+### Balance Test
+
+- Our sample should be balanced on all other characteristics.
+
+### Apple-to-Apple Comparison
+
+- This is done through experiments.
+
+### Randomized Control Trials (RCTs)
+
+- In the humanities, how can we conduct experiments?
+- RCT → Randomized Control Trials are experiments.
+
+**Steps:**
+
+1.  Select or specify the cluster or group, for example, females in a specific place.
+2.  Collect data only on the selected target group.
+3.  One group receives training, and the other does not.
+4.  Collect data again and check the changes.
+
+After giving the treatment, if both groups know that one group received the treatment, their behaviour may change.
+
+**Placebo:**
+
+- For the same behaviour, we give the same treatment, but one group receives the original treatment while the other does not receive the original treatment (duplicate).
+- Behaviour is somehow similar.
+- This is a blind experiment.
+
+**Double Blind:**
+
+- It means that even the person giving the treatment does not know about it.
+- Only the main body knows about it, to reduce bias.
+
+### Confounding Factors
+
+- All those factors that can affect both my outcome and independent variables.
+
+**Example:**
+
+- Ability of a person (income and wages), which leads to a change in wages.
+- It means uncertainty about which variable (ability or education) affects our wages.
+
+### Principles of Experimental Design
+
+1.  **Controlling**
+2.  **Randomization**
+3.  **Replication:** Repeat the study.
+4.  **Blocking:**
+    - Participants are grouped (blocked) based on a third variable that may impact the outcome variable.
+
+### Observational Studies
+
+- No assignment of treatment to individuals.
+- Unlike experiments, causality cannot be firmly established here (not apple to apple).
+
+**Prospective Studies:**
+
+- Participants are enrolled before they develop the outcome of interest.
+
+**Retrospective Studies:**
+
+- Both the exposure and outcome have already occurred when the study starts.
+- We cannot establish causality.
+
+### Difference Between Retrospective Studies and Experiments
+
+**Retrospective Studies:**
+
+- Decided by individuals (no control).
+- No causality, only association (because it is not apple to apple).
+
+**Experiments:**
+
+- Decided by the researcher (with control).
+
+## Frequentist and Bayesian Approaches
+
+### Data Analysis: Two Lenses
+
+**1. Frequentist**
+
+- Treats the parameter as fixed but unknown.
+- Probability = Long-run frequency from repeated sampling.
+- Uses confidence intervals, hypothesis tests, and p-values.
+- Population parameter is fixed.
+- Example: Statistics, random, known.
+
+**2. Bayesian (Back History + Current Approach)**
+
+- Prior information.
+- Treats the parameter as a random variable with a prior distribution.
+- Probability is based on Bayes' theorem.
+
+### Bayes' Theorem
+
+- Probability of A given B.
+- A = Current event.
+- B = Past event.
+
+Current information + Prior information → Posterior Distribution.
+
+**Posterior Distribution + Future Prediction → Machine Learning**
+
+### Credible Intervals
+
+- Credible intervals are the confidence intervals of the Bayesian approach.
+
+- They will not always remain the same; they change, unlike the Frequentist confidence interval.
+
+- It is a range estimate, not a point estimate.
+
+### Example: Defective Bulbs
+
+- Out of 100 bulbs, 20% are defective → Prior information (history).
+- Data → Bulbs, $n = 100$.
+- Current information: We checked 100 bulbs, and 18 out of 100 were defective.
+
+**1. Frequentist**
+
+(To check the proportion of defective bulbs)
+
+$$
+\frac{\text{Number of defective bulbs}}{\text{Total sample}}
+$$
+
+$$
+=\frac{18}{100}=18\%
+$$
+
+**2. Bayesian**
+
+Prior + Current Information
+
+$$
+(20+18),\ (80+82)
+$$
+
+$$
+38,\ 162
+$$
+
+$$
+=\frac{38}{200}=19\%
+$$
+
+## Before Regression
+
+- Experiment
+- Outcome
+- Sample space
+- Expected value
+- Event
+- Random variable
+- Variance
+- Standard error
+- Standard deviation
+
+### Correlation
+
+- $X$ = Hours of study
+- $Y$ = Grades
+
+(Quantify something.)
+
+### Correlation Coefficient
+
+(To quantify the correlation.)
+
+| X   | Y   | Z   |
+|-----|-----|-----|
+| 1   | 4   | 3   |
+| 2   | 6   | 4   |
+| 3   | 9   | 7   |
+| 5   | 12  | 8   |
+
+Both are positively related to X, but which one is stronger?
+
+**Example**
+
+| X | Y | $X_i-\bar X$ | $Y_i-\bar Y$ | $(X_i-\bar X)(Y_i-\bar Y)$ | $(X_i-\bar X)^2$ | $(Y_i-\bar Y)^2$ |
+|----------|----------|----------|----------|------------|----------|----------|
+| 1 | 4 | -3 | 0 | 0 | 9 | 0 |
+| 3 | 2 | -1 | -2 | +2 | 1 | 4 |
+| 5 | 6 | 1 | 2 | +2 | 1 | 4 |
+| 7 | 4 | 3 | 0 | 0 | 9 | 0 |
+| **16** | **16** |  |  | **+4** | **20** | **8** |
+
+$$
+\bar X=4,\quad \bar Y=4
+$$
+
+- Covariance is unit-dependent, so we need to quantify it.
+
+### Covariance
+
+$$
+Cov(x,y)=\frac{\sum (x_i-\bar x)(y_i-\bar y)}{n}
+$$
+
+- $\sum(x_i-\bar x)$ and $\sum(y_i-\bar y)$ are always 0.
+- So, we need the average squared deviation:
+
+$$
+(x_i-\bar x)^2,\quad (y_i-\bar y)^2
+$$
+
+### Variance
+
+$$
+Variance=\frac{\sum(x_i-\bar x)^2}{4}
+$$
+
+- Unit × Unit = Unit².
+
+### Standard Deviation
+
+$$
+\sigma=\sqrt{Variance}
+$$
+
+### Correlation Coefficient
+
+$$
+r=\frac{Cov(x,y)}{\sigma_x \cdot \sigma_y}
+$$
+
+Given:
+
+$$
+\sum(x_i-\bar x)^2=20
+$$
+
+$$
+\sum(y_i-\bar y)^2=8
+$$
+
+$$
+\sum(x_i-\bar x)(y_i-\bar y)=4
+$$
+
+Therefore,
+
+$$
+r=\frac{4}{\sqrt{20\times8}}
+$$
+
+$$
+=\frac{4}{\sqrt{160}}
+$$
+
+$$
+\boxed{r=0.31}
+$$
+
+- The correlation between X and Y is positive.
+- (Stronger or weaker?)
+
+## Probability Basics
+
+**Experiment:** Generating any type of data or information from any activity or act.
+
+**Example:** Tossing of a coin.
+
+There are two types:
+
+1.  Deterministic
+2.  Random
+
+- In a deterministic experiment, we already know the outcome.
+- In a random experiment, we do not know the output before performing it. We know the possibilities, not the actual outcome.
+
+**A particular output** is an outcome of the experiment.
+
+We always use the terminology of probability.
+
+**Sample Space:** Collection of all possible outcomes.
+
+Example: Coin = **Image needs to be inserted**
+
+- Listing down all possible outcomes is known as the sample space.
+- If we define a particular outcome from all possible outcomes, it is called an **event** (focused or interested outcome).
+
+**Event:** An event is a subset of the sample space.
+
+**Example:** Getting an even number when rolling a die.
+
+Probability of getting an even number:
+
+$$
+P(E)=\frac{3}{6}=\frac{1}{2}=50\%
+$$
+
+**Outcome:** One possible result of a random experiment.
+
+- **Variance** is for one variable.
+
+- **Covariance** is for two variables. We check how these two variables vary with each other, below and above the mean.
+
+- We denote an event by $E$.
+
+- $E \subseteq S$, where $E$ is a subset of the sample space.
+
+- **Probability** measures the likelihood of an event occurring.
+
+For an event:
+
+$$
+0 \leq P(E) \leq 1
+$$
+
+- Probability can be written in fractions, proportions, and percentages.
+
+- Increase the number of repetitions to get a more accurate result.
+
+- Probability of an impossible event is 0 (using AND).
+
+- Probability of a sure event is 1 (using OR).
+
+**Equally Likely Outcomes**
+
+- When the probability of all outcomes is equal, they are known as equally likely outcomes.
+
+Example: Die rolling
+
+$$
+S=\{1,2,3,4,5,6\}
+$$
+
+$$
+P(\text{each outcome})= \frac{1}{6},\frac{1}{6},\frac{1}{6},\frac{1}{6},\frac{1}{6},\frac{1}{6}
+$$
+
+**Mutually Exclusive Events**
+
+- Mutually exclusive events mean that there is nothing common between two events.
+
+Example:
+
+- $E(A)$ = Odd = $\{1,3,5\}$
+- $E(B)$ = Even = $\{2,4,6\}$
+
+There is no common outcome.
+
+## Random Variables
+
+- Discrete or Continuous Random Variable.
+
+1.  **Discrete:** Number of decimals.
+2.  **Continuous:** Height, e.g. $\{142.5,\ldots,167.2\}$.
+
+**Which variable is discrete?** We include a Random Variable.
+
+- Representing the outcomes of an experiment by a rule in numbers is known as a **Random Variable**.
+
+Example:
+
+$$
+S=\{H,T\}
+$$
+
+$$
+\text{Random Variable} \rightarrow \{1,2\}
+$$
+
+- **Function:** It takes input and converts it into output.
+
+$$
+y=f(x)
+$$
+
+- $S=\{H,T\}$ (A Random Variable is mostly written in capital letters, and the output or value is mostly represented in small letters.)
+
+**Function of Random Variable:**
+
+$$
+f:S\rightarrow R
+$$
+
+Where:
+
+- $S$ = Sample Space
+- $R$ = Real Numbers
+
+**Why do we need a Random Variable?**
+
+- Outcomes are very hard to analyse, so we convert them into random numbers.
+- Values of random variables are random.
+
+**Experiment:** Tossing 2 coins at the same time.
+
+$$
+S=\{HH,HT,TH,TT\}
+$$
+
+Our interest: How many heads do we get?
+
+$$
+X=\{2,1,1,0\}
+$$
+
+This is our Random Variable.
+
+S = **Image needs to be inserted**
+
+X (No. of heads) → Random variable
+
+S = 0
+
+Outcomes ≠ Random Variable
+
+- A value can be the same, but outcomes can be different.
+- Example: **Image needs to be inserted** → Two different outcomes.
+- Value (1, 1) → It is the same.
+
+(Coin toss)
+
+- Different outcomes can produce the same value of a random variable.
+
+One case:
+
+$$
+P(X=0)=P(TT)=\frac{1}{4}
+$$
+
+The probability distribution is:
+
+| X        | 0   | 1   | 2   |
+|----------|-----|-----|-----|
+| P(X = x) | 1/4 | 2/4 | 1/4 |
+
+Discrete Random Variable
+
+$$
+P(X=x)
+$$
+
+→ Probability distribution of a discrete random variable.
+
+Probability of a random variable ($X$) taking a particular value.
+
+→ The sum of the probabilities is always 1 (100%).
+
+### Probability Distribution of a Discrete Random Variable
+
+- On X-axis: Values of the random variable.
+- On Y-axis: Probability of the random variable.
+
+**Image needs to be inserted**
+
+Probability distribution of a discrete random variable: the sum of all probabilities is always one.
+
+- From one sample space, we can define many random variables.
+
+- Whether → Yes / No (while defining the random variable).
+
+Indicator Random Variable / Binary Random Variable
+
+Random variable: If both tosses are heads, 1; otherwise, 0.
+
+S = **Image needs to be inserted**
+
+→ 0 (Binary)
+
+### Expected Value
+
+Expected value is always for a random variable.
+
+(Mean probability of the values)
+
+$X$ = No. of heads.
+
+$$
+E(X)
+$$
+
+= In the long run, on average, the number of heads.
+
+(Average of the random variable in the long run)
+
+From Table 1:
+
+$$
+E(X)=\sum x\cdot P(X=x)
+$$
+
+(Weighted average)
+
+$$
+=0(1/4)+1(2/4)+2(1/4)
+$$
+
+$$
+=1
+$$
+
+(Average number of heads = 1)
+
+$E(X)$ of a discrete random variable can be a decimal as well. We cannot guess it from the values.
+
+Example: Rolling a Dice
+
+$S = 6$
+
+Probability = 1/6
+
+So,
+
+$$
+1\times\frac16+2\times\frac16+3\times\frac16+
+4\times\frac16+5\times\frac16+6\times\frac16
+$$
+
+$$
+=3.5
+$$
+
+(It is not a discrete random variable.)
+
+→ It is an average of the discrete random variable.
+
+### Moving from Discrete to Continuous Random Variable
+
+$X$ = Continuous
+
+Example: Height
+
+$$
+144 < X < 150 \text{ cm}
+$$
+
+(Range)
+
+(We always talk about the range, not a particular value.)
+
+Probability
+
+A large range, not a particular value.
+
+- The sum of this area = 1.
+
+$$
+\int_{140}^{180} p(x)\,dx=1
+$$
+
+(Integration for a continuous variable)
+
+**Image needs to be inserted**
+
+## Regression Basics
+
+If
+
+$$
+cor(x,y)=0.3=cor(y,x)
+$$
+
+Same because we are not mentioning which one is affecting the other.
+
+Correlation Analysis
+
+($x$) impacting $y$.
+
+If ($x$) increases by 1 unit, how much is it impacting ($y$)?
+
+- Econometrics + Measure Economic Measurement.
+
+- It is a combination of economic theory, mathematics, economics, and statistics.
+
+- Economic Theory → Making Statements.
+
+- Statement → Convert into mathematical form:
+
+$$
+x=a+by
+$$
+
+Hypothesis:
+
+If income increases ↑ Consumption ↑
+
+Mathematical form:
+
+$$
+y=a+bx
+$$
+
+$$
+0<b<1
+$$
+
+- In addition to income, other variables ($u$) may impact consumption.
+
+$$
+y=a+bx+u
+$$
+
+$u$ = Error term / Disturbance term.
+
+$$
+\underbrace{y=a+bx}_{\text{Linear regression model}}
+$$
+
+Regression
+
+- Regression + 2 or more variables (Regression means going back).
+- Independent Variable
+- Dependent Variable
+
+Example: Data (Upper Limit, Extreme Limit)
+
+- Dependent Variable
+- Independent Variable
+
+Graph:
+
+**Image needs to be inserted**
+
+- Income
+- Father's Height
+- Average given to
+- Spread of different factors
+- Average of data (Random Variable)
+- We call it Expected Value.
+- Distribution Process.
+- Conditional Expectation: $E(Y|X)$
+
+On average, when the height of the father increases, the son's height also increases.
+
+### Important Points
+
+- Cross-sectional Data: Data on many entities at one point in time.
+- Time Series Data: Data on one entity over time.
+- Panel Data: Data on many entities observed over time.
+  - Combination of Time Series + Cross-sectional Data.
+  - Always a good dataset.
+
+### Variables
+
+| Dep.               | Indep.               |
+|--------------------|----------------------|
+| Explained Variable | Explanatory Variable |
+| Response Variable  | Predictor Variable   |
+| Regressand         | Regressor            |
+| Output             | Input                |
+| Endogenous         | Exogenous            |
+
+### Two Variable and Multivariable Regression
+
+- Two Variable:
+  - Impact of $X$ only.
+  - One variable impact.
+- Multivariable:
+  - Depends on more than one independent variable.
+
+$$
+Y = \beta_1 + \beta_2 X
+$$
+
+(Linear Relationship)
+
+- This gives us only dots, not the variation between the dots.
+- Always linear.
+- $Y$ = Straight Line.
+
+$$
+Y = \alpha + \beta X
+$$
+
+→ Non-linear (Included Error Term).
+
+- This is only population data. Until now, we have not talked about the sample dataset.
+
+Regression (Reg.)
+
+- Try to find out $\beta_1$ and $\beta_0$.
+- From the full population, calculate the average:
+
+$$
+E(X)
+$$
+
+↓
+
+Unconditional Expectation
+
+↓
+
+We are using expected values because of the Random Variable.
+
+(c) Graph
+
+- Correlation
+- Y
+- X
+- Income (X)
+- Pressure (Y)
+
+**Image needs to be inserted**
+
+Graph for the particular individual for any given mean.
+
+When we change $X$, our expected value changes:
+
+$$
+E(Y|X) = f(X)
+$$
+
+$$
+E(Y|X) = \beta_0 + \beta_1 X
+$$
+
+If $X$ increases, on average $Y$ will increase, and the relationship will be linear.
+
+↓
+
+Population Regression Function (PRF)
+
+Straight Line → Population Regression Line (PRL)
+
+↓
+
+It passes through all the mean values.
+
+Regression
+
+- Regression helps us to identify the accurate relationship between two or more variables.
+
+- We get the sample (know the size) → It is obeyed according to the population line.
+
+- Expectation $E(Y|X)$ is unknown because we have not observed all the data points.
+
+### Population Regression Line & Population Regression Function
+
+1)  Old Regression Line (Always Means)
+
+Simple Regression Function 1 (PRF)
+
+- Two are close in terms of the variation from the mean value of each point.
+- The SRF that has the lower error is known as the preferred SRF.
+
+Starting Point and What Angle (for drawing the regression line)
+
+- Here are $\beta_1$ & $\beta_0$.
+
+Scaling Point = $\beta_0$
+
+Angle = $\beta_1$
+
+If the Sample Regression Function (SRF) is similar to the PRF, that is the best-fitted line.
+
+($\beta_0$ and $\beta_1$ are unknown in the population.)
+
+The process of finding the values of $\beta_0$ and $\beta_1$ in the population is known as Estimation.
+
+Values of $\hat{\beta}_0$ and $\hat{\beta}_1$ are known as Estimates.
+
+The way we use to find these values is known as an Estimator, and the whole process is known as Estimation.
+
+- $\hat{\beta}_0$ and $\hat{\beta}_1$ (known)
+- Sample parameters
+- $u_i$ (Residuals)
+
+These are the population estimators.
+
+$$
+Y_i=\hat{\beta}_0+\hat{\beta}_1X_i+\hat{u}_i
+$$
+
+(We know $\hat{\beta}_0$ and $\hat{\beta}_1$, which are close to $\beta_0$ and $\beta_1$.)
+
+Get the values, which are known as regression.
+
+$$
+\hat{u}_i \text{ (very low)}
+$$
+
+Best guess of the population.
+
+- Linear Regression
+
+What do we mean by linear?
+
+- Degree of parameters is 1 (linear in parameters).
+- Do not look at the variable degree.
+
+Based on $\beta_0$ and $\beta_1$ (they tell us whether it is linear or non-linear).
+
+\[Graph labels\]
+
+**Image needs to be inserted**
+
+- SRF
+
+- PRF
+
+- $E(Y|X_i)$
+
+- $Y_i$
+
+- $\hat{Y}_i$
+
+- $u_i$
+
+- Overestimation → Estimation of population parameters.
+
+- Underestimation → $\beta_0 > \hat{\beta}_0$.
+
+## Ordinary Least Squares (OLS)
+
+- On average, we have to remove, reduce, or minimize residuals.
+
+- We are not focusing on the values of residuals.
+
+- We do not minimize $u_i$; we take the square of it.
+
+$$
+u_i^2
+$$
+
+OLS (Ordinary Least Squares)
+
+It gives more weight to big values.
+
+Example: 5 becomes 25 (more weight).
+
+Find the square of the residuals.
+
+$$
+\sum \hat{u}_i^2 = \text{Minimum}
+$$
+
+Now we can calculate:
+
+$$
+\hat{Y}_i=\hat{\beta}_0+\hat{\beta}_1X_i
+$$
+
+$$
+Y_i=\hat{Y}_i+\hat{u}_i
+$$
+
+$$
+\Rightarrow \hat{u}_i=Y_i-\hat{Y}_i
+$$
+
+| $Y_i$ | $X_i$ | $\hat{Y}_i$ | $\hat{u}_i$ | $\hat{u}_i^2$ |
+|-------|-------|-------------|-------------|---------------|
+| 4     | 1     | 2.929       | 1.071       | 1.147         |
+| 5     | 4     | 7.000       | 2           | 4             |
+| 7     | 5     | 8.357       | -1.35       | 1.82          |
+| 12    | 6     | 9.71        | 2.29        | 5.24          |
+
+$$
+\sum \hat{u}_i^2=12.220
+$$
+
+If:
+
+$$
+\hat{\beta}_0=1.572
+$$
+
+$$
+\hat{\beta}_1=1.357
+$$
+
+1.  $1.572+1.357(1)=2.929$
+
+2.  $1.572+1.357(4)=7.000$
+
+3.  $1.572+1.357(5)=8.357$
+
+4.  $1.572+1.357(6)=9.71$
+
+Note:
+
+$$
+\hat{Y}_i
+$$
+
+These are the points through which our line is drawn.
+
+These values are related to $Y$.
+
+$$
+Y_i=\hat{\beta}_0+\hat{\beta}_1X_i+\hat{u}_i
+$$
+
+$$
+Y_i-\hat{\beta}_0-\hat{\beta}_1X_i=\hat{u}_i
+$$
+
+(Equation squared)
+
+$$
+\hat{u}_i^2=(Y_i-\hat{\beta}_0-\hat{\beta}_1X_i)^2
+$$
+
+$$
+\sum \hat{u}_i^2
+=
+\sum(Y_i-\hat{\beta}_0-\hat{\beta}_1X_i)^2
+$$
+
+I have to minimize this using an optimization technique.
+
+$$
+\hat{\beta}_1=
+\frac{\sum(X_i-\bar{X})(Y_i-\bar{Y})}
+{\sum(X_i-\bar{X})^2}
+$$
+
+(Slope)
+
+$$
+\hat{\beta}_0=\bar{Y}-\hat{\beta}_1\bar{X}
+$$
+
+Regression → Predicts the relationship between the variables.
+
+$$
+Y_i=\hat{\beta}_0+\hat{\beta}_1X_i+\hat{u}_i
+$$
+
+(Maximum Likelihood Estimation)
+
+## Assumptions of the Regression Model
+
+### 1. Zero Conditional Mean
+
+$$
+E(u_i|X_i)=0
+$$
+
+(Data should be scattered in such a way that the average of our errors is close to or equal to zero for a given $X$ random variable.)
+
+Average of $X$ at a particular value.
+
+$$
+E(u_i|X_i)
+$$
+
+### 2. Homoscedasticity
+
+$$
+\sigma^2=Var(u_i|X_i)
+$$
+
+The spread of the data should be the same.
+
+From the centre (mean), the spread is the same.
+
+At each $X$, throughout the data, the spread is the same.
+
+- No autocorrelation between the disturbances.
+
+$$
+Cov(u_i,u_j)=0
+$$
+
+If we pick any data point from the errors, and then pick another one, there should be no relationship between them. They are random in nature.
+
+No correlation between the errors.
+
+Confounding Factors
+
+$$
+Y_i=\beta_0+\beta_1 Edu_i+u_i
+$$
+
+- Income
+
+- Ability (confounding factor)
+
+- Ability affects the effect of education on income.
+
+- Zero covariance between $u_i$ and $x_i$.
+
+$$
+Cov(u_i,x_i)=0
+$$
+
+- There is no perfect multicollinearity.
+
+It means that, if we are looking at the effect of education on income, we cannot make education² (educated) and look at it as an error term.
+
+## The Gauss-Markov Theorem (BLUE)
+
+- For $X_1, X_2$ (how much we can trust them).
+- How much we should rely on the OLS estimator.
+
+BLUE: Best Linear Unbiased Estimator
+
+Degree of $X_i$ is 1.
+
+$$
+\hat{\beta}_1=
+\frac{\sum(x_i-\bar{x})(y_i-\bar{y})}
+{\sum(x_i-\bar{x})^2}
+$$
+
+Linear Regression → Talking about $X$, not $Y$.
+
+$$
+\hat{\beta}_1=
+\frac{\sum(x_i-\bar{x})(y_i-\bar{y})}
+{\sum(x_i-\bar{x})^2}
+$$
+
+**Unbiased**
+
+If we take infinite samples, the average of $\hat{\beta}$ will be equal to $\beta$.
+
+The infinite mean of $\hat{\beta}$ is equal to the population parameter $\beta$.
+
+Example:
+
+$$
+\beta_0=2
+$$
+
+$$
+\hat{\beta}_0=3,4,1
+$$
+
+(Estimators like this)
+
+$$
+\frac{3+4+1}{3}=\frac{8}{3}
+$$
+
+(This is biased.)
+
+If:
+
+$$
+\hat{\beta}_0=3,2,1
+$$
+
+$$
+\frac{3+2+1}{3}=2
+$$
+
+(Unbiased)
+
+We need to look at the spread.
+
+**Efficient Estimator:** Minimum Variance
+
+But in our case, it has minimum variance.
+
+BLUE = Unbiased + Minimum Variance
+
+| $y_i$ | $x_i$ | $x_i-\bar{x}$ | $y_i-\bar{y}$ | $(x_i-\bar{x})(y_i-\bar{y})$ | $(x_i-\bar{x})^2$ |
+|------------|------------|------------|------------|------------|------------|
+| 4 | 1 | -3 | -3 | 9 | 9 |
+| 5 | 4 | 0 | -2 | 0 | 0 |
+| 7 | 5 | 1 | 0 | 0 | 1 |
+| 12 | 6 | 2 | 5 | 10 | 4 |
+|  |  |  |  | 19 | 14 |
+
+$$
+\bar{y}=7,\quad \bar{x}=4
+$$
+
+$$
+\hat{\beta}_1=
+\frac{\sum(x_i-\bar{x})(y_i-\bar{y})}
+{\sum(x_i-\bar{x})^2}
+$$
+
+$$
+=\frac{19}{14}=1.357
+$$
+
+$$
+(\hat{\beta}_1)
+$$
+
+$$
+\hat{\beta}_0=\bar{y}-\hat{\beta}_1\bar{x}
+$$
+
+$$
+=7-(1.357)(4)
+$$
+
+$$
+=7-5.428
+$$
+
+$$
+=1.57
+$$
+
+$$
+(\hat{\beta}_0)
+$$
+
+$$
+\hat{u}_i=y_i-\hat{\beta}_0-\hat{\beta}_1x_i
+$$
+
+### Bias and Error
+
+(Errors, Gaussian errors)
+
+- If we take the average of errors, we get only one point.
+
+Example: 7, and our real population value is 6.
+
+This is known as bias.
+
+We do many trials and calculate many averages.
+
+If we take the average of them and it is close to the true $\theta$, then it is unbiased.
+
+We have to minimize bias and variance.
+
+We have to choose between them (bias-variance trade-off).
+
+Average High Variance
+
+Average Low Variance
+
+**Image needs to be inserted**
+
+Which one to choose? Trade-off.
+
+Limitation (Census)
+
+Sample Variance:
+
+$$
+\frac{\sum(x_i-\bar{x})^2}{n-1}
+$$
+
+Population Variance:
+
+$$
+\sigma^2=\frac{\sum(x_i-\mu)^2}{N}
+$$
+
+When we take a small fraction, one observation is removed from it.
+
+On having many observations, we can guess.
+
+### Regression to Mediocrity
+
+Regression analysis is concerned with the study of the dependent variable on the explanatory variable, to predict the population mean.
+
+PRF:
+
+$$
+E(Y_i|X_i)=\beta_1+\beta_2X_i
+$$
+
+- Linear regression will always mean a regression that is linear in the parameters.
+
+$$
+u_i = \text{Unobservable random variable taking +ve or -ve values}
+$$
+
+(Stochastic error term / Disturbance)
+
+$$
+Y_i=\beta_1+\beta_2X_i+u_i
+$$
+
+If we take the expected value on both sides:
+
+$$
+E(Y_i|X_i)=E(\beta_1+\beta_2X_i)+E(u_i|X_i)
+$$
+
+$$
+E(Y_i|X_i)=\beta_1+\beta_2X_i+E(u_i|X_i)
+$$
+
+$$
+0=E(u_i|X_i)
+$$
+
+### Why is $u_i$ Very Useful?
+
+- It is used as a proxy for all relevant variables that were left out due to a lack of data availability.
+- It increases simplicity and keeps fewer variables. The less important variables are dumped into $u_i$.
+- Human behaviour is not deterministic (unpredictable variation).
+- We cannot run a regression or perform predictions without $u_i$.
+- Coefficients are only accurate if $u_i$ behaves perfectly.
+
+Minimum Variance Efficient
+
+BLUE
+
+$$
+E(\hat{\beta})
+$$
+
+## Coefficient of Determination ($R^2$)
+
+- How good is the straight line fitted to the data?
+- It shows what proportion of the dependent variable changes due to the independent variable.
+- $R^2$ measures the full variation.
+- Linearity between the two variables.
+- $R^2$ is related to the variation in the data (Variance).
+
+Line variance formula:
+
+Due to variance, that is why it is $R^2$.
+
+- $Y_i-\bar{Y}$: Total deviation from the mean.
+- $Y_i-\hat{Y}_i$: Error (Residual).
+- $\hat{Y}_i-\bar{Y}$: Explained variable.
+
+**Image needs to be inserted**
+
+Variance for $Y$:
+
+Deviation from the mean:
+
+$$
+(Y_i-\bar{Y})^2
+$$
+
+$$
+Y_i-\bar{Y}=(Y_i-\hat{Y}_i)+(\hat{Y}_i-\bar{Y})
+$$
+
+Assuming we take the square of it and sum it.
+
+↓ This equation is for $R^2$.
+
+$$
+\sum(Y_i-\bar{Y})^2
+=
+\sum(Y_i-\hat{Y}_i)^2
++
+\sum(\hat{Y}_i-\bar{Y})^2
+$$
+
+Total Sum of Squares (TSS)
+
+Full gap.
+
+Residual Sum of Squares (RSS)
+
+Explained Sum of Squares (ESS)
+
+$$
+\frac{TSS}{TSS}=\frac{RSS}{TSS}+\frac{ESS}{TSS}
+$$
+
+$$
+1=\frac{RSS}{TSS}+\frac{ESS}{TSS}
+$$
+
+$$
+R^2=\frac{ESS}{TSS}
+$$
+
+$$
+=1-\frac{RSS}{TSS}
+$$
+
+$$
+=1-\frac{\sum(Y_i-\hat{Y}_i)^2}{\sum(Y_i-\bar{Y})^2}
+$$
+
+- No variance in the dependent variable due to the independent variable.
+
+$$
+0\leq R^2\leq 1
+$$
+
+Residuals ↓
+
+ESS ↑
+
+OLS & NON-OLS:
+
+$R^2$ kiska zyada hoga → OLS always?
+
+$$
+R^2\uparrow \quad \text{if ESS}\uparrow
+$$
+
+$$
+R^2\downarrow \quad \text{if TSS}\uparrow
+$$
+
+### Given Y and X
+
+(i) Find $\bar{Y}$ and $\bar{X}$.
+
+(ii) $(X_i-\bar{X})$ and $(Y_i-\bar{Y})$.
+
+(iii) $(X_i-\bar{X})(Y_i-\bar{Y})$.
+
+(iv) $(X_i-\bar{X})^2$ and $(Y_i-\bar{Y})^2$.
+
+(v) $\sum(X_i-\bar{X})(Y_i-\bar{Y})$.
+
+(vi) $\sum(X_i-\bar{X})^2$.
+
+(vii) Now calculate $\hat{\beta}_1$ (final).
+
+(viii) Now calculate:
+
+$$
+\hat{\beta}_0=\bar{Y}-\hat{\beta}_1\bar{X}
+$$
+
+(ix) 
+
+$$
+\hat{Y}_i=\hat{\beta}_0+\hat{\beta}_1X_i
+$$
+
+(x) 
+
+$$
+\hat{u}_i=Y_i-\hat{Y}_i
+$$
+
+(Round it.)
+
+(xi) 
+
+$$
+\hat{u}_i^2
+$$
+
+To find $R^2$:
+
+$$
+R^2=1-\frac{\sum(Y_i-\hat{Y}_i)^2}
+{\sum(Y_i-\bar{Y})^2}
+$$
+
+If $R^2=0.942$, about 94.2% of the variation in the dependent variable is explained by the independent variable. Only 5.8% of the variation is explained by other variables.
+
+$R^2$ is not the only element that we will take care of among other elements.
+
+## Estimation and Hypothesis Testing
+
+### Point Estimation
+
+$$
+(\hat{\beta}_0 \text{ and } \hat{\beta}_1)
+$$
+
+These are point estimates (single values).
+
+In a CI (Confidence Interval), we discuss the range of $\hat{\beta}_0$ and $\hat{\beta}_1$.
+
+In a multiple regression model, to analyse the effect of independent variables, we use Adjusted $R^2$.
+
+### Hypothesis
+
+- Null Hypothesis: $\beta = 0$ (No effect of each independent variable, we assume).
+- Alternative Hypothesis: $\beta \neq 0$.
+
+(Both are mutually exclusive.)
+
+### Degree of Significance
+
+- 0.01 \*\*\*
+- 0.05 \*\*
+- 0.1 \*
+
+Probability of making a Type I error.
+
+### Hypothesis Testing
+
+|                                    | Reject         | Fail to Reject  |
+|------------------------------------|----------------|-----------------|
+| If $\beta = 0$ ($H_0$ is true)     | Error (Type I) | Correct         |
+| If $\beta \neq 0$ ($H_0$ is false) | Correct        | Error (Type II) |
+
+- Standard Error: Probability of making a Type I error.
+
+### Confidence Interval
+
+(Interval Estimation)
+
+The more likely it is that the true population parameter lies in the CI, the more confident we are.
+
+If we are sure that the result is significant, it means the probability of the true population parameter lying in the CI is high.
+
+Example:
+
+$$
+\hat{\beta}_1 = 2 \quad (\text{Assume})
+$$
+
+- Lower value = 1.5
+- Upper value = 2.5
+- Critical value = ±0.5
+
+Open our wings.
+
+$$
+\hat{\beta}_2 = 5
+$$
+
+$$
+\hat{\beta}_2 \pm \delta
+$$
+
+$\delta$ = Delta
+
+↑ $\beta$ (True Population)
+
+**Image needs to be inserted**
+
+Like we do it 100 times by taking samples.
+
+If 97 times the true population parameter lies in the range, it means the result is statistically significant.
+
+- If we have to decide the range of the CI, we use the Standard Error of Beta.
+- The larger the value of the Standard Error, the larger the CI.
+- The Standard Error of Beta affects the change in the CI.
+
+### Confidence Quantity / Critical Value
+
+$$
+\hat{\beta}_1 \quad \longrightarrow \quad CI
+$$
+
+Small CIs are good ones (Precise).
+
+### Level of Significance
+
+$$
+\text{Level of Significance} = \alpha \; (\text{Alpha})
+$$
+
+$$
+1-\alpha = \text{Level of Confidence}
+$$
+
+(How much error we accept.)
+
+$$
+P(\hat{\beta}_1-\delta \leq \beta_1 \leq \hat{\beta}_1+\delta)=1-\alpha
+$$
+
+If we draw 100 samples, we get 100 confidence intervals.
+
+CI = 99%.
+
+This means 99 times the true population parameter lies in the CI. (Minimum 1 Type I error.)
+
+- We always want to estimate the population parameter from the sample.
+- We create a range of values around our sample statistic to check whether our true population parameter lies in this range or not. That range is known as the CI.
+
+### Critical T
+
+- We reject the null hypothesis in the tail regions.
+- We accept the null hypothesis in the central region.
+
+**Image needs to be inserted**
+
+More information about the problem:
+
+(Type I hypothesis: Reject, Fail to Reject.)
+
+Research Inferential
+
+I want to study the relationship between two variables. Hypothesis is ... We will check and reject the null hypothesis.
+
+This is statistically significant at most.
+
+- With what probability will we reject our null hypothesis?
+
+### P-value / Level of Significance
+
+The only difference is:
+
+- $\alpha$ is already given (allowed).
+- $P$ is the actual one (probability).
+
+A value equal to or less than the allowed value $\alpha$ is a good and significant result.
+
+If 0.03 → The impact of Y on X is positive. Therefore, the probability of making a Type I error is 6/100 if $\alpha$ is 5%.
+
+Difference between these two:
+
+- 0.03
+- 0.08
+
+Less significant than the result.
+
+## Central Limit Theorem (CLT)
+
+CLT:
+
+First, let us cover the normal distribution.
+
+Example: If we are measuring the height of the class, most of the values lie around the central value, and a few are extreme values.
+
+We can check it by a scatter plot.
+
+Bell-shaped curve / Gaussian curve
+
+Density distribution.
+
+The area around the mean represents most of the people (in the case of height).
+
+**Image needs to be inserted**
+
+The total of the proportions should be 100%.
+
+The area under this curve is 1. It means that the sample is distributed from left to right, and a few samples are in the tails.
+
+- For symmetry, if we flip from the mean of the data (the central point), the two sides overlap, which means it is symmetric.
+
+- In a normal distribution:
+
+Mean = Mode = Median (Special Property).
+
+- If we are at the central point of any data, it is scattered around the mean.
+
+Standard Deviation
+
+- More standard deviation.
+- Less standard deviation.
+
+It is all about the figures.
+
+**Image needs to be inserted**
+
+Important: The data are normally distributed.
+
+If the data are normally distributed, look at the peak of the curve.
+
+If the ranges are different, we cannot plot two different distributions together.
+
+Example: Height and weight cannot be plotted on the same plot because the units are different.
+
+We can plot these on the same plot after standardising, and this is known as a Standard Normal Distribution (SND).
+
+### Normal Distribution with Mean and Standard Deviation
+
+$$
+N(\mu,\sigma)
+$$
+
+Example:
+
+$$
+N(4,1.2)
+$$
+
+$$
+N(4,0.2)
+$$
+
+If we change the mean value:
+
+$$
+N(5,1.2)
+$$
+
+The shape of this curve will be different.
+
+The spread is the same, but the mean is different.
+
+**Image needs to be inserted**
+
+### What is SND? (Standard Normal Distribution)
+
+- We have two data sets and plot them on one curve ($Z$).
+
+$$
+Z=\frac{x_i-\bar{x}}{\sigma}
+$$
+
+This helps get rid of the units.
+
+### How to Calculate the Standard Value
+
+$$
+Z_x=\frac{x_i-\bar{x}}{\sigma_x}
+$$
+
+| X          | Y            |
+|------------|--------------|
+| 4          | 10           |
+| 5          | 12           |
+| 6          | 13           |
+| 7          | 14           |
+| Mean = 5.5 | Mean = 12.25 |
+
+$$
+S_x=\sqrt{\frac{\sum(x_i-\bar{x})^2}{N}}
+$$
+
+$$
+=\sqrt{\frac{5}{4}}=1.118
+$$
+
+$$
+Z_x=\frac{4-5.5}{1.118}=-1.342
+$$
+
+$$
+Z_y=\frac{4-12.25}{1.479}=-1.521
+$$
+
+Now:
+
+| $x_i-\bar{x}$ | $(x_i-\bar{x})^2$ |
+|---------------|-------------------|
+| -1.5          | 2.25              |
+| -0.5          | 0.25              |
+| 0.5           | 0.25              |
+| 1.5           | 2.25              |
+| 0             | 5                 |
+
+$$
+S_y=\sqrt{\frac{8.75}{4}}
+$$
+
+$$
+S_y=1.479
+$$
+
+$Z_x$ and $Z_y$:
+
+| $Z_x$  | $Z_y$  |
+|--------|--------|
+| -1.342 | -1.521 |
+| -0.447 | -0.169 |
+| 0.447  | 0.057  |
+| 1.342  | 1.183  |
+
+Since these values are very close, the central values are at 0.
+
+These values do not go beyond (e.g., -4).
+
+If we want to plot all the data on one curve.
+
+### SND → Standard Normal Distribution
+
+The mean is always 0.
+
+This is the difference between Standard Deviation and Standard Normal Deviation.
+
+Standard Normal Distribution
+
+- $(-1, 1)$ → 68%
+- $(-2, 2)$ → 95%
+- $(-3, 3)$ → 99%
+
+Standard scale.
+
+**Image needs to be inserted**
+
+## Practical Work in R
+
+In the theory part above, we learned the concepts. Now we do the same things in R: first descriptive statistics and plots, then regression, and at the end the normal distribution and the CLT.
+
+### Loading Data Sets and Libraries
 
 ```{r}
 #install.packages("usdata")
@@ -35,7 +2241,7 @@ library(usdata)
 ```
 
 ```{r}
-# Load a dataset named as county data sets 
+# Load the dataset named county
 county
 head(county)
 ```
@@ -78,11 +2284,13 @@ library(stargazer)
 library(janitor)
 ```
 
+### Scatter Plot and Association
+
+Here we draw the scatter plot to check the association between two variables, as discussed in the theory part.
+
 ```{r}
 
-
 # plot
-
 my_data |> ggplot(aes(median_hh_income, unemployment_rate))
 ```
 
@@ -92,6 +2300,7 @@ my_data |> ggplot(aes(median_hh_income, unemployment_rate))+geom_point()
 ```
 
 ```{r}
+
 # creating linear line using "lm"
 my_data |> ggplot(aes(median_hh_income, unemployment_rate))+geom_point()+geom_smooth(method = "lm", se= F)
 ```
@@ -99,8 +2308,11 @@ my_data |> ggplot(aes(median_hh_income, unemployment_rate))+geom_point()+geom_sm
 The scatter plot shows a negative association. The flatter the line, the weaker the association.
 
 ```{r}
+
 boxplot(my_data$median_edu)
 ```
+
+### Selecting, Renaming and Labelling Variables
 
 ```{r}
 # Step 1: keep only the variables we need.
@@ -123,17 +2335,15 @@ my_data_1<- my_data_1 |> rename( median_inc = median_hh_income)
 ```{r}
 # var_label() tells us what a variable is about.
 var_label(my_data_1$median_inc)
-
 # This variable has no label yet, so we assign one.
-
-
 # Assign the label (a short description).
-
 var_label(my_data_1$median_inc) <- "median household income"
 
 # In a group project, every variable should carry a label like this.
 
 ```
+
+### Data Cleaning and Outliers
 
 ```{r}
 # Data cleaning part
@@ -156,20 +2366,16 @@ summary(my_data_1$median_inc)
 
 # The summary shows the spread (range) of the data, but not clearly the outliers.
 
-
 # Boxplots and histograms show the outliers.
-
 boxplot(my_data_1$median_inc) 
 
 # The same check with a histogram.
-
 hist(my_data_1$median_inc) 
 
 ```
 
 ```{r}
 # sum() counts how many observations satisfy a condition.
-
 sum(my_data_1$median_inc>100000, na.rm = T) # how many values are above the cut-off
 ```
 
@@ -197,6 +2403,8 @@ summary(my_data_1$median_inc)
 
 ```
 
+### Creating Categorical Variables
+
 ```{r}
 # How to create a categorical variable from a continuous variable.
 # First check the summary of the variable.
@@ -204,9 +2412,8 @@ summary(my_data_1$median_inc)
 my_data_1 <- my_data_1 %>% mutate(poor = labelled(
   case_when(
     median_inc <= 45000 ~ 1,
-    median_inc > 45000 ~ 0), # case_when() ends here; next we name the values (labels)
-  c( Yes = 1, No = 2) # c() puts the labels together
-))
+    median_inc > 45000 ~ 0), # case_when() ends here; next we name the values (labels
+  c( Yes = 1, No = 2)))
 
 # labelled() gives names to the values.
 summary(my_data_1$poor)
@@ -223,15 +2430,10 @@ my_data_1 <- my_data_1 %>%
       case_when(
         poverty >= 2 & poverty <= 11 ~ 1,
         poverty >= 12 & poverty <= 16 ~ 2,
-        poverty >= 17 & poverty <= 52 ~ 3
-      ),
-      c(
-        Poorest = 1,
+        poverty >= 17 & poverty <= 52 ~ 3),
+      c(Poorest = 1,
         Poor = 2,
-        Rich = 3
-      )
-    )
-  )
+        Rich = 3 )))
 
 # Check the variable
 summary(my_data_1$poverty)
@@ -240,14 +2442,13 @@ summary(my_data_1$poverty)
 val_labels(my_data_1$poverty)
 ```
 
-#### Class of 08/09/2026
+### Recoding the Metro Variable and Filtering
 
 ```{r}
 # Convert factor to numeric 
 my_data_1<- my_data_1 %>% mutate(metro = case_when(
   my_data_1$metro == "yes" ~ 1,
-  my_data_1$metro == "no" ~ 0
-))
+  my_data_1$metro == "no" ~ 0))
 
 tabyl(my_data_1$metro)
 ```
@@ -265,16 +2466,16 @@ summary(my_data_1$poverty)
 my_data_1<- my_data_1|> filter(poverty>1 & poverty<3 | is.na(poverty))
 ```
 
-# Exploratory Data Analysis (EDA)
+### Exploratory Data Analysis (EDA)
 
 With the data cleaned, we now describe it using summary statistics and plots.
 
-1.  Summary Statistics
+**Summary Statistics**
 
-    ```{r}
-    #install.packages("modelsummary")
-    #install.packages("fastDummies")
-    ```
+```{r}
+#install.packages("modelsummary")
+#install.packages("fastDummies")
+```
 
 ```{r}
 library(modelsummary) # for summary statistics 
@@ -283,12 +2484,10 @@ library(fastDummies) # for making dummies automatically
 
 ```{r}
 # create dummies for categorical variable 
-
 my_data_1<- dummy_cols(
   my_data_1,
   select_columns = "median_edu",
-  remove_selected_columns = F
-)
+  remove_selected_columns = F)
 ```
 
 ```{r}
@@ -305,12 +2504,12 @@ metro
 +median_edu_hs_diploma
 +median_edu_some_college
 +median_edu_bachelors 
-+median_edu_NA ~ 
-  N+ Mean  +SD+ Min+ Max,
++median_edu_NA ~ N+ Mean  +SD+ Min+ Max,
 data = my_data_1,
-output = "summary_statistics.docx"
-)
+output = "summary_statistics.docx")
 ```
+
+### Bar Plots for a Categorical Variable
 
 ```{r}
 # Start again from the original county data.
@@ -329,26 +2528,26 @@ df1<- df1|> mutate(metro = case_when(df1$metro == "yes" ~ 1, df1$metro == "no" ~
 ggplot(df1, aes(x= metro)) +geom_bar()
 ```
 
-The plot is not good because R treats metro as a number. We must tell R that it is a categorical variable (a factor).
+- The plot is not good because R treats metro as a number. We must tell R that it is a categorical variable (a factor).
 
 ```{r}
 #  bar plot
 ggplot(df1, aes(x= factor(metro))) +geom_bar()
 ```
 
-Make the plot more attractive by colouring the bars.
+- Make the plot more attractive by colouring the bars.
 
 ```{r}
 ggplot(df1, aes(x= factor(metro), fill=factor(metro))) +geom_bar()
 ```
 
-Now remove the missing values (NA) from the plot using filter().
+- Now remove the missing values (NA) from the plot using filter().
 
 ```{r}
 ggplot(df1|> filter(!is.na(metro)), aes(x= factor(metro), fill=factor(metro))) +geom_bar()
 ```
 
-Next, clean up the axis labels.
+- Next, clean up the axis labels.
 
 ```{r}
 # edit axis labels and titles
@@ -360,7 +2559,7 @@ ggplot(df1|> filter(!is.na(metro)),
   geom_bar()
 ```
 
-Now remove the legend, since the x-axis already shows the categories.
+- Now remove the legend, since the x-axis already shows the categories.
 
 ```{r}
 ggplot(df1|> filter(!is.na(metro)),
@@ -389,7 +2588,7 @@ ggplot(df1|> filter(!is.na(metro)),
         plot.title = element_text(hjust = 0.5))
 ```
 
-Now the same plot with proportions instead of counts.
+- Now the same plot with proportions instead of counts.
 
 ```{r}
 df1|> filter(!is.na(metro))|>
@@ -413,14 +2612,14 @@ df1|> filter(!is.na(metro))|>
         plot.title = element_text(hjust = 0.5))
 ```
 
-#### Class of 15/09/2026
+### Grouped and Stacked Bar Plots
 
 ```{r}
 #install.packages("scales")
 library(scales)
 ```
 
-Grouped bars: side by side across two categories.
+- **Grouped bars: side by side across two categories.**
 
 ```{r}
 #| label: grouped-bar-plot
@@ -439,8 +2638,7 @@ df1 |>
   group_by(metro) |>
   mutate(
     prop = n / sum(n), 
-    top_lab = paste0(round(prop * 100, 1), "%")
-  ) |>
+    top_lab = paste0(round(prop * 100, 1), "%")) |>
   ggplot(aes(x = factor(metro, levels = c(0, 1), labels = c("No", "Yes")), 
              y = prop, 
              fill = factor(median_edu))) + 
@@ -449,14 +2647,12 @@ df1 |>
     aes(label = top_lab),
     position = position_dodge(width = 0.9),
     vjust = -0.5,
-    size = 3
-  ) +
+    size = 3) +
   labs(
     title = "Figure 1: Proportion of Median Education by Metro Status",
     x = "Metro Status",
     y = "Proportion",
-    fill = "Median Education"
-  ) +
+    fill = "Median Education") +
   theme_minimal() +
   theme(
     plot.title = element_text(hjust = 0.5), legend.position = "right") +theme()
@@ -473,36 +2669,32 @@ df1 |>
   group_by(metro) |>
   mutate(
     prop = n / sum(n), 
-    top_lab = paste0(round(prop * 100, 1), "%")
-  ) |>
+    top_lab = paste0(round(prop * 100, 1), "%")) |>
   ggplot(aes(x = factor(metro, levels = c(0, 1), 
                         labels = c("No", "Yes")), 
              y = prop, 
              fill = factor(median_edu))) + 
   geom_col(position = "stack") + 
-  scale_y_continuous() +   # <--- Added the missing '+' here!
+  scale_y_continuous() +
   geom_text(
     aes(label = top_lab),
     position = position_stack(vjust = 0.5), 
     size = 3,
-    color = "white" 
-  ) +
+    color = "white" ) +
   labs(
     title = "Figure 1: Proportion of Median Education by Metro Status",
     x = "Metro Status",
     y = "Proportion",
-    fill = "Median Education"
-  ) +
+    fill = "Median Education") +
   theme_minimal() +
   theme(
     plot.title = element_text(hjust = 0.5), 
-    legend.position = "right"
-  )
+    legend.position = "right")
 ```
 
-#### Contingency Tables
+### Contingency Tables
 
-##### Cross tabulation of two or more categorical variables
+- **Cross tabulation of two or more categorical variables**
 
 ::: callout-important
 Use a contingency table only when your data and report have several categorical variables.
@@ -527,7 +2719,7 @@ ct_2<- flextable(ct_1)
 save_as_docx(ct_2, path = "contg_1.docx")
 ```
 
-##### Pie Chart
+### Pie Chart
 
 ```{r}
 #| label: pie-chart-with-labels
@@ -542,31 +2734,27 @@ df1 |>
   count(median_edu) |>
   mutate(
     prop = n / sum(n),
-    top_lab = paste0(round(prop * 100, 1), "%")
-  ) |>
+    top_lab = paste0(round(prop * 100, 1), "%")) |>
   ggplot(aes(x = "", y = prop, fill = factor(median_edu))) +
   geom_col(width = 1, color = "white") +
-  coord_polar(theta = "y") + # Turns the stacked bar into a pie chart
+  coord_polar(theta = "y") +
   geom_text(
     aes(label = top_lab),
-    position = position_stack(vjust = 0.5), # Centers text in each slice
-    color = "white",                        # White text for contrast
-    size = 3.5                              # Label text size
-  ) +
+    position = position_stack(vjust = 0.5), 
+    color = "white",                        
+    size = 3.5                              ) +
   labs(
     title = "Figure: Median Education Distribution",
     fill = "Median Education",
     x = NULL,
-    y = NULL
-  ) +
+    y = NULL ) +
   theme_void() + # Removes background grid and axis lines
   theme(
     plot.title = element_text(hjust = 0.5),
-    legend.position = "right"
-  )
+    legend.position = "right")
 ```
 
-#### Continuous Variable
+### Continuous Variable
 
 - First check the distribution of the variable (from minimum to maximum).
 
@@ -582,21 +2770,19 @@ df1 |>
     labs(
       title = "Figure: Box Plot of Poverty Rate", 
       y = " population in poverty",
-      x = NULL
-    ) +
+      x = NULL) +
     theme_minimal() +
     theme(
       plot.title = element_text(hjust = 0.5),
-      axis.text.x = element_blank(), # Removes unnecessary x-axis text tick
-      axis.ticks.x = element_blank()
-    )
+      axis.text.x = element_blank(), 
+      axis.ticks.x = element_blank() )
 ```
 
 - The IQR (inter-quartile range) holds the middle 50% of the data.
 
 - We can check for outliers by plotting a box plot.
 
-  ![](images/clipboard-1807761470.png)
+**Image needs to be inserted**
 
 ```{r}
 #| label: poverty-boxplot-filtered
@@ -613,19 +2799,19 @@ df1 |>
   labs(
     title = "Figure: Box Plot of Poverty Rate", 
     y = " population in poverty",
-    x = NULL
-  ) +
+    x = NULL ) +
   theme_minimal() +
   theme(
     plot.title = element_text(hjust = 0.5),
     axis.text.x = element_blank(),
-    axis.ticks.x = element_blank()
-  )
+    axis.ticks.x = element_blank() )
 ```
 
-- A frequency polygon plots raw frequency (counts) on the Y-axis, whereas a density plot plots probability density (proportions) where the total area under the curve equals 1.
+- A frequency polygon plots raw frequency (counts) on the Y-axis, whereas a density plot plots probability density (proportions), where the total area under the curve equals 1.
 
-#### Class of 21/09/2026
+### Correlation in R
+
+Here we calculate the same correlation that we solved by hand in the theory part ($X = 1, 3, 5, 7$ and $Y = 4, 2, 6, 4$).
 
 ```{r}
 
@@ -641,7 +2827,7 @@ data1
 cor(data1$x, data1$y)
 ```
 
-Store the correlation in an object `r`, then print it and use it in the plot title:
+- Store the correlation in an object `r`, then print it and use it in the plot title:
 
 ```{r}
 
@@ -657,12 +2843,7 @@ plot(data1$x, data1$y,
      col = "blue")
 ```
 
-```{r}
-## Task: from the poverty variable, create a categorical variable.
-## Category 1 (Poorest) = at or below the median; category 2 (Poor) = between the median and the 3rd quartile; category 3 (Rich) = above the 3rd quartile.
-
-# Then draw a bar plot of median_edu against these 3 categories: x-axis = Poorest, Poor, Rich; y-axis = percentage.
-```
+- **Task:** From the poverty variable, create a categorical variable. Category 1 (Poorest) = at or below the median; category 2 (Poor) = between the median and the 3rd quartile; category 3 (Rich) = above the 3rd quartile. Then draw a bar plot of median_edu against these 3 categories: x-axis = Poorest, Poor, Rich; y-axis = percentage.
 
 ```{r}
 
@@ -724,9 +2905,9 @@ df1 |>
     legend.position = "right")
 ```
 
-### Class of 12/10/2026: Regression
+## Regression in R
 
-Now we move from describing the data to modelling the relationship between variables.
+- Now we move from describing the data to modelling the relationship between variables. This is the same regression model that we studied in the theory part.
 
 ```{r}
 library(openintro)
@@ -778,15 +2959,15 @@ stargazer(reg_1, type = "text")
 
 - We are checking the relationship between annual income and loan amount (we fit a line).
 
-- Interpretation of the intercept: the predicted loan amount when income is 0 (when the independent variable is 0, what is the value of the dependent variable).
+- Interpretation of the intercept: it is the predicted loan amount when income is 0 (when the independent variable is 0, what is the value of the dependent variable).
 
 - The slope is positive: loan amount and annual income move in the same direction. If income increases by 1 unit, the loan amount increases by 0.052 units. 0.052 is the magnitude, and we must always mention the unit.
 
 - Constant: at zero income, the predicted loan amount is 12,268.680 units.
 
-- R²: income explains only 10.5% of the variation in the loan amount. The remaining ~90% of the variation is not explained by this model.
+- $R^2$: income explains only 10.5% of the variation in the loan amount. The remaining \~90% of the variation is not explained by this model.
 
-Plot the fitted line ( OLS line )
+Plot the fitted line (OLS line)
 
 ```{r}
 ggplot(df, aes(
@@ -795,8 +2976,8 @@ ggplot(df, aes(
   geom_point()+
   geom_smooth(
     method = "lm",
-    intercept = coef(reg_1)[1], # coef from the regression the 1st coeff means intercept 
-    slope =  coef(reg_1)[2], # 2nd means the slope
+    intercept = coef(reg_1)[1],
+    slope =  coef(reg_1)[2], 
     color = "red",
     linewidth = 1)+
   theme_minimal()
@@ -810,8 +2991,8 @@ ggplot(df, aes(
   y = loan_amount ))+
   geom_point()+
   geom_abline(
-    intercept = coef(reg_1)[1], # coef from the regression the 1st coeff means intercept 
-    slope =  coef(reg_1)[2], # 2nd means the slope
+    intercept = coef(reg_1)[1], 
+    slope =  coef(reg_1)[2], 
     color = "red",
     linewidth = 1)+
   theme_minimal()
@@ -819,9 +3000,9 @@ ggplot(df, aes(
 
 ```
 
-**Now a regression with a categorical variable**
+### Regression with a Categorical Variable
 
-- we use factor() for categorical variable ( in case of regression )
+- We use factor() for a categorical variable (in the case of regression).
 
 ```{r}
 reg_2<- lm(loans_full_schema$loan_amount ~ factor(homeownership), data = df)
@@ -837,7 +3018,7 @@ stargazer(reg_2, type = "text")
 
 - One category is left out, and every coefficient is compared with this reference category.
 
-#### Class of 27/10/2026
+### Residuals and Categorical Regression
 
 ```{r}
 df$residuals <- residuals(reg_1)
@@ -857,11 +3038,11 @@ ggplot(df,
   theme_minimal()
 ```
 
-- The expected value of the residuals given X is zero, so the line through the residuals is horizontal: positive and negative residuals cancel out. E(u|X) = 0.
+- The expected value of the residuals given $X$ is zero, so the line through the residuals is horizontal: positive and negative residuals cancel out, $E(u|X)=0$.
 
 - The average of the residuals is always 0.
 
-**Now we are looking at categorical variable regression model**
+**Now we look at the categorical variable regression model.**
 
 ```{r}
 reg_2<- lm(df$annual_income ~ factor(df$homeownership), data = df)
@@ -875,7 +3056,7 @@ stargazer(reg_2,
           out = "Results/reg_1.ref")
 ```
 
-- If a variable has k categories, the regression reports (k-1) coefficients: one category is automatically omitted and serves as the benchmark.
+- If a variable has $k$ categories, the regression reports $(k-1)$ coefficients: one category is automatically omitted and serves as the benchmark.
 
 - The constant is the mean of the dependent variable for the benchmark category (all dummies equal to 0).
 
@@ -887,9 +3068,7 @@ stargazer(reg_2,
 df<- df|> filter(!is.na(df$homeownership)) |> mutate(
   home_dummy = case_when(homeownership == "MORTGAGE" ~ 1,
                          homeownership == "OWN" ~ 0,
-                         homeownership == "RENT"~ 0
-                         )
-)
+                         homeownership == "RENT"~ 0))
 ```
 
 ```{r}
@@ -904,68 +3083,275 @@ stargazer(reg_3,
           out = "Results/reg_1.ref")
 ```
 
-> #### **Multiple Regression**
+### Multiple Regression
 
 - We have two or more independent variables.
 
-- The explanatory power increases, and so does R².
+- The explanatory power increases, and so does $R^2$.
 
 - Which independent variables should we include? Suppose we have 5 candidate variables, all related to the dependent variable. We cannot include everything, so we use the **stepwise method**.
 
 - Stepwise selection has two versions: (i) backward and (ii) forward.
 
-- Backward: start with all variables and remove one at a time (first v5, then v4, and so on), checking the model fit (we look at R²) after each step.
+- Backward: start with all variables and remove one at a time (first v5, then v4, and so on), checking the model fit (we look at $R^2$) after each step.
 
-- Drop the variable whose removal gives the lowest fit, and keep the model where the fit is highest. This is the **backward elimination method**. **Forward** selection is the opposite: we start with no variables and add them one by one, and keep the model where R² is highest.
+- Drop the variable whose removal gives the lowest fit, and keep the model where the fit is highest. This is the **backward elimination method**. **Forward** selection is the opposite: we start with no variables and add them one by one, and keep the model where $R^2$ is highest.
 
-> ### Outliers in linear regression
+### Outliers in Linear Regression
 
 - An outlier is a point or a group of points that stands out from the rest of the data.
 
-- **Influential points:** outliers that change the slope of the line. These are the most harmful ones.
+- **Influential points:** Outliers that change the slope of the line. These are the most harmful ones.
 
 - If a point is in line with the bivariate model, it will not influence the least squares line (the slope stays the same).
 
-- **Good practice:** report one model with the outlier and one without it.
+- **Good practice:** Report one model with the outlier and one without it.
 
-#### Class of 02/11/2026
+### Multiple Regression Model (Continued)
 
-#### Multiple Regression Model
+- Example: Grades \~ Hours, with coefficient 0.7 and $R^2 = 0.32$. There is only one independent variable (hours) explaining the dependent variable (grades).
 
-- Example: Grades ~ Hours, with coefficient 0.7 and R² = 0.32. There is only one independent variable (hours) explaining the dependent variable (grades).
+- If we include more independent variables, the new model explains more variation, and its $R^2$ cannot be lower than that of model 1 (not less than 0.32).
 
-- If we include more independent variables, the new model explains more variation, and its R² cannot be lower than that of model 1 (not less than 0.32).
+- In multiple regression, we do not rely only on $R^2$, because $R^2$ also rises when we add irrelevant variables. So we use a new measure: adjusted $R^2$.
 
-- In multiple regression we do not rely only on R², because R² also rises when we add irrelevant variables. So we use a new measure: adjusted R².
+- When we add an independent variable, $R^2$ never decreases, but adjusted $R^2$ may decrease.
 
-- When we add an independent variable, R² never decreases, but adjusted R² may decrease.
+**Difference between** $R^2$ and adjusted $R^2$:
 
-- **Difference between R² and adjusted R²:**
+**The core equations**
 
-- The core equations
+- **RSS (Residual Sum of Squares):** Measures the absolute error unexplained by the regression model.
 
-  - **RSS (Residual Sum of Squares):** Measures the absolute error unexplained by the regression model. $$\text{RSS} = \sum_{i=1}^{n} (y_i - \hat{y}_i)^2 = \sum_{i=1}^{n} (y_i - \hat{\beta}_0 - \hat{\beta}_1 x_{1i} - \dots - \hat{\beta}_k x_{ki})^2$$
+$$\text{RSS} = \sum_{i=1}^{n} (y_i - \hat{y}_i)^2 = \sum_{i=1}^{n} (y_i - \hat{\beta}_0 - \hat{\beta}_1 x_{1i} - \dots - \hat{\beta}_k x_{ki})^2$$
 
-  - **TSS (Total Sum of Squares):** Measures the total variance present in the data relative to the sample mean. $$\text{TSS} = \sum_{i=1}^{n} (y_i - \bar{y})^2$$
+- **TSS (Total Sum of Squares):** Measures the total variance present in the data relative to the sample mean.
 
-    ### The Degrees of Freedom (why $n - k$ and $n - 1$)
+$$\text{TSS} = \sum_{i=1}^{n} (y_i - \bar{y})^2$$
 
-  To convert raw sums of squares into true, unbiased variance metrics, we must scale them by their respective Degrees of Freedom (DoF):
+**The Degrees of Freedom (why** $n-k$ **and** $n-1$**)**
 
-  - **RSS is divided by** $(n - k )$
-    - $n$ = Total sample size (number of data observations).
-    - $k$ = Number of independent predictor variables ( $\hat{\beta}_0$ ,$\hat{\beta}_1, \hat{\beta}_2, \dots, \hat{\beta}_k$).
-  - **TSS is divided by** $(n - 1)$
-    - *Mathematical Rule:* When calculating the total baseline variance before adding predictors, you only estimate one single parameter from the data: the sample mean ($\bar{y}$). Losing that $1$ degree of freedom leaves you with exactly $(n - 1)$.
+- To convert raw sums of squares into true, unbiased variance measures, we must scale them by their respective degrees of freedom (DoF).
 
-  Combining these components yields the complete mathematical expression for Adjusted $R^2$: $$\text{Adjusted } R^2 = 1 - \frac{\frac{\text{RSS}}{n - k }}{\frac{\text{TSS}}{n - 1}}$$
+- **RSS is divided by** $(n - k)$
 
-  - Standard errors
+  - $n$ = Total sample size (number of data observations).
+  - $k$ = Number of independent predictor variables ($\hat{\beta}_0$, $\hat{\beta}_1, \hat{\beta}_2, \dots, \hat{\beta}_k$).
 
-    - The standard deviation of the estimator.
+- **TSS is divided by** $(n - 1)$
 
-    - If we repeat the sampling process many times, we get a distribution of $\hat{\beta}_k$, and its standard deviation is the standard error.
+  - *Mathematical rule:* When calculating the total baseline variance before adding predictors, you only estimate one single parameter from the data: the sample mean ($\bar{y}$). Losing that 1 degree of freedom leaves you with exactly $(n - 1)$.
 
-    - The standard error of $\hat{\beta}$ is linked to the residuals $\hat{u}$: it is calculated from the errors.
+- Combining these components gives the complete mathematical expression for adjusted $R^2$:
 
-    - *(Notes to be completed.)*
+$$\text{Adjusted } R^2 = 1 - \frac{\frac{\text{RSS}}{n - k }}{\frac{\text{TSS}}{n - 1}}$$
+
+**Standard Errors**
+
+- The standard error is the standard deviation of the estimator.
+
+- If we repeat the sampling process many times, we get a distribution of $\hat{\beta}_k$, and its standard deviation is the standard error.
+
+- The standard error of $\hat{\beta}$ is linked to the residuals $\hat{u}$: it is calculated from the errors.
+
+### Hypothesis Testing and Manual Calculation of $R^2$
+
+```{r}
+
+library(openintro)
+library(stargazer)
+
+df<- loans_full_schema
+```
+
+```{r}
+
+reg_4<- lm(df$loan_amount~ df$annual_income, data = df)
+stargazer(reg_4, type= "text")
+```
+
+- Now we check the hypothesis and many more things.
+
+- Here we are rejecting the null hypothesis, which means we can say that this result is significant.
+
+- If we include more independent variables, our adjusted $R^2$ changes, but in this case the change is very minor, as shown below.
+
+```{r}
+reg_4<- lm(df$loan_amount~ df$annual_income + factor(df$homeownership), data = df)
+stargazer(reg_4, type= "text")
+```
+
+- Now we calculate $R^2$ manually from the formula.
+
+```{r}
+
+sum (resid(reg_4))
+```
+
+- The sum of the residuals is close to 0.
+
+```{r}
+RSS<- sum (resid(reg_4)^2)
+```
+
+- The sum of the squared residuals (RSS) is 935479336839.
+
+```{r}
+# 
+TSS<-  sum((df$loan_amount - mean(df$loan_amount))^2)
+```
+
+- Now we have RSS and TSS, so we can calculate $R^2$.
+
+```{r}
+
+r_square <- 1- (RSS/TSS)
+```
+
+- We checked, and it is the same as the value we got from the regression model.
+
+```{r}
+adj_r_square <- 1-(RSS/10000-3)/(TSS/10000-1)
+# we also checked adjusted r square. 
+```
+
+## Normal Distribution, LLN and CLT in R
+
+- Here we use R for the normal distribution, the standard normal distribution (SND), and the CLT, which we discussed in the theory part.
+
+```{r}
+
+# probability that our data will lie below this value (for example 2): it gives the left side, not the right side. 
+
+pnorm(2) 
+```
+
+- Like pnorm(2): what is the probability of our data on the left side of 2?
+
+```{r}
+pnorm(2, lower.tail = F) # lower.tail = F means calculating the right side area of the given value. 
+```
+
+```{r}
+onesdneg<- pnorm(-1, lower.tail = T)
+```
+
+```{r}
+onesd<- pnorm(1, lower.tail = F)
+```
+
+```{r}
+
+sd1<- (onesdneg+onesd) # if we remove sd1 from 100% we will get the area under 1 standard deviation. 
+```
+
+```{r}
+pnorm(0.001)
+```
+
+### Law of Large Numbers (LLN) and Central Limit Theorem (CLT)
+
+- The Central Limit Theorem is related to the LLN (Law of Large Numbers).
+
+- **LLN:** This is the property of a sample (only one sample).
+
+  - If we take small samples and increase the sample size, our sample statistics move closer and closer to the population parameter.
+
+  - If we are doing an experiment, collecting outcomes and taking their average, it is closer to the population parameter.
+
+  - The sample statistic is closest to the population parameter.
+
+- **CLT:** If we take many samples where the sample size is large, and take the mean of every sample, we put these means (averages) on the X-axis. This gives the distribution of the sample means, which is a normal distribution, and this is a bell-shaped curve.
+
+  - CLT is about many samples, not only one sample.
+
+  - **Under the CLT, the parameters of the normal distribution are:**
+
+    - Mean: the mean of the sample means is equal to the population parameter.
+
+    - SD: it becomes the standard error in the case of the CLT. This SD is equal to $SE = SD/\sqrt{n}$ (here $n$ = sample size). It means that if we increase $n$, the standard error reduces.
+
+    - The rule of thumb: usually $n > 30$, and the distribution takes the form of a normal distribution.
+
+    - Example: Rolling a Die
+
+      - Population distribution: (1) mean of the population, (2) standard deviation of the population: the square root of (Xi − Xbar) whole squared.
+
+    - If any distribution is originally not normally distributed, then after applying the CLT, our sample means are normally distributed.
+
+**Example: Dice**
+
+```{r}
+
+# roll a die 10,000 times 
+die<- sample(1:6, 10000, replace = T) # replace means any value can come again in another draw
+
+
+# here the LLN says that if we take the mean of it, it is closer to the population parameter
+```
+
+```{r}
+avgdie<- mean(die)
+avgdie
+```
+
+```{r}
+# calculating the cumulative average (like 6/1, (6+2)/2, (4+6+2)/3)
+
+cum_avg<- cumsum(die)/seq_along(die)
+cum_avg
+```
+
+```{r}
+# PLOT THE CUMULATIVE AVERAGE 
+plot(cum_avg, type = "l")
+```
+
+- This plot is for one sample only.
+
+- It becomes more stable as we increase $n$.
+
+```{r}
+plot(cum_avg, type = "l")
+abline(h = 3.5, col = "red", lwd = 2)
+```
+
+- This is the property of consistency, which means the sample statistic gets closer to the population parameter.
+
+```{r}
+set.seed(123)
+```
+
+```{r}
+b<- 5000
+n<- 20 
+```
+
+```{r}
+#Store the sample means
+means<- replicate(b,
+                  {x<- sample(1:6,n, replace = T)
+                  mean(x)})
+```
+
+```{r}
+# plot the sampling distribution
+
+hist(means, breaks = 30,
+     probability = T,
+     main = " Sampling Distribution of Sample Mean",
+     xlab = "Sample Mean")
+```
+
+```{r}
+# add the normal curve 
+hist(means, breaks = 30,
+     probability = T,
+     main = " Sampling Distribution of Sample Mean",
+     xlab = "Sample Mean")
+curve(dnorm(x, mean = 3.5,
+            sd = sqrt(35/12)/sqrt(20)),
+      add= T, lwd= 2, col= "red")
+```
+
+- This process is known as re-sampling and bootstrapping.
