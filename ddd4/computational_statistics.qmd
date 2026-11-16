@@ -3299,7 +3299,7 @@ avgdie
 # calculating the cumulative average (like 6/1, (6+2)/2, (4+6+2)/3)
 
 cum_avg<- cumsum(die)/seq_along(die)
-cum_avg
+
 ```
 
 ```{r}
