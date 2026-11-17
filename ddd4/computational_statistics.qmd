@@ -749,7 +749,7 @@ Both are positively related to X, but which one is stronger?
 **Example**
 
 | X | Y | $X_i-\bar X$ | $Y_i-\bar Y$ | $(X_i-\bar X)(Y_i-\bar Y)$ | $(X_i-\bar X)^2$ | $(Y_i-\bar Y)^2$ |
-|----------|----------|----------|----------|------------|----------|----------|
+|-----------|-----------|-----------|-----------|-----------|-----------|-----------|
 | 1 | 4 | -3 | 0 | 0 | 9 | 0 |
 | 3 | 2 | -1 | -2 | +2 | 1 | 4 |
 | 5 | 6 | 1 | 2 | +2 | 1 | 4 |
@@ -2229,7 +2229,6 @@ Standard scale.
 
 **Image needs to be inserted**
 
-
 ## Practical Work in R
 
 ### Loading Data Sets and Libraries
@@ -3354,3 +3353,83 @@ curve(dnorm(x, mean = 3.5,
 ```
 
 - This process is known as re-sampling and bootstrapping.
+
+#### Bootstrapping 
+
+- This whole process is known as simulation.
+
+```{r}
+# install.packages("boot")
+library(boot)
+```
+
+```{r}
+library(openintro)
+data<- loans_full_schema
+```
+
+```{r}
+library(tidyverse)
+my_data<- data|> select(annual_income, loan_amount)
+
+# keeping two variables for our sample. 
+```
+
+```{r}
+# resampling  bootstrapping using a for loop - manually 
+# individually we are selecting a row - means selecting an individual
+#each row has been selected
+
+B <- 999 # number of resampling and each sample has length of 10k as we have in our original dataset 
+
+statistic  <- vector("numeric", B) # emply vector with length B 
+
+for(i in 1:B){
+  row_numbers <- sample(1:nrow(my_data), nrow(my_data), # row_numbers it shows only last sample rows 
+                        replace = T)
+  
+  sample_data <- my_data[row_numbers,]
+  
+  statistic[i] <- cor(sample_data$annual_income, sample_data$loan_amount)
+}
+
+# now if we are plotting the corelation 
+
+
+```
+
+```{r}
+hist(statistic)
+```
+
+```{r}
+library(boot)
+boot_func<- function(my_data, row_numbers_1, method = "pearson"){
+  
+  sample_data_1<- my_data[row_numbers_1,]
+  
+  return(cor(sample_data_1[,1], sample_data_1[,2], method = method))
+  
+}
+
+```
+
+```{r}
+boot_values<- boot(my_data,
+                   boot_func,
+                   999)
+```
+
+```{r}
+hist(boot_values$t)
+```
+
+```{r}
+boot.ci(boot_values)
+```
+
+```{r}
+# get the bootstrap CI 
+
+boot.ci(boot_values, type = "perc")
+```
