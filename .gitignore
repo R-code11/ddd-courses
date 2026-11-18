@@ -6,3 +6,4 @@
 /.quarto/
 **/*.quarto_ipynb
 data/ddd2/RAW_DATA/ICPSR_36151/INDUL_DATA/
+data/ddd2/RAW_DATA/ICPSR_36151/HH_DATA/HH_DATA.dta
