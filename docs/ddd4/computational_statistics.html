@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.20">
+<meta name="generator" content="quarto-1.12.3">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -61,7 +61,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+@media print {
+  html {
+    color-scheme: light only;
+  }
+  html, body, pre, code {
+    background-color: transparent;
+  }
+  body, a, a:visited, blockquote {
+    color: black;
+  }
+  pre, code {
+    padding: 0;
+  }
+  p, h2, h3 {
+    orphans: 3;
+    widows: 3;
+  }
+  h2, h3, h4 {
+    page-break-after: avoid;
+  }
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,14 +92,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-17888a1159294d3eb470f19f6f52f5a5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c65da67e2ccd7271deb104e05bb4b4d6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f0ab9666508104de06b2e649e6cfb0b4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d944fe2f49d5748c16a886ad4bce55d8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -142,19 +163,18 @@ window.Quarto = {
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Data, Democracy and Development</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -255,6 +275,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -263,7 +284,7 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -412,7 +433,7 @@ window.Quarto = {
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="computational_statistics.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
@@ -460,9 +481,7 @@ window.Quarto = {
 </section>
 <section id="mean" class="level3">
 <h3 class="anchored" data-anchor-id="mean">Mean</h3>
-<p><span class="math display">\[
-\bar{x}=\frac{\sum x_i}{n}
-\]</span></p>
+<p><span class="math display">\[\bar{x}=\frac{\sum x_i}{n}\]</span></p>
 <p>Where:</p>
 <ul>
 <li><span class="math inline">\(x_i\)</span> = Data</li>
@@ -476,13 +495,9 @@ window.Quarto = {
 <li>It depends on the number of observations.</li>
 </ul>
 <p>For an odd number of observations:</p>
-<p><span class="math display">\[
-\frac{n+1}{2}
-\]</span></p>
+<p><span class="math display">\[\frac{n+1}{2}\]</span></p>
 <p>For an even number of observations:</p>
-<p><span class="math display">\[
-\text{Median}= \frac{\left(\frac n2\right)+\left(\frac n2+1\right)}{2}
-\]</span></p>
+<p><span class="math display">\[\text{Median}= \frac{\left(\frac n2\right)+\left(\frac n2+1\right)}{2}\]</span></p>
 </section>
 <section id="mode" class="level3">
 <h3 class="anchored" data-anchor-id="mode">Mode</h3>
@@ -531,9 +546,7 @@ window.Quarto = {
 <li>Sum of all the observation frequencies.</li>
 <li>It gives the total data points.</li>
 </ul>
-<p><span class="math display">\[
-\sum f=N
-\]</span></p>
+<p><span class="math display">\[\sum f=N\]</span></p>
 <p>Where:</p>
 <ul>
 <li><p><span class="math inline">\(N\)</span> = Total number of observations.</p></li>
@@ -542,9 +555,7 @@ window.Quarto = {
 <li><p>The number obtained after dividing is used to check the cumulative frequency and identify which frequency includes this value to find the median class.</p></li>
 </ul>
 <p><strong>Median Formula:</strong></p>
-<p><span class="math display">\[
-Median=L+\left(\frac{N/2-cf}{f}\right)\times h
-\]</span></p>
+<p><span class="math display">\[Median=L+\left(\frac{N/2-cf}{f}\right)\times h\]</span></p>
 <p>Where:</p>
 <ul>
 <li><p><span class="math inline">\(L\)</span> = Lower limit of the median class.</p></li>
@@ -555,9 +566,7 @@ Median=L+\left(\frac{N/2-cf}{f}\right)\times h
 <li><p>For median, look at the cumulative frequency.</p></li>
 </ul>
 <p><strong>Mode Formula:</strong></p>
-<p><span class="math display">\[
-Mode=L+\left(\frac{f_1-f_0}{2f_1-f_0-f_2}\right)\times h
-\]</span></p>
+<p><span class="math display">\[Mode=L+\left(\frac{f_1-f_0}{2f_1-f_0-f_2}\right)\times h\]</span></p>
 <p>Where:</p>
 <ul>
 <li><span class="math inline">\(L\)</span> = Lower limit of the modal class.</li>
@@ -574,38 +583,26 @@ Mode=L+\left(\frac{f_1-f_0}{2f_1-f_0-f_2}\right)\times h
 <li>It measures, on average, how far the data is in both directions (right and left) from any central tendency (mostly the mean).</li>
 <li>We find the central point (mostly the mean).</li>
 </ul>
-<p><span class="math display">\[
-\frac{\sum(x_i-\bar{x})^2}{n}
-\]</span></p>
+<p><span class="math display">\[\frac{\sum(x_i-\bar{x})^2}{n}\]</span></p>
 <ul>
 <li>Variance is the average of the squared deviations.</li>
 </ul>
 <p><strong>Mean Deviation:</strong></p>
-<p><span class="math display">\[
-(x_i-\bar{x})
-\]</span></p>
+<p><span class="math display">\[(x_i-\bar{x})\]</span></p>
 <ul>
 <li>The average of the deviations is always zero.</li>
 </ul>
-<p><span class="math display">\[
-\sum(x_i-\bar{x})=0
-\]</span></p>
+<p><span class="math display">\[\sum(x_i-\bar{x})=0\]</span></p>
 <ul>
 <li>So, we add one more column:</li>
 </ul>
-<p><span class="math display">\[
-(x_i-\bar{x})^2
-\]</span></p>
+<p><span class="math display">\[(x_i-\bar{x})^2\]</span></p>
 <ul>
 <li>Instead of creating <span class="math inline">\((x_i-\bar{x})\)</span>, we can create the modulus:</li>
 </ul>
-<p><span class="math display">\[
-|x_i-\bar{x}|
-\]</span></p>
+<p><span class="math display">\[|x_i-\bar{x}|\]</span></p>
 <p>Example:</p>
-<p><span class="math display">\[
-|-5|=+5
-\]</span></p>
+<p><span class="math display">\[|-5|=+5\]</span></p>
 <ul>
 <li>There will be a difference between <span class="math inline">\((x_i-\bar{x})\)</span> and the absolute value.</li>
 <li>Outliers are given high importance in this calculation.</li>
@@ -670,9 +667,7 @@ Mode=L+\left(\frac{f_1-f_0}{2f_1-f_0-f_2}\right)\times h
 </ul>
 <p><strong>Proportion (not mean, in the case of binary variables):</strong></p>
 <p>Example:</p>
-<p><span class="math display">\[
-0.62\ \text{Rural}
-\]</span></p>
+<p><span class="math display">\[0.62\ \text{Rural}\]</span></p>
 <p>This means 62% of the population comes under Rural.</p>
 <ul>
 <li>Proportion is the part of the full sample, showing how much of the sample is represented as a percentage.</li>
@@ -729,9 +724,7 @@ Mode=L+\left(\frac{f_1-f_0}{2f_1-f_0-f_2}\right)\times h
 <ul>
 <li>Out of a 100% sample, 30% come from the North, 60% from the South, and 10% from the West.</li>
 </ul>
-<p><span class="math display">\[
-North+South+West=100\%
-\]</span></p>
+<p><span class="math display">\[North+South+West=100\%\]</span></p>
 </section>
 </section>
 <section id="relationship-between-two-variables" class="level2">
@@ -857,9 +850,7 @@ North+South+West=100\%
 </tbody>
 </table>
 <p><strong>Formula:</strong></p>
-<p><span class="math display">\[
-\sum(x_i-\bar{x})(y_i-\bar{y})
-\]</span></p>
+<p><span class="math display">\[\sum(x_i-\bar{x})(y_i-\bar{y})\]</span></p>
 <ul>
 <li><p>This is the numerator.</p></li>
 <li><p>We need to take care of the units in the formula because they can create a problem.</p></li>
@@ -869,28 +860,20 @@ North+South+West=100\%
 <li><p>That is why we use standard deviation.</p></li>
 </ul>
 <p><strong>Standard Deviation:</strong></p>
-<p><span class="math display">\[
-SD=\sqrt{\frac{\sum(x_i-\bar{x})^2}{n}}
-\]</span></p>
+<p><span class="math display">\[SD=\sqrt{\frac{\sum(x_i-\bar{x})^2}{n}}\]</span></p>
 <ul>
 <li>The units will again become simple units.</li>
 </ul>
 <p><strong>Correlation Coefficient Formula:</strong></p>
-<p><span class="math display">\[
-r= \frac{\sum(x_i-\bar{x})(y_i-\bar{y})}
-{\sqrt{\sum(x_i-\bar{x})^2\sum(y_i-\bar{y})^2}}
-\]</span></p>
+<p><span class="math display">\[r= \frac{\sum(x_i-\bar{x})(y_i-\bar{y})}
+{\sqrt{\sum(x_i-\bar{x})^2\sum(y_i-\bar{y})^2}}\]</span></p>
 </section>
 <section id="correlation-coefficient" class="level3">
 <h3 class="anchored" data-anchor-id="correlation-coefficient">Correlation Coefficient</h3>
-<p><span class="math display">\[
-r=\frac{Cov(x,y)}{\sigma_x\cdot\sigma_y}
-\]</span></p>
-<p><span class="math display">\[
-= \frac{\frac{\sum(x_i-\bar{x})(y_i-\bar{y})}{n}}
+<p><span class="math display">\[r=\frac{Cov(x,y)}{\sigma_x\cdot\sigma_y}\]</span></p>
+<p><span class="math display">\[= \frac{\frac{\sum(x_i-\bar{x})(y_i-\bar{y})}{n}}
 {\sqrt{\frac{\sum(x_i-\bar{x})^2}{n}}\cdot
-\sqrt{\frac{\sum(y_i-\bar{y})^2}{n}}}
-\]</span></p>
+\sqrt{\frac{\sum(y_i-\bar{y})^2}{n}}}\]</span></p>
 <ul>
 <li>We need to calculate the average; that is why we divide by <span class="math inline">\(n\)</span>.</li>
 </ul>
@@ -898,9 +881,7 @@ r=\frac{Cov(x,y)}{\sigma_x\cdot\sigma_y}
 <ul>
 <li>It lies between -1 and +1.</li>
 </ul>
-<p><span class="math display">\[
--1\leq r\leq +1
-\]</span></p>
+<p><span class="math display">\[-1\leq r\leq +1\]</span></p>
 <ul>
 <li>Negative values indicate negative association.</li>
 <li>Positive values indicate positive association.</li>
@@ -1187,23 +1168,13 @@ r=\frac{Cov(x,y)}{\sigma_x\cdot\sigma_y}
 </ul>
 <p><strong>1. Frequentist</strong></p>
 <p>(To check the proportion of defective bulbs)</p>
-<p><span class="math display">\[
-\frac{\text{Number of defective bulbs}}{\text{Total sample}}
-\]</span></p>
-<p><span class="math display">\[
-=\frac{18}{100}=18\%
-\]</span></p>
+<p><span class="math display">\[\frac{\text{Number of defective bulbs}}{\text{Total sample}}\]</span></p>
+<p><span class="math display">\[=\frac{18}{100}=18\%\]</span></p>
 <p><strong>2. Bayesian</strong></p>
 <p>Prior + Current Information</p>
-<p><span class="math display">\[
-(20+18),\ (80+82)
-\]</span></p>
-<p><span class="math display">\[
-38,\ 162
-\]</span></p>
-<p><span class="math display">\[
-=\frac{38}{200}=19\%
-\]</span></p>
+<p><span class="math display">\[(20+18),\ (80+82)\]</span></p>
+<p><span class="math display">\[38,\ 162\]</span></p>
+<p><span class="math display">\[=\frac{38}{200}=19\%\]</span></p>
 </section>
 </section>
 <section id="before-regression" class="level2">
@@ -1332,66 +1303,42 @@ r=\frac{Cov(x,y)}{\sigma_x\cdot\sigma_y}
 </tr>
 </tbody>
 </table>
-<p><span class="math display">\[
-\bar X=4,\quad \bar Y=4
-\]</span></p>
+<p><span class="math display">\[\bar X=4,\quad \bar Y=4\]</span></p>
 <ul>
 <li>Covariance is unit-dependent, so we need to quantify it.</li>
 </ul>
 </section>
 <section id="covariance" class="level3">
 <h3 class="anchored" data-anchor-id="covariance">Covariance</h3>
-<p><span class="math display">\[
-Cov(x,y)=\frac{\sum (x_i-\bar x)(y_i-\bar y)}{n}
-\]</span></p>
+<p><span class="math display">\[Cov(x,y)=\frac{\sum (x_i-\bar x)(y_i-\bar y)}{n}\]</span></p>
 <ul>
 <li><span class="math inline">\(\sum(x_i-\bar x)\)</span> and <span class="math inline">\(\sum(y_i-\bar y)\)</span> are always 0.</li>
 <li>So, we need the average squared deviation:</li>
 </ul>
-<p><span class="math display">\[
-(x_i-\bar x)^2,\quad (y_i-\bar y)^2
-\]</span></p>
+<p><span class="math display">\[(x_i-\bar x)^2,\quad (y_i-\bar y)^2\]</span></p>
 </section>
 <section id="variance-1" class="level3">
 <h3 class="anchored" data-anchor-id="variance-1">Variance</h3>
-<p><span class="math display">\[
-Variance=\frac{\sum(x_i-\bar x)^2}{4}
-\]</span></p>
+<p><span class="math display">\[Variance=\frac{\sum(x_i-\bar x)^2}{4}\]</span></p>
 <ul>
 <li>Unit × Unit = Unit².</li>
 </ul>
 </section>
 <section id="standard-deviation" class="level3">
 <h3 class="anchored" data-anchor-id="standard-deviation">Standard Deviation</h3>
-<p><span class="math display">\[
-\sigma=\sqrt{Variance}
-\]</span></p>
+<p><span class="math display">\[\sigma=\sqrt{Variance}\]</span></p>
 </section>
 <section id="correlation-coefficient-2" class="level3">
 <h3 class="anchored" data-anchor-id="correlation-coefficient-2">Correlation Coefficient</h3>
-<p><span class="math display">\[
-r=\frac{Cov(x,y)}{\sigma_x \cdot \sigma_y}
-\]</span></p>
+<p><span class="math display">\[r=\frac{Cov(x,y)}{\sigma_x \cdot \sigma_y}\]</span></p>
 <p>Given:</p>
-<p><span class="math display">\[
-\sum(x_i-\bar x)^2=20
-\]</span></p>
-<p><span class="math display">\[
-\sum(y_i-\bar y)^2=8
-\]</span></p>
-<p><span class="math display">\[
-\sum(x_i-\bar x)(y_i-\bar y)=4
-\]</span></p>
+<p><span class="math display">\[\sum(x_i-\bar x)^2=20\]</span></p>
+<p><span class="math display">\[\sum(y_i-\bar y)^2=8\]</span></p>
+<p><span class="math display">\[\sum(x_i-\bar x)(y_i-\bar y)=4\]</span></p>
 <p>Therefore,</p>
-<p><span class="math display">\[
-r=\frac{4}{\sqrt{20\times8}}
-\]</span></p>
-<p><span class="math display">\[
-=\frac{4}{\sqrt{160}}
-\]</span></p>
-<p><span class="math display">\[
-\boxed{r=0.31}
-\]</span></p>
+<p><span class="math display">\[r=\frac{4}{\sqrt{20\times8}}\]</span></p>
+<p><span class="math display">\[=\frac{4}{\sqrt{160}}\]</span></p>
+<p><span class="math display">\[\boxed{r=0.31}\]</span></p>
 <ul>
 <li>The correlation between X and Y is positive.</li>
 <li>(Stronger or weaker?)</li>
@@ -1422,9 +1369,7 @@ r=\frac{4}{\sqrt{20\times8}}
 <p><strong>Event:</strong> An event is a subset of the sample space.</p>
 <p><strong>Example:</strong> Getting an even number when rolling a die.</p>
 <p>Probability of getting an even number:</p>
-<p><span class="math display">\[
-P(E)=\frac{3}{6}=\frac{1}{2}=50\%
-\]</span></p>
+<p><span class="math display">\[P(E)=\frac{3}{6}=\frac{1}{2}=50\%\]</span></p>
 <p><strong>Outcome:</strong> One possible result of a random experiment.</p>
 <ul>
 <li><p><strong>Variance</strong> is for one variable.</p></li>
@@ -1434,9 +1379,7 @@ P(E)=\frac{3}{6}=\frac{1}{2}=50\%
 <li><p><strong>Probability</strong> measures the likelihood of an event occurring.</p></li>
 </ul>
 <p>For an event:</p>
-<p><span class="math display">\[
-0 \leq P(E) \leq 1
-\]</span></p>
+<p><span class="math display">\[0 \leq P(E) \leq 1\]</span></p>
 <ul>
 <li><p>Probability can be written in fractions, proportions, and percentages.</p></li>
 <li><p>Increase the number of repetitions to get a more accurate result.</p></li>
@@ -1448,12 +1391,8 @@ P(E)=\frac{3}{6}=\frac{1}{2}=50\%
 <li>When the probability of all outcomes is equal, they are known as equally likely outcomes.</li>
 </ul>
 <p>Example: Die rolling</p>
-<p><span class="math display">\[
-S=\{1,2,3,4,5,6\}
-\]</span></p>
-<p><span class="math display">\[
-P(\text{each outcome})= \frac{1}{6},\frac{1}{6},\frac{1}{6},\frac{1}{6},\frac{1}{6},\frac{1}{6}
-\]</span></p>
+<p><span class="math display">\[S=\{1,2,3,4,5,6\}\]</span></p>
+<p><span class="math display">\[P(\text{each outcome})= \frac{1}{6},\frac{1}{6},\frac{1}{6},\frac{1}{6},\frac{1}{6},\frac{1}{6}\]</span></p>
 <p><strong>Mutually Exclusive Events</strong></p>
 <ul>
 <li>Mutually exclusive events mean that there is nothing common between two events.</li>
@@ -1479,25 +1418,17 @@ P(\text{each outcome})= \frac{1}{6},\frac{1}{6},\frac{1}{6},\frac{1}{6},\frac{1}
 <li>Representing the outcomes of an experiment by a rule in numbers is known as a <strong>Random Variable</strong>.</li>
 </ul>
 <p>Example:</p>
-<p><span class="math display">\[
-S=\{H,T\}
-\]</span></p>
-<p><span class="math display">\[
-\text{Random Variable} \rightarrow \{1,2\}
-\]</span></p>
+<p><span class="math display">\[S=\{H,T\}\]</span></p>
+<p><span class="math display">\[\text{Random Variable} \rightarrow \{1,2\}\]</span></p>
 <ul>
 <li><strong>Function:</strong> It takes input and converts it into output.</li>
 </ul>
-<p><span class="math display">\[
-y=f(x)
-\]</span></p>
+<p><span class="math display">\[y=f(x)\]</span></p>
 <ul>
 <li><span class="math inline">\(S=\{H,T\}\)</span> (A Random Variable is mostly written in capital letters, and the output or value is mostly represented in small letters.)</li>
 </ul>
 <p><strong>Function of Random Variable:</strong></p>
-<p><span class="math display">\[
-f:S\rightarrow R
-\]</span></p>
+<p><span class="math display">\[f:S\rightarrow R\]</span></p>
 <p>Where:</p>
 <ul>
 <li><span class="math inline">\(S\)</span> = Sample Space</li>
@@ -1509,13 +1440,9 @@ f:S\rightarrow R
 <li>Values of random variables are random.</li>
 </ul>
 <p><strong>Experiment:</strong> Tossing 2 coins at the same time.</p>
-<p><span class="math display">\[
-S=\{HH,HT,TH,TT\}
-\]</span></p>
+<p><span class="math display">\[S=\{HH,HT,TH,TT\}\]</span></p>
 <p>Our interest: How many heads do we get?</p>
-<p><span class="math display">\[
-X=\{2,1,1,0\}
-\]</span></p>
+<p><span class="math display">\[X=\{2,1,1,0\}\]</span></p>
 <p>This is our Random Variable.</p>
 <p>S = <strong>Image needs to be inserted</strong></p>
 <p>X (No.&nbsp;of heads) → Random variable</p>
@@ -1531,9 +1458,7 @@ X=\{2,1,1,0\}
 <li>Different outcomes can produce the same value of a random variable.</li>
 </ul>
 <p>One case:</p>
-<p><span class="math display">\[
-P(X=0)=P(TT)=\frac{1}{4}
-\]</span></p>
+<p><span class="math display">\[P(X=0)=P(TT)=\frac{1}{4}\]</span></p>
 <p>The probability distribution is:</p>
 <table class="caption-top table">
 <thead>
@@ -1554,9 +1479,7 @@ P(X=0)=P(TT)=\frac{1}{4}
 </tbody>
 </table>
 <p>Discrete Random Variable</p>
-<p><span class="math display">\[
-P(X=x)
-\]</span></p>
+<p><span class="math display">\[P(X=x)\]</span></p>
 <p>→ Probability distribution of a discrete random variable.</p>
 <p>Probability of a random variable (<span class="math inline">\(X\)</span>) taking a particular value.</p>
 <p>→ The sum of the probabilities is always 1 (100%).</p>
@@ -1582,35 +1505,23 @@ P(X=x)
 <p>Expected value is always for a random variable.</p>
 <p>(Mean probability of the values)</p>
 <p><span class="math inline">\(X\)</span> = No.&nbsp;of heads.</p>
-<p><span class="math display">\[
-E(X)
-\]</span></p>
+<p><span class="math display">\[E(X)\]</span></p>
 <p>= In the long run, on average, the number of heads.</p>
 <p>(Average of the random variable in the long run)</p>
 <p>From Table 1:</p>
-<p><span class="math display">\[
-E(X)=\sum x\cdot P(X=x)
-\]</span></p>
+<p><span class="math display">\[E(X)=\sum x\cdot P(X=x)\]</span></p>
 <p>(Weighted average)</p>
-<p><span class="math display">\[
-=0(1/4)+1(2/4)+2(1/4)
-\]</span></p>
-<p><span class="math display">\[
-=1
-\]</span></p>
+<p><span class="math display">\[=0(1/4)+1(2/4)+2(1/4)\]</span></p>
+<p><span class="math display">\[=1\]</span></p>
 <p>(Average number of heads = 1)</p>
 <p><span class="math inline">\(E(X)\)</span> of a discrete random variable can be a decimal as well. We cannot guess it from the values.</p>
 <p>Example: Rolling a Dice</p>
 <p><span class="math inline">\(S = 6\)</span></p>
 <p>Probability = 1/6</p>
 <p>So,</p>
-<p><span class="math display">\[
-1\times\frac16+2\times\frac16+3\times\frac16+
-4\times\frac16+5\times\frac16+6\times\frac16
-\]</span></p>
-<p><span class="math display">\[
-=3.5
-\]</span></p>
+<p><span class="math display">\[1\times\frac16+2\times\frac16+3\times\frac16+
+4\times\frac16+5\times\frac16+6\times\frac16\]</span></p>
+<p><span class="math display">\[=3.5\]</span></p>
 <p>(It is not a discrete random variable.)</p>
 <p>→ It is an average of the discrete random variable.</p>
 </section>
@@ -1618,9 +1529,7 @@ E(X)=\sum x\cdot P(X=x)
 <h3 class="anchored" data-anchor-id="moving-from-discrete-to-continuous-random-variable">Moving from Discrete to Continuous Random Variable</h3>
 <p><span class="math inline">\(X\)</span> = Continuous</p>
 <p>Example: Height</p>
-<p><span class="math display">\[
-144 &lt; X &lt; 150 \text{ cm}
-\]</span></p>
+<p><span class="math display">\[144 &lt; X &lt; 150 \text{ cm}\]</span></p>
 <p>(Range)</p>
 <p>(We always talk about the range, not a particular value.)</p>
 <p>Probability</p>
@@ -1628,9 +1537,7 @@ E(X)=\sum x\cdot P(X=x)
 <ul>
 <li>The sum of this area = 1.</li>
 </ul>
-<p><span class="math display">\[
-\int_{140}^{180} p(x)\,dx=1
-\]</span></p>
+<p><span class="math display">\[\int_{140}^{180} p(x)\,dx=1\]</span></p>
 <p>(Integration for a continuous variable)</p>
 <p><strong>Image needs to be inserted</strong></p>
 </section>
@@ -1638,9 +1545,7 @@ E(X)=\sum x\cdot P(X=x)
 <section id="regression-basics" class="level2">
 <h2 class="anchored" data-anchor-id="regression-basics">Regression Basics</h2>
 <p>If</p>
-<p><span class="math display">\[
-cor(x,y)=0.3=cor(y,x)
-\]</span></p>
+<p><span class="math display">\[cor(x,y)=0.3=cor(y,x)\]</span></p>
 <p>Same because we are not mentioning which one is affecting the other.</p>
 <p>Correlation Analysis</p>
 <p>(<span class="math inline">\(x\)</span>) impacting <span class="math inline">\(y\)</span>.</p>
@@ -1651,28 +1556,18 @@ cor(x,y)=0.3=cor(y,x)
 <li><p>Economic Theory → Making Statements.</p></li>
 <li><p>Statement → Convert into mathematical form:</p></li>
 </ul>
-<p><span class="math display">\[
-x=a+by
-\]</span></p>
+<p><span class="math display">\[x=a+by\]</span></p>
 <p>Hypothesis:</p>
 <p>If income increases ↑ Consumption ↑</p>
 <p>Mathematical form:</p>
-<p><span class="math display">\[
-y=a+bx
-\]</span></p>
-<p><span class="math display">\[
-0&lt;b&lt;1
-\]</span></p>
+<p><span class="math display">\[y=a+bx\]</span></p>
+<p><span class="math display">\[0&lt;b&lt;1\]</span></p>
 <ul>
 <li>In addition to income, other variables (<span class="math inline">\(u\)</span>) may impact consumption.</li>
 </ul>
-<p><span class="math display">\[
-y=a+bx+u
-\]</span></p>
+<p><span class="math display">\[y=a+bx+u\]</span></p>
 <p><span class="math inline">\(u\)</span> = Error term / Disturbance term.</p>
-<p><span class="math display">\[
-\underbrace{y=a+bx}_{\text{Linear regression model}}
-\]</span></p>
+<p><span class="math display">\[\underbrace{y=a+bx}_{\text{Linear regression model}}\]</span></p>
 <p>Regression</p>
 <ul>
 <li>Regression + 2 or more variables (Regression means going back).</li>
@@ -1755,18 +1650,14 @@ y=a+bx+u
 <li>Depends on more than one independent variable.</li>
 </ul></li>
 </ul>
-<p><span class="math display">\[
-Y = \beta_1 + \beta_2 X
-\]</span></p>
+<p><span class="math display">\[Y = \beta_1 + \beta_2 X\]</span></p>
 <p>(Linear Relationship)</p>
 <ul>
 <li>This gives us only dots, not the variation between the dots.</li>
 <li>Always linear.</li>
 <li><span class="math inline">\(Y\)</span> = Straight Line.</li>
 </ul>
-<p><span class="math display">\[
-Y = \alpha + \beta X
-\]</span></p>
+<p><span class="math display">\[Y = \alpha + \beta X\]</span></p>
 <p>→ Non-linear (Included Error Term).</p>
 <ul>
 <li>This is only population data. Until now, we have not talked about the sample dataset.</li>
@@ -1776,9 +1667,7 @@ Y = \alpha + \beta X
 <li>Try to find out <span class="math inline">\(\beta_1\)</span> and <span class="math inline">\(\beta_0\)</span>.</li>
 <li>From the full population, calculate the average:</li>
 </ul>
-<p><span class="math display">\[
-E(X)
-\]</span></p>
+<p><span class="math display">\[E(X)\]</span></p>
 <p>↓</p>
 <p>Unconditional Expectation</p>
 <p>↓</p>
@@ -1796,12 +1685,8 @@ E(X)
 <p><strong>Image needs to be inserted</strong></p>
 <p>Graph for the particular individual for any given mean.</p>
 <p>When we change <span class="math inline">\(X\)</span>, our expected value changes:</p>
-<p><span class="math display">\[
-E(Y|X) = f(X)
-\]</span></p>
-<p><span class="math display">\[
-E(Y|X) = \beta_0 + \beta_1 X
-\]</span></p>
+<p><span class="math display">\[E(Y|X) = f(X)\]</span></p>
+<p><span class="math display">\[E(Y|X) = \beta_0 + \beta_1 X\]</span></p>
 <p>If <span class="math inline">\(X\)</span> increases, on average <span class="math inline">\(Y\)</span> will increase, and the relationship will be linear.</p>
 <p>↓</p>
 <p>Population Regression Function (PRF)</p>
@@ -1842,14 +1727,10 @@ E(Y|X) = \beta_0 + \beta_1 X
 <li><span class="math inline">\(u_i\)</span> (Residuals)</li>
 </ul>
 <p>These are the population estimators.</p>
-<p><span class="math display">\[
-Y_i=\hat{\beta}_0+\hat{\beta}_1X_i+\hat{u}_i
-\]</span></p>
+<p><span class="math display">\[Y_i=\hat{\beta}_0+\hat{\beta}_1X_i+\hat{u}_i\]</span></p>
 <p>(We know <span class="math inline">\(\hat{\beta}_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span>, which are close to <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_1\)</span>.)</p>
 <p>Get the values, which are known as regression.</p>
-<p><span class="math display">\[
-\hat{u}_i \text{ (very low)}
-\]</span></p>
+<p><span class="math display">\[\hat{u}_i \text{ (very low)}\]</span></p>
 <p>Best guess of the population.</p>
 <ul>
 <li>Linear Regression</li>
@@ -1881,26 +1762,16 @@ Y_i=\hat{\beta}_0+\hat{\beta}_1X_i+\hat{u}_i
 <li><p>We are not focusing on the values of residuals.</p></li>
 <li><p>We do not minimize <span class="math inline">\(u_i\)</span>; we take the square of it.</p></li>
 </ul>
-<p><span class="math display">\[
-u_i^2
-\]</span></p>
+<p><span class="math display">\[u_i^2\]</span></p>
 <p>OLS (Ordinary Least Squares)</p>
 <p>It gives more weight to big values.</p>
 <p>Example: 5 becomes 25 (more weight).</p>
 <p>Find the square of the residuals.</p>
-<p><span class="math display">\[
-\sum \hat{u}_i^2 = \text{Minimum}
-\]</span></p>
+<p><span class="math display">\[\sum \hat{u}_i^2 = \text{Minimum}\]</span></p>
 <p>Now we can calculate:</p>
-<p><span class="math display">\[
-\hat{Y}_i=\hat{\beta}_0+\hat{\beta}_1X_i
-\]</span></p>
-<p><span class="math display">\[
-Y_i=\hat{Y}_i+\hat{u}_i
-\]</span></p>
-<p><span class="math display">\[
-\Rightarrow \hat{u}_i=Y_i-\hat{Y}_i
-\]</span></p>
+<p><span class="math display">\[\hat{Y}_i=\hat{\beta}_0+\hat{\beta}_1X_i\]</span></p>
+<p><span class="math display">\[Y_i=\hat{Y}_i+\hat{u}_i\]</span></p>
+<p><span class="math display">\[\Rightarrow \hat{u}_i=Y_i-\hat{Y}_i\]</span></p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1942,16 +1813,10 @@ Y_i=\hat{Y}_i+\hat{u}_i
 </tr>
 </tbody>
 </table>
-<p><span class="math display">\[
-\sum \hat{u}_i^2=12.220
-\]</span></p>
+<p><span class="math display">\[\sum \hat{u}_i^2=12.220\]</span></p>
 <p>If:</p>
-<p><span class="math display">\[
-\hat{\beta}_0=1.572
-\]</span></p>
-<p><span class="math display">\[
-\hat{\beta}_1=1.357
-\]</span></p>
+<p><span class="math display">\[\hat{\beta}_0=1.572\]</span></p>
+<p><span class="math display">\[\hat{\beta}_1=1.357\]</span></p>
 <ol type="1">
 <li><p><span class="math inline">\(1.572+1.357(1)=2.929\)</span></p></li>
 <li><p><span class="math inline">\(1.572+1.357(4)=7.000\)</span></p></li>
@@ -1959,84 +1824,56 @@ Y_i=\hat{Y}_i+\hat{u}_i
 <li><p><span class="math inline">\(1.572+1.357(6)=9.71\)</span></p></li>
 </ol>
 <p>Note:</p>
-<p><span class="math display">\[
-\hat{Y}_i
-\]</span></p>
+<p><span class="math display">\[\hat{Y}_i\]</span></p>
 <p>These are the points through which our line is drawn.</p>
 <p>These values are related to <span class="math inline">\(Y\)</span>.</p>
-<p><span class="math display">\[
-Y_i=\hat{\beta}_0+\hat{\beta}_1X_i+\hat{u}_i
-\]</span></p>
-<p><span class="math display">\[
-Y_i-\hat{\beta}_0-\hat{\beta}_1X_i=\hat{u}_i
-\]</span></p>
+<p><span class="math display">\[Y_i=\hat{\beta}_0+\hat{\beta}_1X_i+\hat{u}_i\]</span></p>
+<p><span class="math display">\[Y_i-\hat{\beta}_0-\hat{\beta}_1X_i=\hat{u}_i\]</span></p>
 <p>(Equation squared)</p>
-<p><span class="math display">\[
-\hat{u}_i^2=(Y_i-\hat{\beta}_0-\hat{\beta}_1X_i)^2
-\]</span></p>
-<p><span class="math display">\[
-\sum \hat{u}_i^2
+<p><span class="math display">\[\hat{u}_i^2=(Y_i-\hat{\beta}_0-\hat{\beta}_1X_i)^2\]</span></p>
+<p><span class="math display">\[\sum \hat{u}_i^2
 =
-\sum(Y_i-\hat{\beta}_0-\hat{\beta}_1X_i)^2
-\]</span></p>
+\sum(Y_i-\hat{\beta}_0-\hat{\beta}_1X_i)^2\]</span></p>
 <p>I have to minimize this using an optimization technique.</p>
-<p><span class="math display">\[
-\hat{\beta}_1=
+<p><span class="math display">\[\hat{\beta}_1=
 \frac{\sum(X_i-\bar{X})(Y_i-\bar{Y})}
-{\sum(X_i-\bar{X})^2}
-\]</span></p>
+{\sum(X_i-\bar{X})^2}\]</span></p>
 <p>(Slope)</p>
-<p><span class="math display">\[
-\hat{\beta}_0=\bar{Y}-\hat{\beta}_1\bar{X}
-\]</span></p>
+<p><span class="math display">\[\hat{\beta}_0=\bar{Y}-\hat{\beta}_1\bar{X}\]</span></p>
 <p>Regression → Predicts the relationship between the variables.</p>
-<p><span class="math display">\[
-Y_i=\hat{\beta}_0+\hat{\beta}_1X_i+\hat{u}_i
-\]</span></p>
+<p><span class="math display">\[Y_i=\hat{\beta}_0+\hat{\beta}_1X_i+\hat{u}_i\]</span></p>
 <p>(Maximum Likelihood Estimation)</p>
 </section>
 <section id="assumptions-of-the-regression-model" class="level2">
 <h2 class="anchored" data-anchor-id="assumptions-of-the-regression-model">Assumptions of the Regression Model</h2>
 <section id="zero-conditional-mean" class="level3">
 <h3 class="anchored" data-anchor-id="zero-conditional-mean">1. Zero Conditional Mean</h3>
-<p><span class="math display">\[
-E(u_i|X_i)=0
-\]</span></p>
+<p><span class="math display">\[E(u_i|X_i)=0\]</span></p>
 <p>(Data should be scattered in such a way that the average of our errors is close to or equal to zero for a given <span class="math inline">\(X\)</span> random variable.)</p>
 <p>Average of <span class="math inline">\(X\)</span> at a particular value.</p>
-<p><span class="math display">\[
-E(u_i|X_i)
-\]</span></p>
+<p><span class="math display">\[E(u_i|X_i)\]</span></p>
 </section>
 <section id="homoscedasticity" class="level3">
 <h3 class="anchored" data-anchor-id="homoscedasticity">2. Homoscedasticity</h3>
-<p><span class="math display">\[
-\sigma^2=Var(u_i|X_i)
-\]</span></p>
+<p><span class="math display">\[\sigma^2=Var(u_i|X_i)\]</span></p>
 <p>The spread of the data should be the same.</p>
 <p>From the centre (mean), the spread is the same.</p>
 <p>At each <span class="math inline">\(X\)</span>, throughout the data, the spread is the same.</p>
 <ul>
 <li>No autocorrelation between the disturbances.</li>
 </ul>
-<p><span class="math display">\[
-Cov(u_i,u_j)=0
-\]</span></p>
+<p><span class="math display">\[Cov(u_i,u_j)=0\]</span></p>
 <p>If we pick any data point from the errors, and then pick another one, there should be no relationship between them. They are random in nature.</p>
 <p>No correlation between the errors.</p>
 <p>Confounding Factors</p>
-<p><span class="math display">\[
-Y_i=\beta_0+\beta_1 Edu_i+u_i
-\]</span></p>
+<p><span class="math display">\[Y_i=\beta_0+\beta_1 Edu_i+u_i\]</span></p>
 <ul>
 <li><p>Income</p></li>
 <li><p>Ability (confounding factor)</p></li>
 <li><p>Ability affects the effect of education on income.</p></li>
 <li><p>Zero covariance between <span class="math inline">\(u_i\)</span> and <span class="math inline">\(x_i\)</span>.</p></li>
 </ul>
-<p><span class="math display">\[
-Cov(u_i,x_i)=0
-\]</span></p>
+<p><span class="math display">\[Cov(u_i,x_i)=0\]</span></p>
 <ul>
 <li>There is no perfect multicollinearity.</li>
 </ul>
@@ -2051,39 +1888,25 @@ Cov(u_i,x_i)=0
 </ul>
 <p>BLUE: Best Linear Unbiased Estimator</p>
 <p>Degree of <span class="math inline">\(X_i\)</span> is 1.</p>
-<p><span class="math display">\[
-\hat{\beta}_1=
+<p><span class="math display">\[\hat{\beta}_1=
 \frac{\sum(x_i-\bar{x})(y_i-\bar{y})}
-{\sum(x_i-\bar{x})^2}
-\]</span></p>
+{\sum(x_i-\bar{x})^2}\]</span></p>
 <p>Linear Regression → Talking about <span class="math inline">\(X\)</span>, not <span class="math inline">\(Y\)</span>.</p>
-<p><span class="math display">\[
-\hat{\beta}_1=
+<p><span class="math display">\[\hat{\beta}_1=
 \frac{\sum(x_i-\bar{x})(y_i-\bar{y})}
-{\sum(x_i-\bar{x})^2}
-\]</span></p>
+{\sum(x_i-\bar{x})^2}\]</span></p>
 <p><strong>Unbiased</strong></p>
 <p>If we take infinite samples, the average of <span class="math inline">\(\hat{\beta}\)</span> will be equal to <span class="math inline">\(\beta\)</span>.</p>
 <p>The infinite mean of <span class="math inline">\(\hat{\beta}\)</span> is equal to the population parameter <span class="math inline">\(\beta\)</span>.</p>
 <p>Example:</p>
-<p><span class="math display">\[
-\beta_0=2
-\]</span></p>
-<p><span class="math display">\[
-\hat{\beta}_0=3,4,1
-\]</span></p>
+<p><span class="math display">\[\beta_0=2\]</span></p>
+<p><span class="math display">\[\hat{\beta}_0=3,4,1\]</span></p>
 <p>(Estimators like this)</p>
-<p><span class="math display">\[
-\frac{3+4+1}{3}=\frac{8}{3}
-\]</span></p>
+<p><span class="math display">\[\frac{3+4+1}{3}=\frac{8}{3}\]</span></p>
 <p>(This is biased.)</p>
 <p>If:</p>
-<p><span class="math display">\[
-\hat{\beta}_0=3,2,1
-\]</span></p>
-<p><span class="math display">\[
-\frac{3+2+1}{3}=2
-\]</span></p>
+<p><span class="math display">\[\hat{\beta}_0=3,2,1\]</span></p>
+<p><span class="math display">\[\frac{3+2+1}{3}=2\]</span></p>
 <p>(Unbiased)</p>
 <p>We need to look at the spread.</p>
 <p><strong>Efficient Estimator:</strong> Minimum Variance</p>
@@ -2151,38 +1974,18 @@ Cov(u_i,x_i)=0
 </tr>
 </tbody>
 </table>
-<p><span class="math display">\[
-\bar{y}=7,\quad \bar{x}=4
-\]</span></p>
-<p><span class="math display">\[
-\hat{\beta}_1=
+<p><span class="math display">\[\bar{y}=7,\quad \bar{x}=4\]</span></p>
+<p><span class="math display">\[\hat{\beta}_1=
 \frac{\sum(x_i-\bar{x})(y_i-\bar{y})}
-{\sum(x_i-\bar{x})^2}
-\]</span></p>
-<p><span class="math display">\[
-=\frac{19}{14}=1.357
-\]</span></p>
-<p><span class="math display">\[
-(\hat{\beta}_1)
-\]</span></p>
-<p><span class="math display">\[
-\hat{\beta}_0=\bar{y}-\hat{\beta}_1\bar{x}
-\]</span></p>
-<p><span class="math display">\[
-=7-(1.357)(4)
-\]</span></p>
-<p><span class="math display">\[
-=7-5.428
-\]</span></p>
-<p><span class="math display">\[
-=1.57
-\]</span></p>
-<p><span class="math display">\[
-(\hat{\beta}_0)
-\]</span></p>
-<p><span class="math display">\[
-\hat{u}_i=y_i-\hat{\beta}_0-\hat{\beta}_1x_i
-\]</span></p>
+{\sum(x_i-\bar{x})^2}\]</span></p>
+<p><span class="math display">\[=\frac{19}{14}=1.357\]</span></p>
+<p><span class="math display">\[(\hat{\beta}_1)\]</span></p>
+<p><span class="math display">\[\hat{\beta}_0=\bar{y}-\hat{\beta}_1\bar{x}\]</span></p>
+<p><span class="math display">\[=7-(1.357)(4)\]</span></p>
+<p><span class="math display">\[=7-5.428\]</span></p>
+<p><span class="math display">\[=1.57\]</span></p>
+<p><span class="math display">\[(\hat{\beta}_0)\]</span></p>
+<p><span class="math display">\[\hat{u}_i=y_i-\hat{\beta}_0-\hat{\beta}_1x_i\]</span></p>
 <section id="bias-and-error" class="level3">
 <h3 class="anchored" data-anchor-id="bias-and-error">Bias and Error</h3>
 <p>(Errors, Gaussian errors)</p>
@@ -2201,13 +2004,9 @@ Cov(u_i,x_i)=0
 <p>Which one to choose? Trade-off.</p>
 <p>Limitation (Census)</p>
 <p>Sample Variance:</p>
-<p><span class="math display">\[
-\frac{\sum(x_i-\bar{x})^2}{n-1}
-\]</span></p>
+<p><span class="math display">\[\frac{\sum(x_i-\bar{x})^2}{n-1}\]</span></p>
 <p>Population Variance:</p>
-<p><span class="math display">\[
-\sigma^2=\frac{\sum(x_i-\mu)^2}{N}
-\]</span></p>
+<p><span class="math display">\[\sigma^2=\frac{\sum(x_i-\mu)^2}{N}\]</span></p>
 <p>When we take a small fraction, one observation is removed from it.</p>
 <p>On having many observations, we can guess.</p>
 </section>
@@ -2215,29 +2014,17 @@ Cov(u_i,x_i)=0
 <h3 class="anchored" data-anchor-id="regression-to-mediocrity">Regression to Mediocrity</h3>
 <p>Regression analysis is concerned with the study of the dependent variable on the explanatory variable, to predict the population mean.</p>
 <p>PRF:</p>
-<p><span class="math display">\[
-E(Y_i|X_i)=\beta_1+\beta_2X_i
-\]</span></p>
+<p><span class="math display">\[E(Y_i|X_i)=\beta_1+\beta_2X_i\]</span></p>
 <ul>
 <li>Linear regression will always mean a regression that is linear in the parameters.</li>
 </ul>
-<p><span class="math display">\[
-u_i = \text{Unobservable random variable taking +ve or -ve values}
-\]</span></p>
+<p><span class="math display">\[u_i = \text{Unobservable random variable taking +ve or -ve values}\]</span></p>
 <p>(Stochastic error term / Disturbance)</p>
-<p><span class="math display">\[
-Y_i=\beta_1+\beta_2X_i+u_i
-\]</span></p>
+<p><span class="math display">\[Y_i=\beta_1+\beta_2X_i+u_i\]</span></p>
 <p>If we take the expected value on both sides:</p>
-<p><span class="math display">\[
-E(Y_i|X_i)=E(\beta_1+\beta_2X_i)+E(u_i|X_i)
-\]</span></p>
-<p><span class="math display">\[
-E(Y_i|X_i)=\beta_1+\beta_2X_i+E(u_i|X_i)
-\]</span></p>
-<p><span class="math display">\[
-0=E(u_i|X_i)
-\]</span></p>
+<p><span class="math display">\[E(Y_i|X_i)=E(\beta_1+\beta_2X_i)+E(u_i|X_i)\]</span></p>
+<p><span class="math display">\[E(Y_i|X_i)=\beta_1+\beta_2X_i+E(u_i|X_i)\]</span></p>
+<p><span class="math display">\[0=E(u_i|X_i)\]</span></p>
 </section>
 <section id="why-is-u_i-very-useful" class="level3">
 <h3 class="anchored" data-anchor-id="why-is-u_i-very-useful">Why is <span class="math inline">\(u_i\)</span> Very Useful?</h3>
@@ -2250,9 +2037,7 @@ E(Y_i|X_i)=\beta_1+\beta_2X_i+E(u_i|X_i)
 </ul>
 <p>Minimum Variance Efficient</p>
 <p>BLUE</p>
-<p><span class="math display">\[
-E(\hat{\beta})
-\]</span></p>
+<p><span class="math display">\[E(\hat{\beta})\]</span></p>
 </section>
 </section>
 <section id="coefficient-of-determination-r2" class="level2">
@@ -2274,56 +2059,34 @@ E(\hat{\beta})
 <p><strong>Image needs to be inserted</strong></p>
 <p>Variance for <span class="math inline">\(Y\)</span>:</p>
 <p>Deviation from the mean:</p>
-<p><span class="math display">\[
-(Y_i-\bar{Y})^2
-\]</span></p>
-<p><span class="math display">\[
-Y_i-\bar{Y}=(Y_i-\hat{Y}_i)+(\hat{Y}_i-\bar{Y})
-\]</span></p>
+<p><span class="math display">\[(Y_i-\bar{Y})^2\]</span></p>
+<p><span class="math display">\[Y_i-\bar{Y}=(Y_i-\hat{Y}_i)+(\hat{Y}_i-\bar{Y})\]</span></p>
 <p>Assuming we take the square of it and sum it.</p>
 <p>↓ This equation is for <span class="math inline">\(R^2\)</span>.</p>
-<p><span class="math display">\[
-\sum(Y_i-\bar{Y})^2
+<p><span class="math display">\[\sum(Y_i-\bar{Y})^2
 =
 \sum(Y_i-\hat{Y}_i)^2
 +
-\sum(\hat{Y}_i-\bar{Y})^2
-\]</span></p>
+\sum(\hat{Y}_i-\bar{Y})^2\]</span></p>
 <p>Total Sum of Squares (TSS)</p>
 <p>Full gap.</p>
 <p>Residual Sum of Squares (RSS)</p>
 <p>Explained Sum of Squares (ESS)</p>
-<p><span class="math display">\[
-\frac{TSS}{TSS}=\frac{RSS}{TSS}+\frac{ESS}{TSS}
-\]</span></p>
-<p><span class="math display">\[
-1=\frac{RSS}{TSS}+\frac{ESS}{TSS}
-\]</span></p>
-<p><span class="math display">\[
-R^2=\frac{ESS}{TSS}
-\]</span></p>
-<p><span class="math display">\[
-=1-\frac{RSS}{TSS}
-\]</span></p>
-<p><span class="math display">\[
-=1-\frac{\sum(Y_i-\hat{Y}_i)^2}{\sum(Y_i-\bar{Y})^2}
-\]</span></p>
+<p><span class="math display">\[\frac{TSS}{TSS}=\frac{RSS}{TSS}+\frac{ESS}{TSS}\]</span></p>
+<p><span class="math display">\[1=\frac{RSS}{TSS}+\frac{ESS}{TSS}\]</span></p>
+<p><span class="math display">\[R^2=\frac{ESS}{TSS}\]</span></p>
+<p><span class="math display">\[=1-\frac{RSS}{TSS}\]</span></p>
+<p><span class="math display">\[=1-\frac{\sum(Y_i-\hat{Y}_i)^2}{\sum(Y_i-\bar{Y})^2}\]</span></p>
 <ul>
 <li>No variance in the dependent variable due to the independent variable.</li>
 </ul>
-<p><span class="math display">\[
-0\leq R^2\leq 1
-\]</span></p>
+<p><span class="math display">\[0\leq R^2\leq 1\]</span></p>
 <p>Residuals ↓</p>
 <p>ESS ↑</p>
 <p>OLS &amp; NON-OLS:</p>
 <p><span class="math inline">\(R^2\)</span> kiska zyada hoga → OLS always?</p>
-<p><span class="math display">\[
-R^2\uparrow \quad \text{if ESS}\uparrow
-\]</span></p>
-<p><span class="math display">\[
-R^2\downarrow \quad \text{if TSS}\uparrow
-\]</span></p>
+<p><span class="math display">\[R^2\uparrow \quad \text{if ESS}\uparrow\]</span></p>
+<p><span class="math display">\[R^2\downarrow \quad \text{if TSS}\uparrow\]</span></p>
 <section id="given-y-and-x" class="level3">
 <h3 class="anchored" data-anchor-id="given-y-and-x">Given Y and X</h3>
 <ol type="i">
@@ -2336,33 +2099,23 @@ R^2\downarrow \quad \text{if TSS}\uparrow
 <li><p>Now calculate <span class="math inline">\(\hat{\beta}_1\)</span> (final).</p></li>
 <li><p>Now calculate:</p></li>
 </ol>
-<p><span class="math display">\[
-\hat{\beta}_0=\bar{Y}-\hat{\beta}_1\bar{X}
-\]</span></p>
+<p><span class="math display">\[\hat{\beta}_0=\bar{Y}-\hat{\beta}_1\bar{X}\]</span></p>
 <ol start="9" type="i">
 <li></li>
 </ol>
-<p><span class="math display">\[
-\hat{Y}_i=\hat{\beta}_0+\hat{\beta}_1X_i
-\]</span></p>
+<p><span class="math display">\[\hat{Y}_i=\hat{\beta}_0+\hat{\beta}_1X_i\]</span></p>
 <ol start="24" type="a">
 <li></li>
 </ol>
-<p><span class="math display">\[
-\hat{u}_i=Y_i-\hat{Y}_i
-\]</span></p>
+<p><span class="math display">\[\hat{u}_i=Y_i-\hat{Y}_i\]</span></p>
 <p>(Round it.)</p>
 <ol start="11" type="i">
 <li></li>
 </ol>
-<p><span class="math display">\[
-\hat{u}_i^2
-\]</span></p>
+<p><span class="math display">\[\hat{u}_i^2\]</span></p>
 <p>To find <span class="math inline">\(R^2\)</span>:</p>
-<p><span class="math display">\[
-R^2=1-\frac{\sum(Y_i-\hat{Y}_i)^2}
-{\sum(Y_i-\bar{Y})^2}
-\]</span></p>
+<p><span class="math display">\[R^2=1-\frac{\sum(Y_i-\hat{Y}_i)^2}
+{\sum(Y_i-\bar{Y})^2}\]</span></p>
 <p>If <span class="math inline">\(R^2=0.942\)</span>, about 94.2% of the variation in the dependent variable is explained by the independent variable. Only 5.8% of the variation is explained by other variables.</p>
 <p><span class="math inline">\(R^2\)</span> is not the only element that we will take care of among other elements.</p>
 </section>
@@ -2371,9 +2124,7 @@ R^2=1-\frac{\sum(Y_i-\hat{Y}_i)^2}
 <h2 class="anchored" data-anchor-id="estimation-and-hypothesis-testing">Estimation and Hypothesis Testing</h2>
 <section id="point-estimation" class="level3">
 <h3 class="anchored" data-anchor-id="point-estimation">Point Estimation</h3>
-<p><span class="math display">\[
-(\hat{\beta}_0 \text{ and } \hat{\beta}_1)
-\]</span></p>
+<p><span class="math display">\[(\hat{\beta}_0 \text{ and } \hat{\beta}_1)\]</span></p>
 <p>These are point estimates (single values).</p>
 <p>In a CI (Confidence Interval), we discuss the range of <span class="math inline">\(\hat{\beta}_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span>.</p>
 <p>In a multiple regression model, to analyse the effect of independent variables, we use Adjusted <span class="math inline">\(R^2\)</span>.</p>
@@ -2433,21 +2184,15 @@ R^2=1-\frac{\sum(Y_i-\hat{Y}_i)^2}
 <p>The more likely it is that the true population parameter lies in the CI, the more confident we are.</p>
 <p>If we are sure that the result is significant, it means the probability of the true population parameter lying in the CI is high.</p>
 <p>Example:</p>
-<p><span class="math display">\[
-\hat{\beta}_1 = 2 \quad (\text{Assume})
-\]</span></p>
+<p><span class="math display">\[\hat{\beta}_1 = 2 \quad (\text{Assume})\]</span></p>
 <ul>
 <li>Lower value = 1.5</li>
 <li>Upper value = 2.5</li>
 <li>Critical value = ±0.5</li>
 </ul>
 <p>Open our wings.</p>
-<p><span class="math display">\[
-\hat{\beta}_2 = 5
-\]</span></p>
-<p><span class="math display">\[
-\hat{\beta}_2 \pm \delta
-\]</span></p>
+<p><span class="math display">\[\hat{\beta}_2 = 5\]</span></p>
+<p><span class="math display">\[\hat{\beta}_2 \pm \delta\]</span></p>
 <p><span class="math inline">\(\delta\)</span> = Delta</p>
 <p>↑ <span class="math inline">\(\beta\)</span> (True Population)</p>
 <p><strong>Image needs to be inserted</strong></p>
@@ -2461,23 +2206,15 @@ R^2=1-\frac{\sum(Y_i-\hat{Y}_i)^2}
 </section>
 <section id="confidence-quantity-critical-value" class="level3">
 <h3 class="anchored" data-anchor-id="confidence-quantity-critical-value">Confidence Quantity / Critical Value</h3>
-<p><span class="math display">\[
-\hat{\beta}_1 \quad \longrightarrow \quad CI
-\]</span></p>
+<p><span class="math display">\[\hat{\beta}_1 \quad \longrightarrow \quad CI\]</span></p>
 <p>Small CIs are good ones (Precise).</p>
 </section>
 <section id="level-of-significance" class="level3">
 <h3 class="anchored" data-anchor-id="level-of-significance">Level of Significance</h3>
-<p><span class="math display">\[
-\text{Level of Significance} = \alpha \; (\text{Alpha})
-\]</span></p>
-<p><span class="math display">\[
-1-\alpha = \text{Level of Confidence}
-\]</span></p>
+<p><span class="math display">\[\text{Level of Significance} = \alpha \; (\text{Alpha})\]</span></p>
+<p><span class="math display">\[1-\alpha = \text{Level of Confidence}\]</span></p>
 <p>(How much error we accept.)</p>
-<p><span class="math display">\[
-P(\hat{\beta}_1-\delta \leq \beta_1 \leq \hat{\beta}_1+\delta)=1-\alpha
-\]</span></p>
+<p><span class="math display">\[P(\hat{\beta}_1-\delta \leq \beta_1 \leq \hat{\beta}_1+\delta)=1-\alpha\]</span></p>
 <p>If we draw 100 samples, we get 100 confidence intervals.</p>
 <p>CI = 99%.</p>
 <p>This means 99 times the true population parameter lies in the CI. (Minimum 1 Type I error.)</p>
@@ -2553,20 +2290,12 @@ P(\hat{\beta}_1-\delta \leq \beta_1 \leq \hat{\beta}_1+\delta)=1-\alpha
 <p>We can plot these on the same plot after standardising, and this is known as a Standard Normal Distribution (SND).</p>
 <section id="normal-distribution-with-mean-and-standard-deviation" class="level3">
 <h3 class="anchored" data-anchor-id="normal-distribution-with-mean-and-standard-deviation">Normal Distribution with Mean and Standard Deviation</h3>
-<p><span class="math display">\[
-N(\mu,\sigma)
-\]</span></p>
+<p><span class="math display">\[N(\mu,\sigma)\]</span></p>
 <p>Example:</p>
-<p><span class="math display">\[
-N(4,1.2)
-\]</span></p>
-<p><span class="math display">\[
-N(4,0.2)
-\]</span></p>
+<p><span class="math display">\[N(4,1.2)\]</span></p>
+<p><span class="math display">\[N(4,0.2)\]</span></p>
 <p>If we change the mean value:</p>
-<p><span class="math display">\[
-N(5,1.2)
-\]</span></p>
+<p><span class="math display">\[N(5,1.2)\]</span></p>
 <p>The shape of this curve will be different.</p>
 <p>The spread is the same, but the mean is different.</p>
 <p><strong>Image needs to be inserted</strong></p>
@@ -2576,16 +2305,12 @@ N(5,1.2)
 <ul>
 <li>We have two data sets and plot them on one curve (<span class="math inline">\(Z\)</span>).</li>
 </ul>
-<p><span class="math display">\[
-Z=\frac{x_i-\bar{x}}{\sigma}
-\]</span></p>
+<p><span class="math display">\[Z=\frac{x_i-\bar{x}}{\sigma}\]</span></p>
 <p>This helps get rid of the units.</p>
 </section>
 <section id="how-to-calculate-the-standard-value" class="level3">
 <h3 class="anchored" data-anchor-id="how-to-calculate-the-standard-value">How to Calculate the Standard Value</h3>
-<p><span class="math display">\[
-Z_x=\frac{x_i-\bar{x}}{\sigma_x}
-\]</span></p>
+<p><span class="math display">\[Z_x=\frac{x_i-\bar{x}}{\sigma_x}\]</span></p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -2616,18 +2341,10 @@ Z_x=\frac{x_i-\bar{x}}{\sigma_x}
 </tr>
 </tbody>
 </table>
-<p><span class="math display">\[
-S_x=\sqrt{\frac{\sum(x_i-\bar{x})^2}{N}}
-\]</span></p>
-<p><span class="math display">\[
-=\sqrt{\frac{5}{4}}=1.118
-\]</span></p>
-<p><span class="math display">\[
-Z_x=\frac{4-5.5}{1.118}=-1.342
-\]</span></p>
-<p><span class="math display">\[
-Z_y=\frac{4-12.25}{1.479}=-1.521
-\]</span></p>
+<p><span class="math display">\[S_x=\sqrt{\frac{\sum(x_i-\bar{x})^2}{N}}\]</span></p>
+<p><span class="math display">\[=\sqrt{\frac{5}{4}}=1.118\]</span></p>
+<p><span class="math display">\[Z_x=\frac{4-5.5}{1.118}=-1.342\]</span></p>
+<p><span class="math display">\[Z_y=\frac{4-12.25}{1.479}=-1.521\]</span></p>
 <p>Now:</p>
 <table class="caption-top table">
 <thead>
@@ -2659,12 +2376,8 @@ Z_y=\frac{4-12.25}{1.479}=-1.521
 </tr>
 </tbody>
 </table>
-<p><span class="math display">\[
-S_y=\sqrt{\frac{8.75}{4}}
-\]</span></p>
-<p><span class="math display">\[
-S_y=1.479
-\]</span></p>
+<p><span class="math display">\[S_y=\sqrt{\frac{8.75}{4}}\]</span></p>
+<p><span class="math display">\[S_y=1.479\]</span></p>
 <p><span class="math inline">\(Z_x\)</span> and <span class="math inline">\(Z_y\)</span>:</p>
 <table class="caption-top table">
 <thead>
@@ -2777,14 +2490,14 @@ S_y=1.479
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Packages needed for these notes (install once, then load them).</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("ggplot2")</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("tidyr")</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("tidyverse")</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("dplyr")</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("rio")</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("labelled")</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("stargazer")</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("janitor")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("ggplot2")</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("tidyr")</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("tidyverse")</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("dplyr")</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("rio")</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("labelled")</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("stargazer")</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("janitor")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
@@ -3067,8 +2780,8 @@ S_y=1.479
 <p>With the data cleaned, we now describe it using summary statistics and plots.</p>
 <p><strong>Summary Statistics</strong></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("modelsummary")</span></span>
-<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("fastDummies")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("modelsummary")</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("fastDummies")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(modelsummary) <span class="co"># for summary statistics </span></span>
@@ -3082,7 +2795,7 @@ S_y=1.479
 <span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">remove_selected_columns =</span> F)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("pandoc")</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("pandoc")</span></span>
 <span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pandoc)</span>
 <span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -4070,7 +3783,7 @@ Note:               *p&lt;0.1; **p&lt;0.05; ***p&lt;0.01</code></pre>
 <li>We checked, and it is the same as the value we got from the regression model.</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb114"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a>adj_r_square <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">-</span>(RSS<span class="sc">/</span><span class="dv">10000-3</span>)<span class="sc">/</span>(TSS<span class="sc">/</span><span class="dv">10000-1</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb114"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a>adj_r_square <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">-</span>(RSS<span class="sc">/</span><span class="dv">10000</span><span class="sc">-</span><span class="dv">3</span>)<span class="sc">/</span>(TSS<span class="sc">/</span><span class="dv">10000</span><span class="sc">-</span><span class="dv">1</span>)</span>
 <span id="cb114-2"><a href="#cb114-2" aria-hidden="true" tabindex="-1"></a><span class="co"># we also checked adjusted r square. </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
@@ -4150,7 +3863,7 @@ Note:               *p&lt;0.1; **p&lt;0.05; ***p&lt;0.01</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb125"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb125-1"><a href="#cb125-1" aria-hidden="true" tabindex="-1"></a>avgdie<span class="ot">&lt;-</span> <span class="fu">mean</span>(die)</span>
 <span id="cb125-2"><a href="#cb125-2" aria-hidden="true" tabindex="-1"></a>avgdie</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 3.5158</code></pre>
+<pre><code>[1] 3.5214</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -4426,11 +4139,34 @@ Calculations and Intervals on Original Scale</code></pre>
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -4439,8 +4175,72 @@ Calculations and Intervals on Original Scale</code></pre>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -4454,6 +4254,7 @@ Calculations and Intervals on Original Scale</code></pre>
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -4616,44 +4417,54 @@ Calculations and Intervals on Original Scale</code></pre>
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -4751,6 +4562,9 @@ Calculations and Intervals on Original Scale</code></pre>
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">

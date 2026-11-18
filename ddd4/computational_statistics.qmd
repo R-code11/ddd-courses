@@ -2261,14 +2261,14 @@ attach(my_data)
 
 ```{r}
 # Packages needed for these notes (install once, then load them).
-#install.packages("ggplot2")
-#install.packages("tidyr")
-#install.packages("tidyverse")
-#install.packages("dplyr")
-#install.packages("rio")
-#install.packages("labelled")
-#install.packages("stargazer")
-#install.packages("janitor")
+# install.packages("ggplot2")
+# install.packages("tidyr")
+# install.packages("tidyverse")
+# install.packages("dplyr")
+# install.packages("rio")
+# install.packages("labelled")
+# install.packages("stargazer")
+# install.packages("janitor")
 ```
 
 ```{r}
@@ -2471,8 +2471,8 @@ With the data cleaned, we now describe it using summary statistics and plots.
 **Summary Statistics**
 
 ```{r}
-#install.packages("modelsummary")
-#install.packages("fastDummies")
+# install.packages("modelsummary")
+# install.packages("fastDummies")
 ```
 
 ```{r}
@@ -2490,7 +2490,7 @@ my_data_1<- dummy_cols(
 
 ```{r}
 
-#install.packages("pandoc")
+# install.packages("pandoc")
 
 library(pandoc)
 
@@ -3354,7 +3354,7 @@ curve(dnorm(x, mean = 3.5,
 
 - This process is known as re-sampling and bootstrapping.
 
-#### Bootstrapping 
+#### Bootstrapping
 
 - This whole process is known as simulation.
 

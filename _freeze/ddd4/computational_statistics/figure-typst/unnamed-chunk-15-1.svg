@@ -157,18 +157,18 @@
 <path fill="none" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 59.039062 93.148438 L 51.839844 93.148438 "/>
 <path fill="none" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 59.039062 73.085938 L 51.839844 73.085938 "/>
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
-<use xlink:href="#glyph-0-0" x="41.509766" y="190.894531"/>
-<use xlink:href="#glyph-0-1" x="41.509766" y="183.894531"/>
-<use xlink:href="#glyph-0-1" x="41.509766" y="176.894531"/>
-<use xlink:href="#glyph-0-1" x="41.509766" y="169.894531"/>
-<use xlink:href="#glyph-0-1" x="41.509766" y="162.894531"/>
+<use xlink:href="#glyph-0-0" x="41.761719" y="190.074219"/>
+<use xlink:href="#glyph-0-1" x="41.761719" y="183.402219"/>
+<use xlink:href="#glyph-0-1" x="41.761719" y="176.730219"/>
+<use xlink:href="#glyph-0-1" x="41.761719" y="170.058219"/>
+<use xlink:href="#glyph-0-1" x="41.761719" y="163.386219"/>
 </g>
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
-<use xlink:href="#glyph-0-2" x="41.509766" y="130.707031"/>
-<use xlink:href="#glyph-0-1" x="41.509766" y="123.707031"/>
-<use xlink:href="#glyph-0-1" x="41.509766" y="116.707031"/>
-<use xlink:href="#glyph-0-1" x="41.509766" y="109.707031"/>
-<use xlink:href="#glyph-0-1" x="41.509766" y="102.707031"/>
+<use xlink:href="#glyph-0-2" x="41.761719" y="129.886719"/>
+<use xlink:href="#glyph-0-1" x="41.761719" y="123.214719"/>
+<use xlink:href="#glyph-0-1" x="41.761719" y="116.542719"/>
+<use xlink:href="#glyph-0-1" x="41.761719" y="109.870719"/>
+<use xlink:href="#glyph-0-1" x="41.761719" y="103.198719"/>
 </g>
 <path fill="none" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 59.039062 178.558594 L 365.761719 178.558594 L 365.761719 59.039062 L 59.039062 59.039062 Z M 59.039062 178.558594 "/>
 </svg>

@@ -39,24 +39,24 @@
 <path fill="none" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 59.039062 81.910156 L 51.839844 81.910156 "/>
 <path fill="none" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 59.039062 63.464844 L 51.839844 63.464844 "/>
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
-<use xlink:href="#glyph-0-0" x="41.509766" y="182.632812"/>
-<use xlink:href="#glyph-0-1" x="41.509766" y="175.632812"/>
-<use xlink:href="#glyph-0-2" x="41.509766" y="172.632812"/>
+<use xlink:href="#glyph-0-0" x="41.761719" y="182.472656"/>
+<use xlink:href="#glyph-0-1" x="41.761719" y="175.800656"/>
+<use xlink:href="#glyph-0-2" x="41.761719" y="172.464656"/>
 </g>
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
-<use xlink:href="#glyph-0-3" x="41.509766" y="145.746094"/>
-<use xlink:href="#glyph-0-1" x="41.509766" y="138.746094"/>
-<use xlink:href="#glyph-0-2" x="41.509766" y="135.746094"/>
+<use xlink:href="#glyph-0-3" x="41.761719" y="145.585938"/>
+<use xlink:href="#glyph-0-1" x="41.761719" y="138.913938"/>
+<use xlink:href="#glyph-0-2" x="41.761719" y="135.577937"/>
 </g>
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
-<use xlink:href="#glyph-0-4" x="41.509766" y="108.855469"/>
-<use xlink:href="#glyph-0-1" x="41.509766" y="101.855469"/>
-<use xlink:href="#glyph-0-2" x="41.509766" y="98.855469"/>
+<use xlink:href="#glyph-0-4" x="41.761719" y="108.695312"/>
+<use xlink:href="#glyph-0-1" x="41.761719" y="102.023313"/>
+<use xlink:href="#glyph-0-2" x="41.761719" y="98.687313"/>
 </g>
 <g fill="rgb(0%, 0%, 0%)" fill-opacity="1">
-<use xlink:href="#glyph-0-5" x="41.509766" y="71.964844"/>
-<use xlink:href="#glyph-0-1" x="41.509766" y="64.964844"/>
-<use xlink:href="#glyph-0-2" x="41.509766" y="61.964844"/>
+<use xlink:href="#glyph-0-5" x="41.761719" y="71.804688"/>
+<use xlink:href="#glyph-0-1" x="41.761719" y="65.132688"/>
+<use xlink:href="#glyph-0-2" x="41.761719" y="61.796688"/>
 </g>
 <path fill="none" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 59.039062 178.558594 L 365.761719 178.558594 L 365.761719 59.039062 L 59.039062 59.039062 Z M 59.039062 178.558594 "/>
 </svg>
