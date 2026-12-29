@@ -6,22 +6,15 @@ format:
     toc: false
 ---
 
-This course covers the basics of R and RStudio: objects, data frames, functions, loops, data cleaning, plots and tables, using the IHDS household data.
+My first steps in R: from basic code to a project built on real household survey data (IHDS).
 
-## Notes and scripts
+| Material | Open |
+|:---|:---|
+| Notes and code | [Class notes](class_notes.qmd) · [Main script](main_script.qmd) |
+| Assessments | [1](assessment_1.qmd) · [2](assessment_2.qmd) · [3](assessment_3.qmd) · [4](assessment_4.qmd) |
+| Exams | [Mid-semester](midterm.qmd) · [Final](final_exam.qmd) |
+| Final project | [Does education help poor families escape poverty?](final_project.qmd) |
 
-- [Class Notes](class_notes.qmd)
-- [Main Script](main_script.qmd)
+: {tbl-colwidths="[30,70]"}
 
-## Assessments
-
-- [Assessment 1](assessment_1.qmd)
-- [Assessment 2](assessment_2.qmd)
-- [Assessment 3](assessment_3.qmd)
-- [Assessment 4](assessment_4.qmd)
-- [Mid-Semester Exam](midterm.qmd)
-- [Final Exam](final_exam.qmd)
-
-## Project
-
-- [Final Project: Does Education Help Poor Families Escape Poverty?](final_project.qmd)
+[Next: DDD 3 →](../ddd3/index.qmd){.btn .btn-primary}

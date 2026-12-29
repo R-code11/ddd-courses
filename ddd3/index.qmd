@@ -6,12 +6,13 @@ format:
     toc: false
 ---
 
-Field practice work on urban slums: cleaning the survey data and studying what determines women's employment.
+Field work in urban slums, followed by data work to understand what shapes women's employment.
 
-- [Data Cleaning](data_clean.qmd): renaming, recoding and dummy variables for the women, children and household data.
-- [Presentation: What Determines Women's Employment in Urban Slums?](women_employment.qmd): slides on marital status, family structure and age.
+| Material | Open |
+|:---|:---|
+| Data cleaning | [Cleaning the survey data](data_clean.qmd) |
+| Presentation | [View slides](women_employment.html) · [Print or save as PDF](women_employment.html?print-pdf) |
 
-::: {.callout-tip}
-## Slides as PDF
-Open the presentation and add `?print-pdf` at the end of the address, then print to PDF from the browser.
-:::
+: {tbl-colwidths="[30,70]"}
+
+[Next: DDD 4 →](../ddd4/index.qmd){.btn .btn-primary}

@@ -2489,6 +2489,8 @@ my_data_1<- dummy_cols(
 ```
 
 ```{r}
+#| eval: false
+#| echo: false
 
 # install.packages("pandoc")
 
@@ -3432,4 +3434,77 @@ boot.ci(boot_values)
 # get the bootstrap CI 
 
 boot.ci(boot_values, type = "perc")
+```
+
+Z test
+
+```{r}
+mu0<- 15000
+xbar<- 16200
+sigma<- 5000 
+n = 100
+confidence <- 0.95 # type 1 erroe chances 5%
+
+
+```
+
+```{r}
+
+# calc standard error 
+se<- sigma/ sqrt(n)
+print(se)
+
+```
+
+```{r}
+# z test 
+
+z_value <- (xbar- mu0)/se
+print(z_value)
+```
+
+- So, we will reject the null.
+
+```{r}
+
+p_value <-  2*(1-pnorm(abs(z_value)))
+p_value
+```
+
+- So, we will again reject the null.
+
+```{r}
+# if we have to make CI  = 95%
+# x_bar +- , this is decided by the critical value.
+
+z_critical <- qnorm((1- confidence)/z_value)
+
+ci_lower<- xbar - z_critical*se
+
+ci_lower
+```
+
+```{r}
+pt(-1.96, df= 99)
+
+```
+
+```{r}
+qt(0.025, 9900)
+```
+
+- t test for the problem use p value critical value and confidence variable df = 99
+
+```{r}
+se_1 <- sigma/sqrt(100)
+
+tt_value <- (xbar- mu0)/se_1
+tt_value
+
+pt(-tt_value,99)
+```
+
+```{r}
+p_value <-  2*(1-pt(tt_value,99))
+p_value
 ```

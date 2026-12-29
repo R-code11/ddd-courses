@@ -6,8 +6,19 @@ format:
     toc: false
 ---
 
-Statistics done with code: data cleaning, plots, correlation and regression in R.
+Learning statistics by computing it in R, from exploring data to regression.
 
-- [Computational Statistics: Class Notes](computational_statistics.qmd): every class with its code and output. Use **Other Formats → Typst (PDF)** on that page to download it as a PDF.
+| Material | Open |
+|:---|:---|
+| Class notes | [Computational Statistics](computational_statistics.qmd) |
+| Group project | [Women's Employment in India, 2023–2025](cmie_project/analysis.qmd) |
+| Project code | [Data cleaning](cmie_project/data_cleaning.qmd) |
+| Reading | [State of Working India 2026](https://azimpremjiuniversity.edu.in/publications/2026/report/swi-2026) · [CMIE variable indicators](cmie_project/resources/CMIE_VARIABLE_INDICATORS.pdf) · [What CMIE covers](cmie_project/resources/CMIE_WHAT_THEY_COVERING.pdf) |
 
-The data come from the R packages `usdata` and `openintro`, so nothing needs to be downloaded.
+: {tbl-colwidths="[30,70]"}
+
+*The CMIE data used in the group project come from a university subscription and are not shared here due to licensing.*
+
+**Coming soon:** Machine Learning.
+
+[Back to home](../index.qmd){.btn .btn-outline-primary}

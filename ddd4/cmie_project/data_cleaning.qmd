@@ -1,0 +1,14 @@
+---
+title: "Data Cleaning: Women's Employment (CMIE)"
+format:
+  html:
+    code-fold: false
+---
+
+This script builds the final dataset used in the [group project report](analysis.qmd). The CMIE data are not shared due to licensing restrictions, so the code is shown but not run.
+
+```{r}
+#| eval: false
+#| echo: true
+#| file: Data_Cleaning_Women_CMIE.R
+```

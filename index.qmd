@@ -14,12 +14,13 @@ format:
 
 # Data, Democracy and Development {.hero-title}
 
-<p class="hero-lead">What does development mean, and how do we measure it? My course work in R and Quarto: notes, code, assessments and field research.</p>
+<p class="hero-lead">Hi, I am Ramesh Beniwal, an Economics (Honours) student at Azim Premji University, Bhopal. This is where I learn by doing: my university notes, R code, assignments and projects on data and development, all in one place. <a href="https://rameshbeniwal014.wixsite.com/rameshbeniwal-1" target="_blank">Explore my portfolio</a> to know more about my academic journey and experiences.</p>
 
 <p class="hero-buttons">
 [Start with DDD 2](ddd2/index.qmd){.btn-ddd .btn-solid}
 [DDD 3](ddd3/index.qmd){.btn-ddd .btn-line}
 [DDD 4](ddd4/index.qmd){.btn-ddd .btn-line}
+[About me](https://rameshbeniwal014.wixsite.com/rameshbeniwal-1){.btn-ddd .btn-line}
 </p>
 :::
 :::
@@ -42,6 +43,8 @@ R and RStudio from the first line of code: data frames, functions, loops, cleani
 <p class="card-buttons">
 [Overview](ddd2/index.qmd){.btn-ddd .btn-solid}
 [Class notes](ddd2/class_notes.qmd){.btn-ddd .btn-line}
+[Main script](ddd2/main_script.qmd){.btn-ddd .btn-line}
+[Assessments](ddd2/index.qmd#assessments){.btn-ddd .btn-line}
 [Final project](ddd2/final_project.qmd){.btn-ddd .btn-line}
 </p>
 :::
@@ -74,6 +77,9 @@ Statistics done with code: exploratory analysis, correlation, simple and multipl
 <p class="card-buttons">
 [Overview](ddd4/index.qmd){.btn-ddd .btn-solid}
 [Class notes](ddd4/computational_statistics.qmd){.btn-ddd .btn-line}
+[Group project](ddd4/cmie_project/analysis.qmd){.btn-ddd .btn-line}
+[Data cleaning](ddd4/cmie_project/data_cleaning.qmd){.btn-ddd .btn-line}
+[Resources](ddd4/index.qmd#resources){.btn-ddd .btn-line}
 </p>
 :::
 
@@ -81,31 +87,8 @@ Statistics done with code: exploratory analysis, correlation, simple and multipl
 
 ## About the track {.section-title}
 
-::: {.about-grid}
-::: {}
-#### Measuring development
-What development means, and how it can be measured with data.
-:::
-::: {}
-#### Income and inequality
-Income, inequality and socio-economic mobility, seen in real data.
-:::
-::: {}
-#### Capabilities
-Amartya Sen's capabilities framework as a way to see well-being.
-:::
-::: {}
-#### Right to Information
-Information as a tool for accountability in a democracy.
-:::
-::: {}
-#### Data ethics
-Who collects data, who is counted, and the politics behind it.
-:::
-::: {}
-#### Code you can read
-Every page shows its R code, and each page can be saved as a PDF.
-:::
-:::
+The Occupational Track (OT) in Data, Democracy and Development begins with a perspectives course. It asks what development means and how we can measure it, using data on income, inequality and socio-economic mobility.
+
+It introduces Amartya Sen's capabilities framework and looks at how data can be managed to promote development, including questions such as the Right to Information. Data ethics and the politics of data are taken up later in the track.
 
 :::

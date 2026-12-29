@@ -143,19 +143,19 @@
 <path clip-rule="nonzero" d="M 50.960938 51 L 390.519531 51 L 390.519531 52 L 50.960938 52 Z M 50.960938 51 "/>
 </clipPath>
 <clipPath id="clip-4">
-<path clip-rule="nonzero" d="M 99 23.460938 L 101 23.460938 L 101 220.101562 L 99 220.101562 Z M 99 23.460938 "/>
+<path clip-rule="nonzero" d="M 99 23.460938 L 101 23.460938 L 101 220.097656 L 99 220.097656 Z M 99 23.460938 "/>
 </clipPath>
 <clipPath id="clip-5">
-<path clip-rule="nonzero" d="M 166 23.460938 L 168 23.460938 L 168 220.101562 L 166 220.101562 Z M 166 23.460938 "/>
+<path clip-rule="nonzero" d="M 166 23.460938 L 168 23.460938 L 168 220.097656 L 166 220.097656 Z M 166 23.460938 "/>
 </clipPath>
 <clipPath id="clip-6">
-<path clip-rule="nonzero" d="M 233 23.460938 L 235 23.460938 L 235 220.101562 L 233 220.101562 Z M 233 23.460938 "/>
+<path clip-rule="nonzero" d="M 233 23.460938 L 235 23.460938 L 235 220.097656 L 233 220.097656 Z M 233 23.460938 "/>
 </clipPath>
 <clipPath id="clip-7">
-<path clip-rule="nonzero" d="M 301 23.460938 L 302 23.460938 L 302 220.101562 L 301 220.101562 Z M 301 23.460938 "/>
+<path clip-rule="nonzero" d="M 301 23.460938 L 302 23.460938 L 302 220.097656 L 301 220.097656 Z M 301 23.460938 "/>
 </clipPath>
 <clipPath id="clip-8">
-<path clip-rule="nonzero" d="M 368 23.460938 L 369 23.460938 L 369 220.101562 L 368 220.101562 Z M 368 23.460938 "/>
+<path clip-rule="nonzero" d="M 368 23.460938 L 369 23.460938 L 369 220.097656 L 368 220.097656 Z M 368 23.460938 "/>
 </clipPath>
 <clipPath id="clip-9">
 <path clip-rule="nonzero" d="M 50.960938 208 L 390.519531 208 L 390.519531 211 L 50.960938 211 Z M 50.960938 208 "/>
@@ -173,19 +173,19 @@
 <path clip-rule="nonzero" d="M 50.960938 28 L 390.519531 28 L 390.519531 30 L 50.960938 30 Z M 50.960938 28 "/>
 </clipPath>
 <clipPath id="clip-14">
-<path clip-rule="nonzero" d="M 65 23.460938 L 67 23.460938 L 67 220.101562 L 65 220.101562 Z M 65 23.460938 "/>
+<path clip-rule="nonzero" d="M 65 23.460938 L 67 23.460938 L 67 220.097656 L 65 220.097656 Z M 65 23.460938 "/>
 </clipPath>
 <clipPath id="clip-15">
-<path clip-rule="nonzero" d="M 132 23.460938 L 135 23.460938 L 135 220.101562 L 132 220.101562 Z M 132 23.460938 "/>
+<path clip-rule="nonzero" d="M 132 23.460938 L 135 23.460938 L 135 220.097656 L 132 220.097656 Z M 132 23.460938 "/>
 </clipPath>
 <clipPath id="clip-16">
-<path clip-rule="nonzero" d="M 200 23.460938 L 202 23.460938 L 202 220.101562 L 200 220.101562 Z M 200 23.460938 "/>
+<path clip-rule="nonzero" d="M 200 23.460938 L 202 23.460938 L 202 220.097656 L 200 220.097656 Z M 200 23.460938 "/>
 </clipPath>
 <clipPath id="clip-17">
-<path clip-rule="nonzero" d="M 267 23.460938 L 269 23.460938 L 269 220.101562 L 267 220.101562 Z M 267 23.460938 "/>
+<path clip-rule="nonzero" d="M 267 23.460938 L 269 23.460938 L 269 220.097656 L 267 220.097656 Z M 267 23.460938 "/>
 </clipPath>
 <clipPath id="clip-18">
-<path clip-rule="nonzero" d="M 334 23.460938 L 336 23.460938 L 336 220.101562 L 334 220.101562 Z M 334 23.460938 "/>
+<path clip-rule="nonzero" d="M 334 23.460938 L 336 23.460938 L 336 220.097656 L 334 220.097656 Z M 334 23.460938 "/>
 </clipPath>
 </defs>
 <rect x="-39.6" y="-25.2" width="475.2" height="302.4" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>

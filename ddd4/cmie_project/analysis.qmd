@@ -1,0 +1,1022 @@
+---
+title: "Women's Employment in India, 2023--2025"
+subtitle: "Evidence from CMIE Consumer Pyramids"
+author: "DDD4: Group 2 (Ramesh Beniwal, Pratiksha, Parimala, Jowhar, Amal, Abhay), Azim Premji University, Bhopal"
+date: "December 25, 2026"
+bibliography: references.bib
+number-sections: true
+toc: true
+toc-title: "Contents"
+toc-depth: 2
+execute:
+  warning: false
+  message: false
+format:
+  html:
+    embed-resources: true
+    echo: true
+    code-fold: true
+  pdf:
+    echo: false
+    documentclass: article
+    classoption: [12pt]
+    papersize: a4
+    geometry: margin=1in
+    indent: true
+    pdf-engine: pdflatex
+    fig-pos: "H"
+    cite-method: natbib
+    biblio-style: plainnat
+    natbiboptions: "round,authoryear"
+    colorlinks: true
+    linkcolor: red
+    citecolor: red
+    urlcolor: red
+    toccolor: black
+    include-in-header:
+      text: |
+        \usepackage{mathptmx}
+        \usepackage[section]{placeins}
+        \usepackage{booktabs,float,amsmath,caption,setspace,xurl}
+        \usepackage[nottoc]{tocbibind}
+        \settocbibname{References}
+        \captionsetup{font=bf}
+        \doublespacing
+        \AtBeginDocument{%
+        \title{\vspace{1cm}\textbf{\Large Women's Employment in India, 2023--2025}\\[0.4cm]
+        \large Evidence from CMIE Consumer Pyramids}
+        \author{\textbf{DDD4: Group 2}\\[0.4cm]
+        Ramesh Beniwal\\Pratiksha\\Parimala\\Jowhar\\Amal\\Abhay\\[0.8cm]
+        Azim Premji University, Bhopal}
+        \date{December 25, 2026}}
+    include-before-body:
+      text: |
+        \newpage
+---
+
+```{r}
+#| include: false
+knitr::opts_chunk$set(results = "hide", fig.show = "hide")
+```
+
+{{< pagebreak >}}
+
+# Introduction {#sec-intro}
+
+This report studies which women in India are employed. It uses the CMIE Consumer Pyramids People of India files for January-April 2023, 2024 and 2025, with household income files, for women aged 15-59. We ask four questions. How does employment differ by education? How does it differ by marital status and social group? How is it linked to household income? Do employed women carry a double burden of paid work and housework?
+
+The report is organised as follows. @sec-lit gives the motivation and literature. @sec-data explains the source, cleaning, sample selection and method. @sec-desc discusses the descriptive statistics, @sec-tables the descriptive tables and @sec-graphs the graphs. @sec-reg presents the regressions and @sec-boot the bootstrap and sampling results. @sec-disc compares our results with the literature, @sec-limits gives the limitations and @sec-concl concludes. All results are associations and not proof of cause and effect.
+
+# Motivation and Literature {#sec-lit}
+
+According to the Periodic Labour Force Survey (PLFS), female labour force participation (age 15+) rose from 23.3% in 2017--18 to 41.7% in 2023--24. It rose from 24.6% to 47.6% in rural areas and from 20.4% to 28.0% in urban areas [@pib2024plfs]. Still, only about 4 in 10 women work or look for work, against about 8 in 10 men. @dablanorris2019 argue that the economy grows when more women work. The Time Use Survey shows that women aged 15--59 who did unpaid domestic work spent about 315 minutes a day on it in 2019 and 305 minutes in 2024 [@pib2025tus].
+
+Research has often found a U-shaped link between women's education and work in India. @chatterjee2018 find that the income of other family members explains part of this shape but not all of it, and point to a lack of suitable jobs for moderately educated women. @chatterjee2022 find little support for purely cultural or structural explanations and stress the segregation of occupations by sex. Using a household survey in seven districts of West Bengal, @deshpande2019 find that women mainly responsible for domestic duties are less likely to work, and that there is substantial unmet demand for work. Citing earlier work, they also note that Scheduled Tribe (ST) and Scheduled Caste (SC) women have the highest participation rates and come from the poorest households. @afridi2018 find that rising education among rural married women and the men in their households contributed most to the fall in women's participation.
+
+All these papers shows how many women work, but not **which women work**. This is the gap our report looks at.
+
+# Data and Method {#sec-data}
+
+```{r}
+#| label: setup-data
+rm(list = ls())
+
+library(rio)
+library(dplyr)
+library(ggplot2)
+library(janitor)
+library(stargazer)
+library(scales)
+
+folder <- "DATASETS"
+graph_folder <- file.path(folder, "Results", "Graphs")
+table_folder <- file.path(folder, "Results", "Tables")
+dir.create(graph_folder, recursive = TRUE, showWarnings = FALSE)
+dir.create(table_folder, recursive = TRUE, showWarnings = FALSE)
+
+DATA <- import(file.path(folder, "WOMEN_DATA_FINAL.rds"))
+
+dim(DATA)
+table(DATA$YEAR)
+summary(DATA$HOUSEHOLD_INCOME_AVERAGE)     
+education_order <- c(
+  "No schooling / pre-school",
+  "Primary (1-5)",
+  "Middle (6-8)",
+  "Secondary (9-10)",
+  "Higher secondary (11-12)",
+  "Graduate and above")
+
+source_note <- "Source: CMIE Consumer Pyramids (People of India), Jan-Apr 2023-2025. Women aged 15-59, survey-weighted."
+```
+
+## Source and definition of dependent variable (employment)
+
+The Consumer Pyramids Household Survey is run by the Centre for Monitoring Indian Economy (CMIE) [@cmie]. Each person is placed in one of four statuses: employed; unemployed, willing to work and actively looking; unemployed, willing to work but not actively looking; and unemployed, not willing to work and not looking [@pais2021]. The status refers to the day of the survey. If it is unclear on that day, as for some daily wage workers, the previous day is used [@cmie].
+
+In this report a woman is *employed* if CMIE records her as employed. In our tables the two "willing to work" statuses are shown as *unemployed, willing to work*, and the rest as *out of labour force*. This grouping differs from the usual definition of the labour force, which counts only the unemployed who are actively looking. It also differs from PLFS, so our employment rate should not be compared directly with the PLFS figures.
+
+## Data cleaning {#sec-cleaning}
+
+We used the **CMIE Consumer Pyramids People of India files** for **2023, 2024 and 2025** (January to April) and the **monthly household income files** [@cmie]. From these files we kept only the columns we needed, and gave long CMIE names shorter ones. For example, `TS_ON_WORK_FOR_HH_N_MEM` became `HOUSEWORK_HOURS`. We added a year variable and combined the three People of India files into one dataset. The twelve monthly income files were combined in the same way.
+
+Next, we selected our sample. We kept **women aged 15 to 59** whose survey response was **accepted** and who had **not emigrated** from the household. We started at age 15 because the survey weight is defined for people aged 15 and above, and 59 is the usual upper limit of working age.
+
+We then added household income. The month in the income file does not match the month of the interview, so for each household and year we took the **average income from January to April** and matched it to each woman in that household. No woman was dropped at this stage. Household income also had some very large and unusual values. We kept average monthly income only from **Rs. 100 to Rs. 70,000** and treated values outside this range as **missing**. These women stayed in the data for all other variables.
+
+Some values in the raw data did not contain real information. CMIE uses $-100$ to mean "not recorded or not applicable". For **housework hours**, we treated it as missing, which affected **49,913 women**, all in 2025. For **paid work hours**, we counted it as 0 for women who were not employed. Caste recorded as "not stated" or "not applicable" was also treated as missing, leaving **9,177 observations** without a social group. We used box plots to check income and working hours. We added housework and paid work hours to get **total working hours**, and checked that no woman had more than 24 hours in a day.
+
+After this, we prepared the variables. A woman was coded as **employed** if CMIE recorded her as doing an economic activity on the day of the survey or the day before, or doing it regularly. We grouped **education** into six levels, **marital status** into unmarried, married, and widowed or divorced (including separated), and **social group** into ST, SC, OBC and General and others. We also created an **urban or rural** variable and divided household income within each year into five equal groups. For the regressions we added age squared^[We include age squared because women's employment first rises and then falls with age, as shown in @fig-age. Age squared allows the model to capture this inverted U shape.], and for the density graph and correlations we used the **log of (1 + income)**.
+
+We used the **CMIE member weight**, which shows how many people each observation represents. Since the total weight differed across years, we divided each weight by the average weight of its year. These weights are used in our regressions and weighted tables and graphs, while the summary statistics and simple sample percentages are unweighted.
+
+Finally, we checked the number of observations in each year and the missing values. Employment, education and marital status had no missing values. The final dataset has **446,334 observations and 24 variables**. Since many housework values were missing in 2025, we compared paid work and housework using only **2023 and 2024**. For the regressions, we removed observations without a social group or income group, which left **383,816 observations**.
+
+## Model
+
+We use a simple model called the linear probability model:
+
+$$
+Employed_i = \beta_0 + \beta' X_i + u_i .
+$$ {#eq-lpm}
+
+In Equation ([-@eq-lpm]), $Employed_i$ is the **dependent variable**. It is 1 if a woman is employed and 0 if she is not. $X_i$ stands for the **independent variables**, such as education or marital status. $u_i$ is the error term, which is the part that the model cannot explain.
+
+We use survey weights, so that each woman counts according to the number of people she represents. If we multiply a coefficient by 100, we get the change in the chance of being employed, in percentage points. For example, 0.05 means the chance is 5 points higher than for the comparison group.
+
+We run two types of models. The first type has only one independent variable at a time, such as education. The second type, called the full model, has all the independent variables together: education, marital status, social group, income group, age, age squared, urban or rural area, and year.
+
+{{< pagebreak >}}
+
+# Summary Statistics {#sec-desc}
+
+```{r}
+#| label: summary-statistics
+summary_numeric <- DATA |>
+  select(AGE, HOUSEHOLD_INCOME_AVERAGE, HOUSEWORK_HOURS, PAID_WORK_HOURS, TOTAL_WORK_HOURS) |>
+  mutate(across(everything(), as.numeric))
+
+stargazer(as.data.frame(summary_numeric), type = "text",
+          title = "Summary statistics: numeric variables",
+          summary.stat = c("n", "mean", "sd", "min", "max"),
+          covariate.labels = c("Age (years)", "Household income (Rs a month)",
+                               "Housework hours a day", "Paid work hours a day",
+                               "Paid + unpaid hours a day"),
+          out = file.path(table_folder, "Summary_Continuous.txt"))
+
+summary_dummies <- DATA |>
+  mutate(EMPLOYED                 = IS_EMPLOYED,
+         URBAN                    = IS_URBAN,
+         EDU_NO_SCHOOLING         = ifelse(EDUCATION_GROUP == "No schooling / pre-school", 1, 0),
+         EDU_PRIMARY              = ifelse(EDUCATION_GROUP == "Primary (1-5)", 1, 0),
+         EDU_MIDDLE               = ifelse(EDUCATION_GROUP == "Middle (6-8)", 1, 0),
+         EDU_SECONDARY            = ifelse(EDUCATION_GROUP == "Secondary (9-10)", 1, 0),
+         EDU_HIGHER_SECONDARY     = ifelse(EDUCATION_GROUP == "Higher secondary (11-12)", 1, 0),
+         EDU_GRADUATE             = ifelse(EDUCATION_GROUP == "Graduate and above", 1, 0),
+         MARITAL_UNMARRIED        = ifelse(MARITAL_GROUP == "Unmarried", 1, 0),
+         MARITAL_MARRIED          = ifelse(MARITAL_GROUP == "Married", 1, 0),
+         MARITAL_WIDOWED_DIVORCED = ifelse(MARITAL_GROUP == "Widowed or divorced", 1, 0),
+         SOCIAL_GENERAL           = ifelse(SOCIAL_GROUP == "General", 1, 0),
+         SOCIAL_ST                = ifelse(SOCIAL_GROUP == "ST", 1, 0),
+         SOCIAL_SC                = ifelse(SOCIAL_GROUP == "SC", 1, 0),
+         SOCIAL_OBC               = ifelse(SOCIAL_GROUP == "OBC", 1, 0),
+         INCOME_Q1                = ifelse(INCOME_QUINTILE == "Q1 (lowest)", 1, 0),
+         INCOME_Q2                = ifelse(INCOME_QUINTILE == "Q2", 1, 0),
+         INCOME_Q3                = ifelse(INCOME_QUINTILE == "Q3", 1, 0),
+         INCOME_Q4                = ifelse(INCOME_QUINTILE == "Q4", 1, 0),
+         INCOME_Q5                = ifelse(INCOME_QUINTILE == "Q5 (highest)", 1, 0)) |>
+  select(EMPLOYED, URBAN,
+         EDU_NO_SCHOOLING, EDU_PRIMARY, EDU_MIDDLE, EDU_SECONDARY, EDU_HIGHER_SECONDARY, EDU_GRADUATE,
+         MARITAL_UNMARRIED, MARITAL_MARRIED, MARITAL_WIDOWED_DIVORCED,
+         SOCIAL_GENERAL, SOCIAL_ST, SOCIAL_SC, SOCIAL_OBC,
+         INCOME_Q1, INCOME_Q2, INCOME_Q3, INCOME_Q4, INCOME_Q5) |>
+  mutate(across(everything(), as.numeric))
+
+stargazer(as.data.frame(summary_dummies), type = "text", digits = 3,
+          title = "Summary statistics: categorical variables (0/1)",
+          summary.stat = c("n", "mean", "sd", "min", "max"),
+          covariate.labels = c("Employed", "Urban",
+                               "No schooling / pre-school", "Primary (1-5)", "Middle (6-8)",
+                               "Secondary (9-10)", "Higher secondary (11-12)", "Graduate and above",
+                               "Unmarried", "Married", "Widowed or divorced",
+                               "General", "ST", "SC", "OBC",
+                               "Income group Q1 (lowest)", "Income group Q2", "Income group Q3",
+                               "Income group Q4", "Income group Q5 (highest)"),
+          out = file.path(table_folder, "Summary_dummies.txt"))
+
+quantile(DATA$HOUSEWORK_HOURS, c(0.25, 0.5, 0.75, 0.95), na.rm = TRUE)
+
+weighted.mean(DATA$IS_EMPLOYED, DATA$WEIGHT_ADJUSTED)       
+```
+
+::: {#tbl-summary}
+| **Variable** | **N** | **Mean** | **SD** | **Min** | **Max** |
+|:-------------------------|------:|------:|------:|----:|------:|
+| Age (years) | 446,334 | 37.146 | 13.042 | 15 | 59 |
+| Household income (Rs a month) | 392,174 | 27,300 | 14,108 | 100 | 70,000 |
+| Paid + unpaid hours a day | 396,421 | 5.195 | 2.661 | 0 | 16 |
+| Employed (Yes = 1) | 446,334 | 0.088 | 0.283 | 0 | 1 |
+| Residence (Urban = 1) | 446,334 | 0.656 | 0.475 | 0 | 1 |
+| *Education* | | | | | |
+| \ \ No schooling / pre-school | 446,334 | 0.004 | 0.067 | 0 | 1 |
+| \ \ Primary (1--5) | 446,334 | 0.219 | 0.413 | 0 | 1 |
+| \ \ Middle (6--8) | 446,334 | 0.227 | 0.419 | 0 | 1 |
+| \ \ Secondary (9--10) | 446,334 | 0.250 | 0.433 | 0 | 1 |
+| \ \ Higher secondary (11--12) | 446,334 | 0.203 | 0.402 | 0 | 1 |
+| \ \ Graduate and above | 446,334 | 0.097 | 0.296 | 0 | 1 |
+| | 1 | | | | |
+| *Marital status* | | | | | |
+| \ \ Unmarried | 446,334 | 0.235 | 0.424 | 0 | 1 |
+| \ \ Married | 446,334 | 0.703 | 0.457 | 0 | 1 |
+| \ \ Widowed or divorced | 446,334 | 0.061 | 0.240 | 0 | 1 |
+| *Social group* | | | | | |
+| \ \ General | 437,157 | 0.329 | 0.470 | 0 | 1 |
+| \ \ ST | 437,157 | 0.057 | 0.232 | 0 | 1 |
+| \ \ SC | 437,157 | 0.207 | 0.405 | 0 | 1 |
+| \ \ OBC | 437,157 | 0.407 | 0.491 | 0 | 1 |
+
+Summary statistics
+:::
+
+@tbl-summary is unweighted. The average woman is about 37 years old and about 66% of observations are urban. Only 8.8% are employed. Average housework is 4.6 hours a day, while paid work averages only 0.55 hours because most women have zero paid hours. About 70% are married. Very few (0.4%) have no schooling, so results for that group need care. OBC women are the largest social group and ST women the smallest.
+
+## Descriptive statistics : EDA
+
+For a variable coded 0 or 1, the mean is the share of observations in that category. A mean of 0.088 for employment means 8.8%. The standard deviation shows how spread out the values are. For paid work it (1.93) is much larger than the mean (0.55), because most women have zero hours and a smaller group works long hours.
+
+Monthly household income averages about Rs 27,300 and ranges from Rs 100 to Rs 70,000, the range that remains in the cleaned data. The five income quintiles each hold one fifth of the observations with income.
+
+## Paid and unpaid hours: why is the maximum 16? {#sec-hours}
+
+Average housework is 4.58 hours a day and average paid work is 0.55 hours. The combined measure averages 5.20 hours. The two separate averages do not add exactly to 5.20 because they are computed on different numbers of observations.
+
+The maximum is 16 hours for housework alone and also 16 hours for paid and unpaid work together, although the maximum for paid work is 12. The maximum of a sum is not the sum of the two maximums. A total of 28 hours would need the same woman to report 16 hours of housework and 12 hours of paid work, which is impossible in a 24-hour day. The total is calculated woman by woman, and no observation in the analytical sample exceeds 16 hours. Sixteen hours of work would leave only 8 hours for sleep, meals and rest. @fig-paid also shows that women with more paid hours tend to do less housework.
+
+# Tables {#sec-tables}
+
+```{r}
+#| label: descriptive-tables
+table_education <- DATA |> group_by(EDUCATION_GROUP) |>
+  summarise(WOMEN = n(), EMPLOYED_PERCENT = round(100 * weighted.mean(IS_EMPLOYED, WEIGHT_ADJUSTED), 1))
+table_marital <- DATA |> group_by(MARITAL_GROUP) |>
+  summarise(WOMEN = n(), EMPLOYED_PERCENT = round(100 * weighted.mean(IS_EMPLOYED, WEIGHT_ADJUSTED), 1))
+table_social <- DATA |> filter(!is.na(SOCIAL_GROUP)) |> group_by(SOCIAL_GROUP) |>
+  summarise(WOMEN = n(), EMPLOYED_PERCENT = round(100 * weighted.mean(IS_EMPLOYED, WEIGHT_ADJUSTED), 1))
+table_income <- DATA |> filter(!is.na(INCOME_QUINTILE)) |> group_by(INCOME_QUINTILE) |>
+  summarise(WOMEN = n(), EMPLOYED_PERCENT = round(100 * weighted.mean(IS_EMPLOYED, WEIGHT_ADJUSTED), 1))
+table_year <- DATA |> group_by(YEAR) |>
+  summarise(WOMEN = n(), EMPLOYED_PERCENT = round(100 * weighted.mean(IS_EMPLOYED, WEIGHT_ADJUSTED), 1))
+
+write.csv(table_education, file.path(table_folder, "Employment_by_education.csv"), row.names = FALSE)
+write.csv(table_marital, file.path(table_folder, "Employment_by_marital_status.csv"), row.names = FALSE)
+write.csv(table_social, file.path(table_folder, "Employment_by_social_group.csv"), row.names = FALSE)
+write.csv(table_income, file.path(table_folder, "Employment_by_income_group.csv"), row.names = FALSE)
+write.csv(table_year, file.path(table_folder, "Employment_by_year.csv"), row.names = FALSE)
+
+table_status_education <- DATA |> tabyl(EDUCATION_GROUP, EMPLOYMENT_GROUP) |>
+  adorn_percentages("row") |> adorn_pct_formatting(digits = 1)
+table_status_education
+write.csv(table_status_education, file.path(table_folder, "Employment_status_by_education.csv"), row.names = FALSE)
+
+table_hours <- DATA |>
+  filter(IN_MAIN_HOUSEWORK_SAMPLE == 1, !is.na(TOTAL_WORK_HOURS)) |>
+  group_by(EMPLOYMENT_GROUP) |>
+  summarise(WOMEN = n(),
+            HOUSEWORK = round(weighted.mean(HOUSEWORK_HOURS, WEIGHT_ADJUSTED), 2),
+            PAID_WORK = round(weighted.mean(PAID_WORK_HOURS, WEIGHT_ADJUSTED), 2),
+            TOTAL_WORK = round(weighted.mean(TOTAL_WORK_HOURS, WEIGHT_ADJUSTED), 2))
+table_hours
+write.csv(table_hours, file.path(table_folder, "Hours_by_employment_status.csv"), row.names = FALSE)
+```
+
+The percentages in Tables [-@tbl-edu] to [-@tbl-year] are shares of observations in the sample.
+
+## Employment by education
+
+::: {#tbl-edu}
+| Education | Women | Employed (%) |
+|:--------------------------|------:|------:|
+| No schooling / pre-school | 1,983 | 11.5 |
+| Primary (1--5) | 97,528 | 13.3 |
+| Middle (6--8) | 101,425 | 9.5 |
+| Secondary (9--10) | 111,663 | 6.8 |
+| Higher secondary (11--12) | 90,587 | 4.3 |
+| Graduate and above | 43,148 | 13.6 |
+
+Employment by education
+:::
+
+@tbl-edu shows how the share of employed women changes with education. Employment is 11.5% for women with no schooling and 13.3% for women with primary education. It then falls step by step to 9.5% at middle, 6.8% at secondary and 4.3% at higher secondary level, before rising to 13.6% for graduates. This gives a U-shaped pattern from primary education onwards, which is in line with @chatterjee2018. They point to the income of other family members and to a lack of suitable jobs for women with middle levels of education. @das2003 also find that lack of job opportunities matters more than cultural factors. These are possible reasons, but our table alone does not test them.
+
+## Employment by marital status
+
+::: {#tbl-mar}
+| Marital status | Women | Employed (%) |
+|:--------------------|------:|------:|
+| Unmarried | 104,938 | 3.4 |
+| Married | 313,972 | 8.6 |
+| Widowed or divorced | 27,424 | 38.5 |
+
+Employment by marital status
+:::
+
+@tbl-mar compares employment across marital groups. Only 3.4% of unmarried women and 8.6% of married women are employed, against 38.5% of widowed or divorced women. Widowed or divorced women may have a greater need to earn their own living, although we do not test this. The low figure for unmarried women may arise because many of them are young and still studying. For married women, @afridi2018 find that rising education of rural women and the men in their households was the largest reason for the fall in their participation over time. Their study looks at change over time in rural areas, so it is not directly comparable with our table.
+
+## Employment by social group
+
+::: {#tbl-soc}
+| Social group | Women | Employed (%) |
+|:-------------|------:|------:|
+| General | 143,938 | 7.0 |
+| ST | 24,868 | 22.4 |
+| SC | 90,554 | 10.2 |
+| OBC | 177,797 | 8.4 |
+
+Employment by social group
+:::
+
+@tbl-soc shows clear differences between social groups. ST women have the highest employment at 22.4%, followed by SC women at 10.2%, OBC women at 8.4% and General women at 7.0%. ST women are therefore about three times as likely to be employed as General women. @deshpande2019, citing earlier work, note that ST and SC women have the highest participation rates and come from the poorest households. Economic need may therefore push more of these women into work. A higher employment rate should not be read as a better economic position, because this table says nothing about the quality of their jobs.
+
+## Employment by household income group
+
+::: {#tbl-inc}
+| Income group | Women | Employed (%) |
+|:-------------|------:|------:|
+| Q1 (lowest) | 78,436 | 8.7 |
+| Q2 | 78,436 | 8.9 |
+| Q3 | 78,434 | 8.7 |
+| Q4 | 78,434 | 9.4 |
+| Q5 (highest) | 78,434 | 9.5 |
+
+Employment by household income group
+:::
+
+In @tbl-inc, each income group holds 20% of the observations with income data. Employment is 8.7% in Q1, 8.9% in Q2, 8.7% in Q3, 9.4% in Q4 and 9.5% in Q5. The gap between the lowest and highest group is only 0.8 percentage points, so the raw link is very weak. @chatterjee2018 find that the income of other family members is linked to lower work participation of women. Our household income also includes the woman's own earnings, so the two results cannot be compared directly. A woman who works raises her household income, which may hide any negative effect of other income.
+
+## Employment by year
+
+::: {#tbl-year}
+| Year | Women | Employed (%) |
+|:-----|------:|------:|
+| 2023 | 180,343 | 8.2 |
+| 2024 | 123,653 | 10.0 |
+| 2025 | 142,338 | 9.8 |
+
+Employment by year
+:::
+
+@tbl-year shows that employment rose from 8.2% in 2023 to 10.0% in 2024 and then fell slightly to 9.8% in 2025. Our data cannot say why this happened. The sample fell from 180,343 observations in 2023 to 123,653 in 2024 and was 142,338 in 2025, and we have not tested whether the type of women in the sample changed. The Time Use Survey shows a rise in women's participation in paid activity from 21.8% in 2019 to 25% in 2024 [@pib2025tus]. This uses a different measure and period, so it does not confirm our change. @abraham2022 find that CMIE records fewer working women than the PLFS, so we do not treat our figures as national trends.
+
+## Paid work and unpaid housework, 2023-2024
+
+::: {#tbl-hours}
+| Employment status | Women | Housework | Paid work | Total |
+|:--------------------------|------:|------:|------:|-----:|
+| Employed | 25,582 | 2.85 | 6.93 | 9.78 |
+| Unemployed, willing to work | 12,898 | 3.93 | 0.00 | 3.93 |
+| Out of labour force | 265,516 | 4.76 | 0.00 | 4.76 |
+
+Paid work and unpaid housework, 2023-2024 (weighted hours a day)
+:::
+
+@tbl-hours shows the daily hours of women by employment status in 2023 and 2024. Employed women do 2.85 hours of housework, compared with 3.93 hours for unemployed women and 4.76 hours for women out of the labour force. However, employed women also do 6.93 hours of paid work, so their total is 9.78 hours a day. This is about twice the total of women out of the labour force. Paid work therefore reduces housework only partly, which is called the double burden. @sethy2026 also find that employment alone does not reduce unpaid work and that job quality and education matter. These are averages for different women, so they do not show what would happen if one woman took up a job.
+
+## Correlations
+
+```{r}
+#| label: correlations
+correlation_variables <- DATA |>
+  mutate(EDUCATION_NUMBER = as.numeric(factor(EDUCATION_GROUP, levels = education_order))) |>
+  select(IS_EMPLOYED, AGE, IS_URBAN, EDUCATION_NUMBER, LOG_HOUSEHOLD_INCOME) |>
+  mutate(across(everything(), as.numeric))
+
+correlation_table <- round(cor(correlation_variables, use = "pairwise.complete.obs"), 3)
+colnames(correlation_table) <- c("Employed", "Age", "Urban", "Education (1-6)", "Log income")
+rownames(correlation_table) <- colnames(correlation_table)
+correlation_table
+write.csv(correlation_table, file.path(table_folder, "Correlations.csv"))
+```
+
+::: {#tbl-cor}
+| | Employed | Age | Urban | Education (1--6) | Log income |
+|:----------------|------:|------:|------:|------:|------:|
+| Employed | 1.000 | 0.107 | $-0.072$ | $-0.049$ | 0.032 |
+| Age | 0.107 | 1.000 | 0.022 | $-0.365$ | 0.002 |
+| Urban | $-0.072$ | 0.022 | 1.000 | 0.213 | 0.184 |
+| Education (1--6) | $-0.049$ | $-0.365$ | 0.213 | 1.000 | 0.281 |
+| Log income | 0.032 | 0.002 | 0.184 | 0.281 | 1.000 |
+
+Correlations
+:::
+
+@tbl-cor gives the correlation between pairs of variables, which lies between $-1$ and $+1$. Employment has a weak positive link with age (0.107) and very weak links with urban residence ($-0.072$), education ($-0.049$) and log income (0.032). Education is negatively related to age ($-0.365$), which means younger women tend to have more education. Education and log income are positively related (0.281). A correlation measures only a straight-line relationship, so it can miss the U shape between education and employment reported by @chatterjee2018. None of these figures shows cause and effect.
+
+# Graphs {#sec-graphs}
+
+## Employment by education and marital status
+
+```{r}
+#| label: graph-education-marital
+DATA |>
+  group_by(EDUCATION_GROUP, MARITAL_GROUP) |>
+  summarise(EMPLOYMENT_RATE = weighted.mean(IS_EMPLOYED, WEIGHT_ADJUSTED), .groups = "drop") |>
+  ggplot(aes(x = EDUCATION_GROUP, y = EMPLOYMENT_RATE, fill = MARITAL_GROUP)) +
+  geom_col(position = "dodge") +
+  scale_x_discrete(limits = education_order) +
+  scale_y_continuous(labels = percent) +
+  scale_fill_manual(values = c("darkcyan", "orange", "navy")) +
+  labs(title = "Employment by education and marital status", x = NULL,
+       y = "Share of women employed", fill = "Marital status", caption = source_note) +
+  theme_minimal() + theme(axis.text.x = element_text(angle = 25, hjust = 1), legend.position = "bottom")
+ggsave(file.path(graph_folder, "Employment_by_education_and_marital_status.png"), width = 9, height = 5.5, dpi = 300)
+```
+
+![Employment by education and marital status](DATASETS/Results/Graphs/Employment_by_education_and_marital_status.png){#fig-edumar width=90%}
+
+@fig-edumar shows employment by education separately for the three marital groups. Widowed or divorced women have the highest employment at every level, rising from about 35% with no schooling to about 59% for graduates. Married women have low employment at all levels, roughly between 5% and 11%. Unmarried women have very low employment at the middle levels, with higher figures for graduates and for the very small group with no schooling. Education is therefore linked to work differently in each marital group. @afridi2018 also show the importance of education in explaining changes in married women's participation in rural India.
+
+## Employment by education in each year
+
+```{r}
+#| label: graph-education-year
+DATA |>
+  group_by(EDUCATION_GROUP, YEAR) |>
+  summarise(EMPLOYMENT_RATE = weighted.mean(IS_EMPLOYED, WEIGHT_ADJUSTED), .groups = "drop") |>
+  ggplot(aes(x = EDUCATION_GROUP, y = EMPLOYMENT_RATE, fill = factor(YEAR))) +
+  geom_col(position = "dodge") +
+  scale_x_discrete(limits = education_order) +
+  scale_y_continuous(labels = percent) +
+  scale_fill_manual(values = c("grey60", "darkcyan", "orange")) +
+  labs(title = "Employment by education, in each year", x = NULL,
+       y = "Share of women employed", fill = "Year", caption = source_note) +
+  theme_minimal() + theme(axis.text.x = element_text(angle = 25, hjust = 1), legend.position = "bottom")
+ggsave(file.path(graph_folder, "Employment_by_education_and_year.png"), width = 9, height = 5.5, dpi = 300)
+```
+
+![Employment by education in each year](DATASETS/Results/Graphs/Employment_by_education_and_year.png){#fig-eduyear width=90%}
+
+@fig-eduyear repeats the education comparison for each year. In all three years employment falls from primary to higher secondary and then rises for graduates. Graduate employment rose from about 12% in 2023 to about 15% in 2025, while higher secondary stayed below 5%. The U shape reported by @chatterjee2018 is therefore not due to one year only. The fall from about 20% to 9% for women with no schooling should be read with care, because this group is very small. @abraham2022 also give a reason for caution in reading CMIE figures for women.
+
+## Employment status by education (weighted)
+
+```{r}
+#| label: graph-status
+ggplot(DATA, aes(x = EDUCATION_GROUP, fill = EMPLOYMENT_GROUP)) +
+  geom_bar(position = "fill") +
+  scale_x_discrete(limits = education_order) +
+  scale_y_continuous(labels = percent) +
+  scale_fill_manual(values = c("orange", "darkcyan", "grey60")) +
+  labs(title = "Employment status by education", x = NULL, y = "Share of women",
+       fill = NULL, caption = source_note) +
+  theme_minimal() + theme(axis.text.x = element_text(angle = 25, hjust = 1), legend.position = "bottom")
+ggsave(file.path(graph_folder, "Employment_status_by_education.png"), width = 9, height = 5.5, dpi = 300)
+```
+
+![Employment status by education (weighted)](DATASETS/Results/Graphs/Employment_status_by_education.png){#fig-status width=90%}
+
+@fig-status divides women at each education level into employed, unemployed but willing to work, and out of the labour force. Most women are out of the labour force, from about 75% of graduates to about 90% at secondary level. The share that is unemployed but willing to work rises sharply with education, from 1.3% with no schooling to 9.3% at higher secondary and 11.4% among graduates. So many educated women want work but do not have it. This agrees with the unmet demand for work found by @deshpande2019 in West Bengal. It also fits the finding of @das2003 that job opportunities are important.
+
+## Employment by age
+
+```{r}
+#| label: graph-age
+DATA |>
+  group_by(AGE) |>
+  summarise(EMPLOYMENT_RATE = weighted.mean(IS_EMPLOYED, WEIGHT_ADJUSTED)) |>
+  ggplot(aes(x = AGE, y = EMPLOYMENT_RATE)) +
+  geom_point(colour = "orange", size = 2) +
+  geom_smooth(method = "loess", colour = "navy") +
+  scale_y_continuous(labels = percent) +
+  labs(title = "Women's employment by age", x = "Age (years)", y = "Share of women employed",
+       caption = source_note) +
+  theme_minimal()
+ggsave(file.path(graph_folder, "Employment_by_age.png"), width = 9, height = 5.5, dpi = 300)
+```
+
+![Employment by age](DATASETS/Results/Graphs/Employment_by_age.png){#fig-age width=90%}
+
+@fig-age shows the share of employed women at each age. Employment is almost zero in the teens, rises quickly in the twenties, reaches about 13% between 40 and 50, and falls to about 8% by age 59. This inverted U shape is why we add age squared to the regression. Study, marriage and care of young children may explain the low level at younger ages. @deshpande2019 show that domestic duties reduce the chance of working, which supports one of these explanations. The fitted curve goes below zero near age 15 only because of smoothing.
+
+## Household income of employed and non-employed women
+
+```{r}
+#| label: graph-income
+DATA |>
+  filter(!is.na(LOG_HOUSEHOLD_INCOME)) |>
+  ggplot(aes(x = LOG_HOUSEHOLD_INCOME, fill = factor(IS_EMPLOYED))) +
+  geom_density(alpha = 0.5) +
+  scale_fill_manual(values = c("navy", "orange"), labels = c("Not employed", "Employed")) +
+  labs(title = "Household income of employed and non-employed women",
+       x = "Log of average monthly household income", y = "Density", fill = NULL,
+       caption = source_note) +
+  theme_minimal() + theme(legend.position = "bottom")
+ggsave(file.path(graph_folder, "Household_income_density.png"), width = 9, height = 5.5, dpi = 300)
+```
+
+![Household income of employed and non-employed women](DATASETS/Results/Graphs/Household_income_density.png){#fig-income width=90%}
+
+@fig-income compares the distribution of log household income for employed and non-employed women. The two curves overlap to a large extent, so both groups come from broadly similar household incomes. The employed curve is somewhat higher in part of the lower income range, but the difference is small. This agrees with the nearly flat pattern in @tbl-inc. Household income is not the same as a woman's own earnings, and @chatterjee2018 therefore study the income of other family members. The graph only describes the data and does not show that income changes employment.
+
+## Unpaid housework hours by employment status, 2023-2024
+
+```{r}
+#| label: graph-boxplot
+DATA |>
+  filter(IN_MAIN_HOUSEWORK_SAMPLE == 1, !is.na(HOUSEWORK_HOURS)) |>
+  ggplot(aes(x = EMPLOYMENT_GROUP, y = HOUSEWORK_HOURS, fill = EMPLOYMENT_GROUP)) +
+  geom_boxplot() +
+  scale_fill_manual(values = c("orange", "darkcyan", "grey60")) +
+  labs(title = "Unpaid housework hours by employment status (2023-2024)", x = NULL,
+       y = "Housework hours a day", caption = source_note) +
+  theme_minimal() + theme(legend.position = "none")
+ggsave(file.path(graph_folder, "Housework_hours_boxplot.png"), width = 9, height = 5.5, dpi = 300)
+```
+
+![Unpaid housework hours by employment status, 2023-2024](DATASETS/Results/Graphs/Housework_hours_boxplot.png){#fig-box width=90%}
+
+@fig-box shows the spread of housework hours for three groups. The median is about 2.5 hours for employed women, 3 hours for unemployed women and 4.5 hours for women out of the labour force. The middle half of employed women lies between about 2 and 3.5 hours, while for women out of the labour force it lies between about 3 and 6 hours. Unemployed women show a wide spread, so their situations differ a lot. The points above the boxes are women with very long hours. The pattern fits @deshpande2019, who link responsibility for domestic chores with lower work participation.
+
+## Distribution of housework hours
+
+```{r}
+#| label: graph-housework-density
+DATA |>
+  filter(IN_MAIN_HOUSEWORK_SAMPLE == 1, !is.na(HOUSEWORK_HOURS)) |>
+  ggplot(aes(x = HOUSEWORK_HOURS, fill = factor(IS_EMPLOYED))) +
+  geom_density(alpha = 0.5) +
+  scale_fill_manual(values = c("navy", "orange"), labels = c("Not employed", "Employed")) +
+  labs(title = "Distribution of housework hours (2023-2024)", x = "Housework hours a day",
+       y = "Density", fill = NULL, caption = source_note) +
+  theme_minimal() + theme(legend.position = "bottom")
+ggsave(file.path(graph_folder, "Housework_hours_density.png"), width = 9, height = 5.5, dpi = 300)
+```
+
+![Distribution of housework hours](DATASETS/Results/Graphs/Housework_hours_density.png){#fig-house width=90%}
+
+@fig-house compares the shape of housework hours for employed and non-employed women. Employed women are concentrated mostly between 1 and 4 hours. The curve for non-employed women is wider and extends past 10 hours. The sharp peaks arise because hours are reported in whole or half hours. Paid work leaves less time for housework, but heavy housework may also stop a woman from working [@deshpande2019]. The graph therefore cannot tell which one causes the other, and it compares shapes rather than numbers of women.
+
+## Paid work plus unpaid housework, 2023-2024
+
+```{r}
+#| label: graph-double-burden
+average_hours <- DATA |>
+  filter(IN_MAIN_HOUSEWORK_SAMPLE == 1, !is.na(TOTAL_WORK_HOURS)) |>
+  group_by(IS_EMPLOYED) |>
+  summarise(HOUSEWORK = weighted.mean(HOUSEWORK_HOURS, WEIGHT_ADJUSTED),
+            PAID_WORK = weighted.mean(PAID_WORK_HOURS, WEIGHT_ADJUSTED))
+
+burden <- data.frame(
+  GROUP = factor(c("Not employed", "Not employed", "Employed", "Employed"),
+                 levels = c("Not employed", "Employed")),
+  TYPE = c("Paid work", "Unpaid housework", "Paid work", "Unpaid housework"),
+  HOURS = c(average_hours$PAID_WORK[1], average_hours$HOUSEWORK[1],
+            average_hours$PAID_WORK[2], average_hours$HOUSEWORK[2]))
+
+ggplot(burden, aes(x = GROUP, y = HOURS, fill = TYPE)) +
+  geom_col(width = 0.6) +
+  geom_text(aes(label = round(HOURS, 1)), position = position_stack(vjust = 0.5), colour = "white") +
+  scale_fill_manual(values = c("navy", "orange")) +
+  labs(title = "Paid work plus unpaid housework (2023-2024)", x = NULL,
+       y = "Hours a day (weighted average)", fill = NULL, caption = source_note) +
+  theme_minimal() + theme(legend.position = "bottom")
+ggsave(file.path(graph_folder, "Double_burden.png"), width = 7, height = 5.5, dpi = 300)
+```
+
+![Paid work plus unpaid housework, 2023-2024](DATASETS/Results/Graphs/Double_burden.png){#fig-burden width=75%}
+
+@fig-burden adds paid work and unpaid housework together. Non-employed women do about 4.7 hours of housework a day. Employed women do about 2.8 hours of housework and 6.9 hours of paid work, a total of about 9.7 to 9.8 hours after rounding. Their housework is lower, but their total work is much higher. @sethy2026 find that employment by itself does not remove this burden. They also find that relief depends on job quality and education.
+
+## Paid and unpaid hours of employed women
+
+```{r}
+#| label: graph-paid-unpaid
+employed_women <- DATA |>
+  filter(IN_MAIN_HOUSEWORK_SAMPLE == 1, IS_EMPLOYED == 1, !is.na(PAID_WORK_HOURS), !is.na(HOUSEWORK_HOURS))
+set.seed(123)
+employed_women[sample(1:nrow(employed_women), 5000), ] |>
+  ggplot(aes(x = PAID_WORK_HOURS, y = HOUSEWORK_HOURS)) +
+  geom_point(alpha = 0.3, colour = "navy") +
+  geom_smooth(method = "lm", colour = "orange") +
+  labs(title = "Paid and unpaid hours of employed women", x = "Paid work (hours a day)",
+       y = "Housework (hours a day)", caption = "Random sample of 5,000 employed women, 2023-2024.") +
+  theme_minimal()
+ggsave(file.path(graph_folder, "Paid_and_unpaid_hours.png"), width = 9, height = 5.5, dpi = 300)
+
+coef(lm(HOUSEWORK_HOURS ~ PAID_WORK_HOURS, data = employed_women))
+```
+
+![Paid and unpaid hours of employed women](DATASETS/Results/Graphs/Paid_and_unpaid_hours.png){#fig-paid width=90%}
+
+@fig-paid shows paid and unpaid hours for a random sample of 5,000 employed women. The fitted line slopes downward, so more paid hours go with fewer housework hours. The points are widely spread around the line, which means women with the same paid hours do very different amounts of housework. Housework falls more slowly than paid work rises, so longer paid hours still mean a longer total day. This is consistent with @sethy2026. Some employed women report zero paid hours, which may reflect absence from work on the reference day or reporting error.
+
+{{< pagebreak >}}
+
+# Regression Results {#sec-reg}
+
+```{r}
+#| label: regressions
+REG_DATA <- filter(DATA, !is.na(SOCIAL_GROUP), !is.na(INCOME_QUINTILE))
+nrow(REG_DATA)                                   
+
+reg_full <- lm(IS_EMPLOYED ~ EDUCATION_GROUP + MARITAL_GROUP + SOCIAL_GROUP + INCOME_QUINTILE +
+                 AGE + AGE_SQUARED + IS_URBAN + factor(YEAR),
+               data = REG_DATA, weights = WEIGHT_ADJUSTED)
+
+reg_education <- lm(IS_EMPLOYED ~ EDUCATION_GROUP, data = REG_DATA, weights = WEIGHT_ADJUSTED)
+reg_marital   <- lm(IS_EMPLOYED ~ MARITAL_GROUP,   data = REG_DATA, weights = WEIGHT_ADJUSTED)
+reg_social    <- lm(IS_EMPLOYED ~ SOCIAL_GROUP,    data = REG_DATA, weights = WEIGHT_ADJUSTED)
+reg_income    <- lm(IS_EMPLOYED ~ INCOME_QUINTILE, data = REG_DATA, weights = WEIGHT_ADJUSTED)
+
+mean_employed <- round(weighted.mean(REG_DATA$IS_EMPLOYED, REG_DATA$WEIGHT_ADJUSTED), 3)
+
+stargazer(reg_education, reg_full, type = "text",
+          title = "Table 1: Employment by education",
+          dep.var.labels = "Employed (1 = yes)",
+          column.labels = c("No controls", "With controls"),
+          covariate.labels = c("No schooling / pre-school", "Middle (6-8)", "Secondary (9-10)",
+                               "Higher secondary (11-12)", "Graduate and above"),
+          omit = c("MARITAL_GROUP", "SOCIAL_GROUP", "INCOME_QUINTILE", "AGE", "IS_URBAN",
+                   "factor\\(YEAR\\)", "Constant"),
+          keep.stat = c("n", "rsq", "adj.rsq"),
+          add.lines = list(c("Mean of Dep. Variable", mean_employed, mean_employed),
+                           c("Marital status, social group, income group", "No", "Yes"),
+                           c("Age, age squared, urban, year", "No", "Yes")),
+          notes = "Comparison group: Primary education.",
+          out = file.path(table_folder, "Education.txt"))
+
+stargazer(reg_marital, reg_full, type = "text",
+          title = "Table 2: Employment by marital status",
+          dep.var.labels = "Employed (1 = yes)",
+          column.labels = c("No controls", "With controls"),
+          covariate.labels = c("Married", "Widowed or divorced"),
+          omit = c("EDUCATION_GROUP", "SOCIAL_GROUP", "INCOME_QUINTILE", "AGE", "IS_URBAN",
+                   "factor\\(YEAR\\)", "Constant"),
+          keep.stat = c("n", "rsq", "adj.rsq"),
+          add.lines = list(c("Mean of Dep. Variable", mean_employed, mean_employed),
+                           c("Education, social group, income group", "No", "Yes"),
+                           c("Age, age squared, urban, year", "No", "Yes")),
+          notes = "Comparison group: Unmarried.",
+          out = file.path(table_folder, "Marital_status.txt"))
+
+stargazer(reg_social, reg_full, type = "text",
+          title = "Table 3: Employment by social group",
+          dep.var.labels = "Employed (1 = yes)",
+          column.labels = c("No controls", "With controls"),
+          covariate.labels = c("ST", "SC", "OBC"),
+          omit = c("EDUCATION_GROUP", "MARITAL_GROUP", "INCOME_QUINTILE", "AGE", "IS_URBAN",
+                   "factor\\(YEAR\\)", "Constant"),
+          keep.stat = c("n", "rsq", "adj.rsq"),
+          add.lines = list(c("Mean of Dep. Variable", mean_employed, mean_employed),
+                           c("Education, marital status, income group", "No", "Yes"),
+                           c("Age, age squared, urban, year", "No", "Yes")),
+          notes = "Comparison group: General.",
+          out = file.path(table_folder, "Social_group.txt"))
+
+stargazer(reg_income, reg_full, type = "text",
+          title = "Table 4: Employment by household income group",
+          dep.var.labels = "Employed (1 = yes)",
+          column.labels = c("No controls", "With controls"),
+          covariate.labels = c("Income group Q2", "Income group Q3", "Income group Q4",
+                               "Income group Q5 (highest)"),
+          omit = c("EDUCATION_GROUP", "MARITAL_GROUP", "SOCIAL_GROUP", "AGE", "IS_URBAN",
+                   "factor\\(YEAR\\)", "Constant"),
+          keep.stat = c("n", "rsq", "adj.rsq"),
+          add.lines = list(c("Mean of Dep. Variable", mean_employed, mean_employed),
+                           c("Education, marital status, social group", "No", "Yes"),
+                           c("Age, age squared, urban, year", "No", "Yes")),
+          notes = "Comparison group: Income group Q1 (lowest).",
+          out = file.path(table_folder, "Income_group.txt"))
+
+coef(reg_full)[c("AGE", "AGE_SQUARED")]
+-coef(reg_full)["AGE"] / (2 * coef(reg_full)["AGE_SQUARED"])     
+
+
+reg_full_plain <- lm(IS_EMPLOYED ~ EDUCATION_GROUP + MARITAL_GROUP + SOCIAL_GROUP + INCOME_QUINTILE +
+                       AGE + AGE_SQUARED + IS_URBAN + factor(YEAR), data = REG_DATA) 
+y <- reg_full_plain$model$IS_EMPLOYED
+n <- length(y)
+k <- length(coef(reg_full_plain))
+RSS <- sum(resid(reg_full_plain)^2)
+TSS <- sum((y - mean(y))^2)
+r_squared_table <- data.frame(
+  MEASURE = c("RSS", "TSS", "R-squared = 1 - RSS/TSS", "Adjusted R-squared", "R-squared from lm()"),
+  VALUE = round(c(RSS, TSS, 1 - RSS / TSS, 1 - (RSS / (n - k)) / (TSS / (n - 1)),
+                  summary(reg_full_plain)$r.squared), 4))
+r_squared_table
+write.csv(r_squared_table, file.path(table_folder, "R_squared_manual.csv"), row.names = FALSE)
+```
+
+## Hypothesis testing {#sec-test}
+
+For each coefficient we test two hypotheses:
+$$
+H_0:\beta = 0 \qquad \text{against} \qquad H_1:\beta \neq 0 .
+$$
+The null hypothesis $H_0$ says there is no difference from the comparison group, and the alternative $H_1$ says there is a difference. We use a 5% level of significance ($\alpha = 0.05$) and reject $H_0$ if the p-value is below 0.05. The test statistic is $t = \hat{\beta}/SE(\hat{\beta})$, and a 95% confidence interval is about $\hat{\beta} \pm 1.96\,SE(\hat{\beta})$. If the interval does not include zero, we reject $H_0$. @tbl-errors shows the two kinds of error that are possible.
+
+::: {#tbl-errors}
+| | Reject $H_0$ | Fail to reject $H_0$ |
+|:---------------|:------------:|:------------:|
+| $H_0$ is true | Type I error | Correct |
+| $H_0$ is false | Correct | Type II error |
+
+Possible decisions in a hypothesis test
+:::
+
+A Type I error means rejecting a null hypothesis that is true, and its probability is $\alpha$. A Type II error means failing to reject a null hypothesis that is false.
+
+## Education
+
+::: {#tbl-regedu}
+| | Employed (1 = yes): Model 1 | Employed (1 = yes): Model 2 |
+|:--------------------------|:-----------:|:-----------:|
+| Primary (1--5) | $0.016^{**}$ | $0.042^{***}$ |
+| | (0.007) | (0.006) |
+| Middle (6--8) | $-0.022^{***}$ | $0.026^{***}$ |
+| | (0.007) | (0.006) |
+| Secondary (9--10) | $-0.049^{***}$ | $0.017^{***}$ |
+| | (0.007) | (0.006) |
+| Higher secondary (11--12) | $-0.075^{***}$ | $0.001$ |
+| | (0.007) | (0.006) |
+| Graduate and above | $-0.010$ | $0.043^{***}$ |
+| | (0.007) | (0.006) |
+| Mean of dependent variable | 0.091 | 0.091 |
+| Other controls | No | Yes |
+| Observations | 383,816 | 383,816 |
+| R$^2$ | 0.013 | 0.116 |
+| Adjusted R$^2$ | 0.013 | 0.116 |
+
+Regression: employment by education
+:::
+
+Standard errors in brackets. Comparison group: No schooling / pre-school. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.
+
+@tbl-regedu compares each education group with women with no schooling. Without controls, middle, secondary and higher secondary women are less likely to be employed. With controls, the estimates are 4.2 points for primary, 2.6 for middle, 1.7 for secondary, 0.1 for higher secondary and 4.3 for graduates. The higher secondary estimate is not significant, while the others are significant at the 1% level. The fall and later rise show that the U shape remains after controls, as in @chatterjee2018. The large change between the two columns shows that education is linked with other factors such as age and marital status.
+
+## Marital status
+
+::: {#tbl-regmar}
+| | Employed (1 = yes): Model 1 | Employed (1 = yes): Model 2 |
+|:--------------------------|:-----------:|:-----------:|
+| Married | $0.053^{***}$ | $-0.088^{***}$ |
+| | (0.001) | (0.002) |
+| Widowed or divorced | $0.360^{***}$ | $0.238^{***}$ |
+| | (0.002) | (0.003) |
+| Mean of dependent variable | 0.091 | 0.091 |
+| Other controls | No | Yes |
+| Observations | 383,816 | 383,816 |
+| R$^2$ | 0.078 | 0.116 |
+| Adjusted R$^2$ | 0.078 | 0.116 |
+
+Regression: employment by marital status
+:::
+
+Standard errors in brackets. Comparison group: Unmarried. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.
+
+@tbl-regmar compares married and widowed or divorced women with unmarried women. Without controls, married women are 5.3 points more likely to be employed, but with controls they are 8.8 points less likely. The sign changes once we compare women of similar age, education and background. Household and care duties after marriage may be one reason, and @deshpande2019 link domestic duties with lower participation. Widowed or divorced women are 36.0 points more likely to be employed without controls and 23.8 points with controls. All these estimates are significant at the 1% level.
+
+## Social group
+
+::: {#tbl-regsoc}
+| | Employed (1 = yes): Model 1 | Employed (1 = yes): Model 2 |
+|:--------------------------|:-----------:|:-----------:|
+| ST | $0.159^{***}$ | $0.145^{***}$ |
+| | (0.002) | (0.002) |
+| SC | $0.036^{***}$ | $0.034^{***}$ |
+| | (0.001) | (0.001) |
+| OBC | $0.017^{***}$ | $0.020^{***}$ |
+| | (0.001) | (0.001) |
+| Mean of dependent variable | 0.091 | 0.091 |
+| Other controls | No | Yes |
+| Observations | 383,816 | 383,816 |
+| R$^2$ | 0.016 | 0.116 |
+| Adjusted R$^2$ | 0.016 | 0.116 |
+
+Regression: employment by social group
+:::
+
+Standard errors in brackets. Comparison group: General. $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.
+
+@tbl-regsoc compares ST, SC and OBC women with General women. With controls, ST women are 14.5 points, SC women 3.4 points and OBC women 2.0 points more likely to be employed. All three differences are significant at the 1% level. They change only a little when controls are added, so the variables in our model do not explain them. The high participation of ST and SC women agrees with the earlier work noted by @deshpande2019. Other factors such as the type of local work may also matter, but they are not in our model.
+
+## Household income
+
+::: {#tbl-reginc}
+| | Employed (1 = yes): Model 1 | Employed (1 = yes): Model 2 |
+|:--------------------------|:-----------:|:-----------:|
+| Q2 | $0.002^{*}$ | $0.018^{***}$ |
+| | (0.001) | (0.001) |
+| Q3 | $0.001$ | $0.024^{***}$ |
+| | (0.001) | (0.001) |
+| Q4 | $0.008^{***}$ | $0.038^{***}$ |
+| | (0.001) | (0.001) |
+| Q5 (highest) | $0.009^{***}$ | $0.045^{***}$ |
+| | (0.001) | (0.001) |
+| Mean of dependent variable | 0.091 | 0.091 |
+| Other controls | No | Yes |
+| Observations | 383,816 | 383,816 |
+| R$^2$ | 0.0002 | 0.116 |
+| Adjusted R$^2$ | 0.0002 | 0.116 |
+
+Regression: employment by household income group
+:::
+
+Standard errors in brackets. Comparison group: Q1 (lowest). $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.
+
+@tbl-reginc compares Q2 to Q5 with the lowest income group, Q1. Without controls the differences are very small, at 0.2, 0.1, 0.8 and 0.9 points, and the Q3 difference is not significant. With controls they rise to 1.8, 2.4, 3.8 and 4.5 points, all significant at the 1% level. This positive pattern differs from the negative effect of other family income found by @chatterjee2018. A likely reason is that our measure includes the woman's own earnings, so working itself raises household income. The estimates should therefore not be read as the effect of income on employment.
+
+## Model fit
+
+The model with controls is the same in Tables [-@tbl-regedu] to [-@tbl-reginc]. Its R$^2$ is 0.116, so it explains about 12% of the variation in employment. The remaining variation comes from factors that are not in the model, such as job availability, childcare and family attitudes. @chatterjee2022 suggest that the types of jobs open to women also matter. @das2003 likewise stress job opportunities. Adding such factors could be a useful next step.
+
+## Residual check {#sec-resid}
+
+```{r}
+#| label: graph-residuals
+set.seed(123)
+rows <- sample(1:n, 20000)
+data.frame(FITTED = fitted(reg_full_plain)[rows], RESIDUAL = resid(reg_full_plain)[rows]) |>
+  ggplot(aes(x = FITTED, y = RESIDUAL)) +
+  geom_point(alpha = 0.2) +
+  geom_smooth(method = "lm", se = FALSE, colour = "orange") +
+  labs(title = "Residuals against fitted values (full model)", x = "Fitted values", y = "Residuals",
+       caption = "Random sample of 20,000 women. Two bands appear because employment is 0 or 1.") +
+  theme_minimal()
+ggsave(file.path(graph_folder, "Residual_plot.png"), width = 9, height = 5.5, dpi = 300)
+```
+
+![Residuals against fitted values, full model](DATASETS/Results/Graphs/Residual_plot.png){#fig-resid width=90%}
+
+@fig-resid plots residuals against fitted values for a random sample of 20,000 women. Two bands appear because employment can only be 0 or 1. Some fitted values are below zero, although a probability cannot be negative. The spread of the residuals is also not constant, which is called heteroskedasticity. The flat line near zero does not remove these two problems. The usual standard errors may therefore be unreliable, and clustered standard errors would be better [@cameron2015].
+
+```{r}
+#| label: hypothesis-test
+coefficients_table <- summary(reg_full)$coefficients
+t_critical <- qt(0.975, reg_full$df.residual)
+b <- coefficients_table["EDUCATION_GROUPGraduate and above", "Estimate"]
+se <- coefficients_table["EDUCATION_GROUPGraduate and above", "Std. Error"]
+t_value <- b / se
+test_table <- data.frame(
+  STEP = c("Null hypothesis", "Estimate (percentage points)", "Standard error (percentage points)",
+           "t value", "Critical t (5%)", "p-value", "95% interval, lower (pp)", "95% interval, upper (pp)"),
+  RESULT = c("No difference from Primary", round(100 * b, 2), round(100 * se, 2), round(t_value, 2),
+             round(t_critical, 2), "below 0.001", round(100 * (b - t_critical * se), 2),
+             round(100 * (b + t_critical * se), 2)))
+test_table
+write.csv(test_table, file.path(table_folder, "Hypothesis_test_graduate.csv"), row.names = FALSE)
+```
+
+# Bootstrap and Sampling Properties {#sec-boot}
+
+## Bootstrap
+
+```{r}
+#| label: graph-bootstrap
+hours_data <- DATA |>
+  filter(IN_MAIN_HOUSEWORK_SAMPLE == 1, !is.na(HOUSEWORK_HOURS)) |>
+  select(IS_EMPLOYED, HOUSEWORK_HOURS)
+
+observed_gap <- mean(hours_data$HOUSEWORK_HOURS[hours_data$IS_EMPLOYED == 0]) -
+  mean(hours_data$HOUSEWORK_HOURS[hours_data$IS_EMPLOYED == 1])
+
+set.seed(123)
+B <- 200
+gap_boot <- numeric(B)
+for (i in 1:B) {
+  row_numbers <- sample(1:nrow(hours_data), nrow(hours_data), replace = TRUE)
+  sample_data <- hours_data[row_numbers, ]
+  gap_boot[i] <- mean(sample_data$HOUSEWORK_HOURS[sample_data$IS_EMPLOYED == 0]) -
+    mean(sample_data$HOUSEWORK_HOURS[sample_data$IS_EMPLOYED == 1])
+}
+boot_interval <- quantile(gap_boot, c(0.025, 0.975))
+observed_gap
+boot_interval
+sd(gap_boot)
+
+png(file.path(graph_folder, "Bootstrap_housework_gap.png"), width = 1800, height = 1200, res = 200)
+hist(gap_boot, col = "orange", border = "white", main = "Bootstrap distribution of the housework gap",
+     xlab = "Gap in hours a day (not employed minus employed)")
+abline(v = boot_interval, col = "navy", lwd = 2, lty = 2)
+dev.off()
+```
+
+![Bootstrap distribution of the housework gap](DATASETS/Results/Graphs/Bootstrap_housework_gap.png){#fig-boot width=90%}
+
+Bootstrapping means drawing many new samples from our own data with replacement [@efron1979]. @fig-boot shows the housework gap (non-employed minus employed) from 200 such samples. The gap is centred at 1.96 hours a day, with a standard error of 0.009 and a 95% interval of 1.94 to 1.98. The interval does not include zero, so we reject the null hypothesis of no gap. The weighted gap from @tbl-hours is slightly lower, at about 1.87 hours. Women in the same household are not independent, so an ordinary bootstrap can understate the uncertainty [@cameron2015].
+
+## Law of large numbers
+
+```{r}
+#| label: graph-lln
+set.seed(123)
+random_sample <- sample(DATA$IS_EMPLOYED, 20000, replace = TRUE)
+running_average <- cumsum(random_sample) / (1:20000)
+png(file.path(graph_folder, "LLN.png"), width = 1800, height = 1200, res = 200)
+plot(running_average, type = "l", col = "navy", lwd = 2, xlab = "Sample size",
+     ylab = "Running employment rate", main = "Law of large numbers")
+abline(h = mean(DATA$IS_EMPLOYED), col = "red", lwd = 2)
+dev.off()
+```
+
+![Law of large numbers](DATASETS/Results/Graphs/LLN.png){#fig-lln width=90%}
+
+@fig-lln shows the running employment rate as more women are added. It changes a lot at first, rising as high as about 0.14, because each woman has a large effect on a small sample. It then stays near 0.09, close to the full sample mean of 0.088. This is the law of large numbers, also called consistency. A large sample does not remove errors in how data are collected. @pais2021 argue that CMIE under-records women's work, so 0.088 should not be read as India's true rate.
+
+## Central limit theorem
+
+```{r}
+#| label: graph-clt
+housework <- hours_data$HOUSEWORK_HOURS
+set.seed(123)
+means_30 <- replicate(5000, mean(sample(housework, 30, replace = TRUE)))
+means_500 <- replicate(5000, mean(sample(housework, 500, replace = TRUE)))
+
+png(file.path(graph_folder, "CLT.png"), width = 2400, height = 1200, res = 200)
+par(mfrow = c(1, 2))
+hist(means_30, breaks = 30, probability = TRUE, col = "grey70", border = "white",
+     main = "Sample means, n = 30", xlab = "Average housework hours")
+curve(dnorm(x, mean(housework), sd(housework) / sqrt(30)), add = TRUE, col = "red", lwd = 2)
+hist(means_500, breaks = 30, probability = TRUE, col = "grey70", border = "white",
+     main = "Sample means, n = 500", xlab = "Average housework hours")
+curve(dnorm(x, mean(housework), sd(housework) / sqrt(500)), add = TRUE, col = "red", lwd = 2)
+dev.off()
+
+clt_table <- data.frame(SAMPLE_SIZE = c(30, 500),
+                        SD_OF_SAMPLE_MEANS = round(c(sd(means_30), sd(means_500)), 3),
+                        STANDARD_ERROR = round(sd(housework) / sqrt(c(30, 500)), 3))
+clt_table
+write.csv(clt_table, file.path(table_folder, "CLT.csv"), row.names = FALSE)
+
+cat("Graphs saved in:", graph_folder, "\nTables saved in:", table_folder, "\n")
+```
+
+![Central limit theorem](DATASETS/Results/Graphs/CLT.png){#fig-clt width=90%}
+
+@fig-clt shows the distribution of average housework hours from many samples of size 30 and 500. Both histograms have a bell shape centred near 4.5 hours, although individual hours are not normally distributed. With 30 women the averages range from about 3.3 to 5.9 hours, and with 500 women only from about 4.2 to 4.8. The two panels use different scales, so the second spread looks wider than it really is. This is what the central limit theorem predicts. The theorem assumes independent observations, which matters for survey data with households and repeated women [@cameron2015].
+
+::: {#tbl-clt}
+| $n$ | SD of means | $sd/\sqrt{n}$ |
+|----:|----:|----:|
+| 30 | 0.432 | 0.436 |
+| 500 | 0.106 | 0.107 |
+
+Spread of sample means
+:::
+
+@tbl-clt compares the spread of the sample means with the formula $sd/\sqrt{n}$.The spread therefore falls as the sample size rises, and the values match closely. A smaller spread means a more precise estimate. It does not remove bias from the way the data were collected [@pais2021].
+
+## Do our results match the properties studied in class? {#sec-properties}
+
+::: {#tbl-properties tbl-colwidths="[20,33,37,10]"}
+| Property | What we studied | What we found | Match |
+|:-------------|:--------------------|:---------------------|:------|
+| LLN (consistency) | The average of one sample gets closer to the true value as $n$ rises | Running rate settles near the full sample mean | Yes |
+| CLT: mean | The mean of sample means equals the population mean | Both histograms are centred near 4.5 hours | Yes |
+| CLT: standard error | $SE = SD/\sqrt{n}$ | 0.432 against 0.436, and 0.106 against 0.107 | Yes |
+| CLT: shape | Means become normal for large $n$ (usually above 30) | Bell shapes for $n=30$ and $n=500$ | Yes |
+| Bootstrap | Resampling with replacement gives a distribution and interval | 200 resamples give 1.94 to 1.98 (class example used 999) | Yes |
+| BLUE (efficiency) | The best linear unbiased estimator has minimum variance | Error variance is not constant, so minimum variance is not assured | No |
+
+Class properties compared with our results
+:::
+
+@tbl-properties shows that the LLN, CLT and bootstrap results behave as we studied in class. As a second check, $\sqrt{500/30}$ is about 4.08, and the ratio of the two spreads ($0.432/0.106$) is also about 4.08. The one property that does not hold fully is minimum variance, because the error variance is not constant. Unbiasedness cannot be checked from one sample, because it refers to the average over many samples. Matching these properties also does not mean that our results are causal.
+
+# Discussions {#sec-disc}
+
+::: {#tbl-lit tbl-colwidths="[18,37,30,15]"}
+| Topic | Our result | Literature | Match |
+|:-------------|:--------------------|:---------------------|:---------|
+| Education | U shape | @chatterjee2018 | Yes |
+| Marital status | Lower for married women after controls | @afridi2018 | Not directly comparable |
+| Social group | Highest for ST, then SC | @deshpande2019 | Yes |
+| Income | Small positive link | @chatterjee2018 | Different measure |
+| Housework | Double burden | @sethy2026 | Yes |
+
+Results compared with the literature
+:::
+
+@tbl-lit shows that our results mostly agree with earlier work on education, social group and housework. The income result differs because our measure includes the woman's own earnings. The marital status result cannot be compared directly, because @afridi2018 study change over time in rural India. Taken together, women's employment cannot be explained by one factor. Job opportunities [@das2003], the types of jobs open to women [@chatterjee2022] and unpaid work [@sethy2026] also matter.
+
+# Limitations {#sec-limits}
+
+- **No causal claim.**
+- **Linear probability model.** It can predict values below 0 and has unequal error variance. A logit or probit model is a possible next step.
+- **Standard errors.** The same woman can appear in several years and women share households, so they are likely too small [@cameron2015].
+- **Large sample.** Very small differences can be statistically significant, so the size of an effect also matters.
+- **Data source.** CMIE may under-record women's work and under-represent poor households [@pais2021].
+- **Low R$^2$.** Most of the variation is not explained.
+- **Measurement.** Employment and hours are self-reported.
+- **Income.** It includes the woman's own earnings.
+- **Coverage.** We use only January to April, and some 2025 values are missing.
+
+# Conclusion {#sec-concl}
+
+Women's employment in our sample is low and differs sharply between groups. It has a U shape with education and is highest for widowed or divorced women and ST women. Married women seem more employed than unmarried women in the raw data, but less employed after controls. Household income has only a small link with employment. Employed women do less housework, but their total work is about twice that of women out of the labour force. The LLN, CLT and bootstrap results match what we studied in class. These results suggest that more schooling alone may not raise women's employment, and that suitable jobs and a lighter housework burden may also matter.
+
+::: {.content-visible when-format="html"}
+# References {.unnumbered}
+
+::: {#refs}
+:::
+:::

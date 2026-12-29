@@ -48,6 +48,10 @@ website:
             text: Overview
           - href: ddd4/computational_statistics.qmd
             text: Computational Statistics
+          - href: ddd4/cmie_project/analysis.qmd
+            text: "Women Employment (CMIE)"
+          - href: ddd4/cmie_project/data_cleaning.qmd
+            text: CMIE Data Cleaning
     right:
       - icon: github
         href: https://github.com/R-code11/ddd-courses

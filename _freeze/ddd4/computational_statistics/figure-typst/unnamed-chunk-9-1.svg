@@ -88,7 +88,7 @@
 </g>
 </g>
 <clipPath id="clip-0">
-<path clip-rule="nonzero" d="M 33.351562 5.480469 L 390.519531 5.480469 L 390.519531 220.101562 L 33.351562 220.101562 Z M 33.351562 5.480469 "/>
+<path clip-rule="nonzero" d="M 33.351562 5.480469 L 390.519531 5.480469 L 390.519531 220.097656 L 33.351562 220.097656 Z M 33.351562 5.480469 "/>
 </clipPath>
 <clipPath id="clip-1">
 <path clip-rule="nonzero" d="M 33.351562 189 L 390.519531 189 L 390.519531 191 L 33.351562 191 Z M 33.351562 189 "/>
@@ -103,13 +103,13 @@
 <path clip-rule="nonzero" d="M 33.351562 31 L 390.519531 31 L 390.519531 33 L 33.351562 33 Z M 33.351562 31 "/>
 </clipPath>
 <clipPath id="clip-5">
-<path clip-rule="nonzero" d="M 66 5.480469 L 67 5.480469 L 67 220.101562 L 66 220.101562 Z M 66 5.480469 "/>
+<path clip-rule="nonzero" d="M 66 5.480469 L 67 5.480469 L 67 220.097656 L 66 220.097656 Z M 66 5.480469 "/>
 </clipPath>
 <clipPath id="clip-6">
-<path clip-rule="nonzero" d="M 213 5.480469 L 214 5.480469 L 214 220.101562 L 213 220.101562 Z M 213 5.480469 "/>
+<path clip-rule="nonzero" d="M 213 5.480469 L 214 5.480469 L 214 220.097656 L 213 220.097656 Z M 213 5.480469 "/>
 </clipPath>
 <clipPath id="clip-7">
-<path clip-rule="nonzero" d="M 360 5.480469 L 362 5.480469 L 362 220.101562 L 360 220.101562 Z M 360 5.480469 "/>
+<path clip-rule="nonzero" d="M 360 5.480469 L 362 5.480469 L 362 220.097656 L 360 220.097656 Z M 360 5.480469 "/>
 </clipPath>
 <clipPath id="clip-8">
 <path clip-rule="nonzero" d="M 33.351562 215 L 390.519531 215 L 390.519531 217 L 33.351562 217 Z M 33.351562 215 "/>
@@ -124,17 +124,17 @@
 <path clip-rule="nonzero" d="M 33.351562 57 L 390.519531 57 L 390.519531 59 L 33.351562 59 Z M 33.351562 57 "/>
 </clipPath>
 <clipPath id="clip-12">
-<path clip-rule="nonzero" d="M 139 5.480469 L 141 5.480469 L 141 220.101562 L 139 220.101562 Z M 139 5.480469 "/>
+<path clip-rule="nonzero" d="M 139 5.480469 L 141 5.480469 L 141 220.097656 L 139 220.097656 Z M 139 5.480469 "/>
 </clipPath>
 <clipPath id="clip-13">
-<path clip-rule="nonzero" d="M 286 5.480469 L 288 5.480469 L 288 220.101562 L 286 220.101562 Z M 286 5.480469 "/>
+<path clip-rule="nonzero" d="M 286 5.480469 L 288 5.480469 L 288 220.097656 L 286 220.097656 Z M 286 5.480469 "/>
 </clipPath>
 </defs>
 <rect x="-39.6" y="-25.2" width="475.2" height="302.4" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
 <rect x="-39.6" y="-25.2" width="475.2" height="302.4" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
 <path fill="none" stroke-width="1.066978" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(100%, 100%, 100%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0 252 L 396 252 L 396 0 L 0 0 Z M 0 252 "/>
 <g clip-path="url(#clip-0)">
-<path fill-rule="nonzero" fill="rgb(92.156863%, 92.156863%, 92.156863%)" fill-opacity="1" d="M 33.351562 220.097656 L 390.519531 220.097656 L 390.519531 5.476562 L 33.351562 5.476562 Z M 33.351562 220.097656 "/>
+<path fill-rule="nonzero" fill="rgb(92.156863%, 92.156863%, 92.156863%)" fill-opacity="1" d="M 33.351562 220.097656 L 390.519531 220.097656 L 390.519531 5.480469 L 33.351562 5.480469 Z M 33.351562 220.097656 "/>
 </g>
 <g clip-path="url(#clip-1)">
 <path fill="none" stroke-width="0.533489" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 100%, 100%)" stroke-opacity="1" stroke-miterlimit="10" d="M 33.351562 190.046875 L 390.519531 190.046875 "/>

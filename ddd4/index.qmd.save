@@ -1,0 +1,41 @@
+q--- title: "DDD 4: Statistical Principles through Computation" subtitle: "Jul-26 · UGRD-10594-1" format:
+  html:
+    toc: false
+---
+
+Statistics done with code: data cleaning, plots, correlation and regression in R.
+
+- [Computational Statistics: Class Notes](computational_statistics.qmd): every class with its code and output. Use **Other Formats → Typst (PDF)** on that page to download it as a PDF.
+The data come from the R packages `usdata` and `openintro`, so nothing needs to be downloaded.
+
+## Group Project
+
+[**Women's Employment in India, 2023–2025 (CMIE)**](cmie_project/analysis.qmd)
+
+::: {.callout-note}
+## Data availability
+The datasets come from the university's subscription to CMIE. Due to licensing restrictions, we are not sharing them here.
+---
+title: "DDD 4: Statistical Principles through Computation"
+subtitle: "Jul-26 · UGRD-10594-1"
+format:
+  html:
+    toc: false
+---
+
+Statistics done with code: data cleaning, plots, correlation and regression in R.
+
+## Class Notes
+
+- [Computational Statistics: Class Notes](computational_statistics.qmd): every class with its code and output. Use **Other Formats → Typst (PDF)** on that page to download it as a PDF.
+
+The data for the class notes come from the R packages `usdata` and `openintro`, so nothing needs to be downloaded.
+
+## Group Project
+
+- [**Women's Employment in India, 2023–2025**](cmie_project/analysis.qmd): DDD4 Group 2 report using CMIE Consumer Pyramids data, with its R code, tables and graphs.
+
+::: {.callout-note}
+## Data availability
+The datasets for this project are provided through the university's subscription to CMIE. Due to licensing restrictions, we are not sharing them here.
+::::::

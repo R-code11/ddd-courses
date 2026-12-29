@@ -111,47 +111,47 @@
 </g>
 </g>
 <clipPath id="clip-0">
-<path clip-rule="nonzero" d="M 43.140625 5.480469 L 390.523438 5.480469 L 390.523438 220.101562 L 43.140625 220.101562 Z M 43.140625 5.480469 "/>
+<path clip-rule="nonzero" d="M 43.140625 5.480469 L 390.519531 5.480469 L 390.519531 220.097656 L 43.140625 220.097656 Z M 43.140625 5.480469 "/>
 </clipPath>
 <clipPath id="clip-1">
-<path clip-rule="nonzero" d="M 43.140625 185 L 390.523438 185 L 390.523438 186 L 43.140625 186 Z M 43.140625 185 "/>
+<path clip-rule="nonzero" d="M 43.140625 185 L 390.519531 185 L 390.519531 186 L 43.140625 186 Z M 43.140625 185 "/>
 </clipPath>
 <clipPath id="clip-2">
-<path clip-rule="nonzero" d="M 43.140625 135 L 390.523438 135 L 390.523438 137 L 43.140625 137 Z M 43.140625 135 "/>
+<path clip-rule="nonzero" d="M 43.140625 135 L 390.519531 135 L 390.519531 137 L 43.140625 137 Z M 43.140625 135 "/>
 </clipPath>
 <clipPath id="clip-3">
-<path clip-rule="nonzero" d="M 43.140625 86 L 390.523438 86 L 390.523438 88 L 43.140625 88 Z M 43.140625 86 "/>
+<path clip-rule="nonzero" d="M 43.140625 86 L 390.519531 86 L 390.519531 88 L 43.140625 88 Z M 43.140625 86 "/>
 </clipPath>
 <clipPath id="clip-4">
-<path clip-rule="nonzero" d="M 43.140625 37 L 390.523438 37 L 390.523438 38 L 43.140625 38 Z M 43.140625 37 "/>
+<path clip-rule="nonzero" d="M 43.140625 37 L 390.519531 37 L 390.519531 38 L 43.140625 38 Z M 43.140625 37 "/>
 </clipPath>
 <clipPath id="clip-5">
-<path clip-rule="nonzero" d="M 43.140625 209 L 390.523438 209 L 390.523438 211 L 43.140625 211 Z M 43.140625 209 "/>
+<path clip-rule="nonzero" d="M 43.140625 209 L 390.519531 209 L 390.519531 211 L 43.140625 211 Z M 43.140625 209 "/>
 </clipPath>
 <clipPath id="clip-6">
-<path clip-rule="nonzero" d="M 43.140625 160 L 390.523438 160 L 390.523438 162 L 43.140625 162 Z M 43.140625 160 "/>
+<path clip-rule="nonzero" d="M 43.140625 160 L 390.519531 160 L 390.519531 162 L 43.140625 162 Z M 43.140625 160 "/>
 </clipPath>
 <clipPath id="clip-7">
-<path clip-rule="nonzero" d="M 43.140625 110 L 390.523438 110 L 390.523438 113 L 43.140625 113 Z M 43.140625 110 "/>
+<path clip-rule="nonzero" d="M 43.140625 110 L 390.519531 110 L 390.519531 113 L 43.140625 113 Z M 43.140625 110 "/>
 </clipPath>
 <clipPath id="clip-8">
-<path clip-rule="nonzero" d="M 43.140625 61 L 390.523438 61 L 390.523438 63 L 43.140625 63 Z M 43.140625 61 "/>
+<path clip-rule="nonzero" d="M 43.140625 61 L 390.519531 61 L 390.519531 63 L 43.140625 63 Z M 43.140625 61 "/>
 </clipPath>
 <clipPath id="clip-9">
-<path clip-rule="nonzero" d="M 43.140625 12 L 390.523438 12 L 390.523438 14 L 43.140625 14 Z M 43.140625 12 "/>
+<path clip-rule="nonzero" d="M 43.140625 12 L 390.519531 12 L 390.519531 14 L 43.140625 14 Z M 43.140625 12 "/>
 </clipPath>
 <clipPath id="clip-10">
-<path clip-rule="nonzero" d="M 137 5.480469 L 139 5.480469 L 139 220.101562 L 137 220.101562 Z M 137 5.480469 "/>
+<path clip-rule="nonzero" d="M 137 5.480469 L 139 5.480469 L 139 220.097656 L 137 220.097656 Z M 137 5.480469 "/>
 </clipPath>
 <clipPath id="clip-11">
-<path clip-rule="nonzero" d="M 295 5.480469 L 297 5.480469 L 297 220.101562 L 295 220.101562 Z M 295 5.480469 "/>
+<path clip-rule="nonzero" d="M 295 5.480469 L 297 5.480469 L 297 220.097656 L 295 220.097656 Z M 295 5.480469 "/>
 </clipPath>
 </defs>
 <rect x="-39.6" y="-25.2" width="475.2" height="302.4" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
 <rect x="-39.6" y="-25.2" width="475.2" height="302.4" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
 <path fill="none" stroke-width="1.066978" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(100%, 100%, 100%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0 252 L 396 252 L 396 0 L 0 0 Z M 0 252 "/>
 <g clip-path="url(#clip-0)">
-<path fill-rule="nonzero" fill="rgb(92.156863%, 92.156863%, 92.156863%)" fill-opacity="1" d="M 43.140625 220.097656 L 390.523438 220.097656 L 390.523438 5.476562 L 43.140625 5.476562 Z M 43.140625 220.097656 "/>
+<path fill-rule="nonzero" fill="rgb(92.156863%, 92.156863%, 92.156863%)" fill-opacity="1" d="M 43.140625 220.097656 L 390.519531 220.097656 L 390.519531 5.480469 L 43.140625 5.480469 Z M 43.140625 220.097656 "/>
 </g>
 <g clip-path="url(#clip-1)">
 <path fill="none" stroke-width="0.533489" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(100%, 100%, 100%)" stroke-opacity="1" stroke-miterlimit="10" d="M 43.140625 185.632812 L 390.519531 185.632812 "/>
