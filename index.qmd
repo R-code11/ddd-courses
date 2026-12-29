@@ -36,7 +36,6 @@ format:
 
 ### Introduction to Programming and Basic Data Analysis
 
-<p class="meta">Jan 2026 · UGRD-10480-1</p>
 
 R and RStudio from the first line of code: data frames, functions, loops, cleaning, plots and tables, using household survey data.
 
@@ -54,7 +53,6 @@ R and RStudio from the first line of code: data frames, functions, loops, cleani
 
 ### Summer Field Practice Course
 
-<p class="meta">Summer 2026 · UGRD-10002-1</p>
 
 Field research in urban slums: cleaning the survey data and asking what shapes women's employment.
 
@@ -70,7 +68,6 @@ Field research in urban slums: cleaning the survey data and asking what shapes w
 
 ### Statistical Principles through Computation
 
-<p class="meta">Jul 2026 · UGRD-10594-1</p>
 
 Statistics done with code: exploratory analysis, correlation, simple and multiple regression.
 
@@ -87,8 +84,10 @@ Statistics done with code: exploratory analysis, correlation, simple and multipl
 
 ## About the track {.section-title}
 
-The Occupational Track (OT) in Data, Democracy and Development begins with a perspectives course. It asks what development means and how we can measure it, using data on income, inequality and socio-economic mobility.
+The Occupational Track (OT) is a set of courses that students at Azim Premji University take alongside their main subject. Its aim is to build practical skills and prepare students for work and further study. My track is **Data, Democracy and Development**.
 
-It introduces Amartya Sen's capabilities framework and looks at how data can be managed to promote development, including questions such as the Right to Information. Data ethics and the politics of data are taken up later in the track.
+**Why this track?** Today, data is everywhere, and it is often used to support big claims about democracy and development. Some of these claims rest on weak assumptions or poor analysis. This track teaches how to question them and how to work with data carefully and responsibly.
+
+**The journey so far.** It began with *Development as Freedom*, which asked what development really means. It then moved to programming in R, followed by field work in urban slums. The fourth course, on statistics through computation, uses real data to find patterns, make sense of samples, build simple models and present results clearly. The focus is on understanding the idea behind each method, not on heavy mathematics.
 
 :::

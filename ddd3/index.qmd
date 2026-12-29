@@ -1,6 +1,5 @@
 ---
 title: "DDD 3: Summer Field Practice Course"
-subtitle: "Sum-26 · UGRD-10002-1"
 format:
   html:
     toc: false

@@ -1,6 +1,5 @@
 ---
 title: "DDD 2: Introduction to Programming and Basic Data Analysis"
-subtitle: "Jan 2026 · UGRD-10480-1"
 format:
   html:
     toc: false

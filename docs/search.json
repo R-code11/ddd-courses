@@ -11,14 +11,14 @@
     "href": "index.html#courses",
     "title": "Data, Democracy and Development",
     "section": "Courses",
-    "text": "Courses\n\n\n\n02\n\n\nIntroduction to Programming and Basic Data Analysis\n\nJan 2026 · UGRD-10480-1\n\nR and RStudio from the first line of code: data frames, functions, loops, cleaning, plots and tables, using household survey data.\n\nOverview Class notes Main script Assessments Final project\n\n\n\n\n\n03\n\n\nSummer Field Practice Course\n\nSummer 2026 · UGRD-10002-1\n\nField research in urban slums: cleaning the survey data and asking what shapes women’s employment.\n\nOverview Data cleaning Slides\n\n\n\n\n\n04\n\n\nStatistical Principles through Computation\n\nJul 2026 · UGRD-10594-1\n\nStatistics done with code: exploratory analysis, correlation, simple and multiple regression.\n\nOverview Class notes Group project Data cleaning Resources"
+    "text": "Courses\n\n\n\n02\n\n\nIntroduction to Programming and Basic Data Analysis\nR and RStudio from the first line of code: data frames, functions, loops, cleaning, plots and tables, using household survey data.\n\nOverview Class notes Main script Assessments Final project\n\n\n\n\n\n03\n\n\nSummer Field Practice Course\nField research in urban slums: cleaning the survey data and asking what shapes women’s employment.\n\nOverview Data cleaning Slides\n\n\n\n\n\n04\n\n\nStatistical Principles through Computation\nStatistics done with code: exploratory analysis, correlation, simple and multiple regression.\n\nOverview Class notes Group project Data cleaning Resources"
   },
   {
     "objectID": "index.html#about-the-track",
     "href": "index.html#about-the-track",
     "title": "Data, Democracy and Development",
     "section": "About the track",
-    "text": "About the track\nThe Occupational Track (OT) in Data, Democracy and Development begins with a perspectives course. It asks what development means and how we can measure it, using data on income, inequality and socio-economic mobility.\nIt introduces Amartya Sen’s capabilities framework and looks at how data can be managed to promote development, including questions such as the Right to Information. Data ethics and the politics of data are taken up later in the track."
+    "text": "About the track\nThe Occupational Track (OT) is a set of courses that students at Azim Premji University take alongside their main subject. Its aim is to build practical skills and prepare students for work and further study. My track is Data, Democracy and Development.\nWhy this track? Today, data is everywhere, and it is often used to support big claims about democracy and development. Some of these claims rest on weak assumptions or poor analysis. This track teaches how to question them and how to work with data carefully and responsibly.\nThe journey so far. It began with Development as Freedom, which asked what development really means. It then moved to programming in R, followed by field work in urban slums. The fourth course, on statistics through computation, uses real data to find patterns, make sense of samples, build simple models and present results clearly. The focus is on understanding the idea behind each method, not on heavy mathematics."
   },
   {
     "objectID": "ddd3/data_clean.html",

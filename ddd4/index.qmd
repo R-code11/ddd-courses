@@ -1,6 +1,5 @@
 ---
 title: "DDD 4: Statistical Principles through Computation"
-subtitle: "Jul-26 · UGRD-10594-1"
 format:
   html:
     toc: false
