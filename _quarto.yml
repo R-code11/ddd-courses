@@ -26,8 +26,6 @@ website:
             text: Assessment 2
           - href: ddd2/assessment_3.qmd
             text: Assessment 3
-          - href: ddd2/assessment_4.qmd
-            text: Assessment 4
           - href: ddd2/midterm.qmd
             text: Mid-Semester Exam
           - href: ddd2/final_exam.qmd

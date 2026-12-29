@@ -157,11 +157,6 @@ assessment_3$df_clean |>
     plot.title = element_text(hjust = 0.5),
     legend.position = "right")
 ```
-<<<<<<< HEAD
-# Interpretatiion of the above plot:
-#### The bar plot illustrates the distribution of caste categories across different geographical zones. Each bar represents a zone, and the segments within the bars represent the proportion of each caste category within that zone. The percentages displayed on top of each segment indicate the proportion of that caste category in relation to the total population of the respective zone. From the plot, we can observe that certain zones have a higher concentration of specific caste categories. For instance, the North zone has a higher percentage of General caste, while the South zone has a higher percentage of OBC. The Central and East zones show a more balanced distribution across caste categories. This visualization helps us understand the demographic composition of each geographical zone in terms of caste distribution. 
-=======
->>>>>>> 7b1c2a6 (Update course files and remove assessment 4)
 
 #### Interpretatiion of the above plot:
 
@@ -185,12 +180,7 @@ assessment_3$df_clean |>
   theme(plot.title = element_text(hjust = 0.5))
 ```
 
-<<<<<<< HEAD
-# Interpretation of the above plot:
-#### The boxplot illustrates the distribution of per capita income across different geographical zones. The median income is represented by the line within each box, while the boxes themselves show the interquartile range (IQR). The whiskers extend to 1.5 times the IQR, and any points beyond that are considered outliers. From the plot, we can observe that the North and South zones have higher median incomes compared to the Central and East zones. Additionally, the West zone shows a wider spread of income, indicating greater variability in per capita income within that zone. Outliers are present in all zones, suggesting that there are some households with significantly higher or lower incomes than the majority.
-=======
 #### Interpretation of the above plot:
->>>>>>> 7b1c2a6 (Update course files and remove assessment 4)
 
 The boxplot illustrates the distribution of per capita income across different geographical zones. The median income is represented by the line within each box, while the boxes themselves show the interquartile range (IQR). The whiskers extend to 1.5 times the IQR, and any points beyond that are considered outliers. From the plot, we can observe that the North and South zones have higher median incomes compared to the Central and East zones. Additionally, the West zone shows a wider spread of income, indicating greater variability in per capita income within that zone. Outliers are present in all zones, suggesting that there are some households with significantly higher or lower incomes than the majority.
 
