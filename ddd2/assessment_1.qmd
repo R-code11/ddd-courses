@@ -10,7 +10,7 @@ date: today
 ```{r}
 x <- c(4, 7, 2, 9, 5, 6)
 x > mean(x)
-#The output TRUE indicates elements greater than the mean of the vector.
+
 ```
 
 ## Question 2
@@ -21,7 +21,7 @@ df <- data.frame(
   score = c(65, 70, 68, 72),
   group = c("A", "B", "A", "B"))
 df[df$id == 2, "score"] <- 75
-df # again to check new updated one variable in our data frame 
+df 
 ```
 
 ## Question 3
@@ -29,11 +29,11 @@ df # again to check new updated one variable in our data frame
 ```{r}
 x <- c(1, 2, 3, 4)
 y <- x
-y[2] <- 10 #MODIFY ONE ELEMENT OF Y VARIABLE
+y[2] <- 10 
 
-#CHECK 
-x#x does NOT change
-y#y changes
+
+x
+y
 ```
 
 ## Question 4
@@ -61,7 +61,6 @@ typeof(f)
 ```{r}
 mean_na <- function(x) {
   mean(x, na.rm = TRUE)}
-#to ceeck it we are taking an example 
 v <- c(2, 4, NA, 6, 8)
 mean_na(v)
 ```
@@ -69,7 +68,7 @@ mean_na(v)
 ## Question 7
 
 ```{r}
-# Create data frame with 6 observations
+
 df <- data.frame(
   id = 1:6,
   age = c(22, 27, 24, 30, 26, 21),

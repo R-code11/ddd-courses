@@ -5,13 +5,12 @@ format:
   html:
     toc: false
 ---
-
-My first steps in R: from basic code to a project built on real household survey data (IHDS).
+In this course, I learn the basics of R, from writing my first lines of code to cleaning, analysing and visualising real household survey data.
 
 | Material | Open |
 |:---|:---|
 | Notes and code | [Class notes](class_notes.qmd) · [Main script](main_script.qmd) |
-| Assessments | [1](assessment_1.qmd) · [2](assessment_2.qmd) · [3](assessment_3.qmd) · [4](assessment_4.qmd) |
+| Assessments | [1](assessment_1.qmd) · [2](assessment_2.qmd) · [3](assessment_3.qmd) |
 | Exams | [Mid-semester](midterm.qmd) · [Final](final_exam.qmd) |
 | Final project | [Does education help poor families escape poverty?](final_project.qmd) |
 

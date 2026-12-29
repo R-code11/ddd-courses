@@ -506,50 +506,66 @@ W_SLUMS |>
   theme(legend.position = "bottom")
 ```
 
----
-
+```{=html}
+<style>
+.reveal .finding {
+  font-size: 1.05em;
+  line-height: 1.7;
+  background-color: #dceeff;
+  padding: 25px;
+  border-radius: 10px;
+  border-top: 5px solid #2c7fb8;
+  box-sizing: border-box;
+  min-height: 650px;
+}
+.reveal .thanks {
+  font-size: 1.8em;
+  text-align: center;
+  line-height: 2.5;
+}
+</style>
+```
 
 ## Key Findings {.center}
 
-:::::: columns
-::: {.column width="31%" style="font-size: 1.15em; line-height: 2.0; background-color: #dceeff; padding: 25px; border-radius: 10px; border-top: 5px solid #2c7fb8;"}
+:::::: {.columns}
+::: {.column .finding width="32%"}
 **📊 Marital Status**
 
 - Married → **14.2%** working
 - Unmarried → **25.0%** working
 - Widowed / Separated → **41.7%** working
-- Economic necessity drives work after loss of spouse
+- Economic need may drive work after loss of a spouse
 :::
 
-::: {.column width="3%"}
+::: {.column width="2%"}
 :::
 
-::: {.column width="31%" style="font-size: 1.15em; line-height: 2.0; background-color: #dceeff; padding: 25px; border-radius: 10px; border-top: 5px solid #2c7fb8;"}
+::: {.column .finding width="32%"}
 **🏠 Family Structure**
 
 - Nuclear family → **20.1%** working
 - Joint family → **13.4%** working
-- Joint families **restrict** women's mobility and work decisions
+- Joint families **may restrict** women's mobility and work decisions
 :::
 
-::: {.column width="3%"}
+::: {.column width="2%"}
 :::
 
-::: {.column width="31%" style="font-size: 1.15em; line-height: 2.0; background-color: #dceeff; padding: 25px; border-radius: 10px; border-top: 5px solid #2c7fb8;"}
+::: {.column .finding width="32%"}
 **📅 Age & Education**
- 
-- Women aged **35–44** have highest employment (24.7%)
-- More educated women work **less** — social restrictions in slum communities
+
+- Women aged **35–44** have the highest employment (24.7%)
+- More educated women work **less**, possibly due to social restrictions
 :::
 ::::::
 
----
+## {.center background-color="#2c7fb8"}
 
+::: {style="text-align: center;"}
+[**Thank You**]{style="font-size: 2.8em;"}
 
-## Thank You {.center}
+[**Ramesh Beniwal**]{style="font-size: 1.5em;"}
 
-::: {style="font-size: 1.8em; text-align: center; margin-top: 120px; line-height: 3.0;"}
-**Ramesh Beniwal**
-
-*Women's Employment Study | Urban Slums | 2026*
+[*Women's Employment Study | Urban Slums | 2026*]{style="font-size: 1.1em;"}
 :::

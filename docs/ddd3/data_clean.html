@@ -185,7 +185,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Assessment 3</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../ddd2/assessment_4.html">
+    <a class="dropdown-item" href="../ddd2/assessment_4.qmd">
  <span class="dropdown-text">Assessment 4</span></a>
   </li>  
         <li>
@@ -327,56 +327,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="womens-data-renaming-variables">Women’s data: renaming variables</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. WOMEN_SLUMS</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>W_SLUMS <span class="ot">&lt;-</span> W_SLUMS <span class="sc">%&gt;%</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">woman_index         =</span> <span class="st">`</span><span class="at">_index</span><span class="st">`</span>,</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_interview      =</span> Date_of_interview,</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">team_id             =</span> Team_ID,</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">slum_id             =</span> Slum_ID,</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">household_id        =</span> Household_ID,</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">relation_hhd        =</span> Relation_to_HHD_Head,</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">joint_family        =</span> Joint_family,</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">fil_alive           =</span> Father_in_law_alive,</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">mil_alive           =</span> Mother_in_law_alive,</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">gender              =</span> Gender,</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">marital_status      =</span> Marital_status,</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">age                 =</span> Age,</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_at_marriage     =</span> Age_at_marriage,</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">education           =</span> Education,</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">currently_working   =</span> Currently_Working,</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">spouse_age          =</span> Spouse_age,</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">spouse_education    =</span> Spouse_education,</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">spouse_working      =</span> Spouse_working,</span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">smartphone          =</span> Smart_Phone,</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">internet            =</span> Internet,</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">health_condition    =</span> Health_condition,</span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">sleep_trouble       =</span> Sleep_trouble,</span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">cognition           =</span> Cognition,</span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">life_satisfaction   =</span> Life_Satisfaction,</span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">depression          =</span> Depression,</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">d1                  =</span> <span class="st">`</span><span class="at">group_wl2zg68/D1</span><span class="st">`</span>,</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">d2                  =</span> <span class="st">`</span><span class="at">group_wl2zg68/D2</span><span class="st">`</span>,</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">d3                  =</span> <span class="st">`</span><span class="at">group_wl2zg68/D3</span><span class="st">`</span>,</span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">d4                  =</span> <span class="st">`</span><span class="at">group_wl2zg68/D4</span><span class="st">`</span>,</span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">d5                  =</span> <span class="st">`</span><span class="at">group_wl2zg68/D5</span><span class="st">`</span>,</span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">d6                  =</span> <span class="st">`</span><span class="at">group_wl2zg68/D6</span><span class="st">`</span>,</span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">d7                  =</span> <span class="st">`</span><span class="at">group_wl2zg68/D7</span><span class="st">`</span>,</span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">a1                  =</span> <span class="st">`</span><span class="at">group_zx8ri59/A1</span><span class="st">`</span>,</span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">a2                  =</span> <span class="st">`</span><span class="at">group_zx8ri59/A2</span><span class="st">`</span>,</span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">a3                  =</span> <span class="st">`</span><span class="at">group_zx8ri59/A3</span><span class="st">`</span>,</span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">a4                  =</span> <span class="st">`</span><span class="at">group_zx8ri59/A4</span><span class="st">`</span>,</span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">a5                  =</span> <span class="st">`</span><span class="at">group_zx8ri59/A5</span><span class="st">`</span>,</span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">mob_market          =</span> <span class="st">`</span><span class="at">group_qv9zp21/Market</span><span class="st">`</span>,</span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">mob_health          =</span> <span class="st">`</span><span class="at">group_qv9zp21/Health_center</span><span class="st">`</span>,</span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">mob_relative        =</span> <span class="st">`</span><span class="at">group_qv9zp21/Relative_s_house</span><span class="st">`</span>,</span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">mob_bank            =</span> <span class="st">`</span><span class="at">group_qv9zp21/Bank</span><span class="st">`</span>,</span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">mob_outside         =</span> <span class="st">`</span><span class="at">group_qv9zp21/Outside_locality</span><span class="st">`</span>,</span>
-<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">theft               =</span> Theft,</span>
-<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">break_in            =</span> Break_in,</span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">threat              =</span> Threat,</span>
-<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">harassment          =</span> Harassment,</span>
-<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_children      =</span> Total_Children)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>W_SLUMS <span class="ot">&lt;-</span> rio<span class="sc">::</span><span class="fu">import</span>(<span class="st">"../data/ddd3/SLUMS/W_SLUMS.dta"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">woman_index =</span> <span class="st">`</span><span class="at">_index</span><span class="st">`</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_interview =</span> Date_of_interview,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">team_id =</span> Team_ID,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">slum_id =</span> Slum_ID,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">household_id =</span> Household_ID,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">relation_hhd =</span> Relation_to_HHD_Head,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">joint_family =</span> Joint_family,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">fil_alive  =</span> Father_in_law_alive,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">mil_alive  =</span> Mother_in_law_alive,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">gender =</span> Gender,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">marital_status =</span> Marital_status,</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">age  =</span> Age,</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_at_marriage  =</span> Age_at_marriage,</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">education =</span> Education,</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">currently_working =</span> Currently_Working,</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">spouse_age =</span> Spouse_age,</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">spouse_education =</span> Spouse_education,</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">spouse_working =</span> Spouse_working,</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">smartphone  =</span> Smart_Phone,</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">internet =</span> Internet,</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">health_condition =</span> Health_condition,</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">sleep_trouble  =</span> Sleep_trouble,</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">cognition   =</span> Cognition,</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">life_satisfaction   =</span> Life_Satisfaction,</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">depression  =</span> Depression,</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">d1  =</span> <span class="st">`</span><span class="at">group_wl2zg68/D1</span><span class="st">`</span>,</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">d2  =</span> <span class="st">`</span><span class="at">group_wl2zg68/D2</span><span class="st">`</span>,</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">d3  =</span> <span class="st">`</span><span class="at">group_wl2zg68/D4</span><span class="st">`</span>,</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">d5  =</span> <span class="st">`</span><span class="at">group_wl2zg68/D5</span><span class="st">`</span>,</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">d6  =</span> <span class="st">`</span><span class="at">group_wl2zg68/D6</span><span class="st">`</span>,</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">d7  =</span> <span class="st">`</span><span class="at">group_wl2zg68/D7</span><span class="st">`</span>,</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">a1  =</span> <span class="st">`</span><span class="at">group_zx8ri59/A1</span><span class="st">`</span>,</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">a2  =</span> <span class="st">`</span><span class="at">group_zx8ri59/A2</span><span class="st">`</span>,</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">a3  =</span> <span class="st">`</span><span class="at">group_zx8ri59/A3</span><span class="st">`</span>,</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">a4  =</span> <span class="st">`</span><span class="at">group_zx8ri59/A4</span><span class="st">`</span>,</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">a5  =</span> <span class="st">`</span><span class="at">group_zx8ri59/A5</span><span class="st">`</span>,</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">mob_market =</span> <span class="st">`</span><span class="at">group_qv9zp21/Market</span><span class="st">`</span>,</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">mob_health =</span> <span class="st">`</span><span class="at">group_qv9zp21/Health_center</span><span class="st">`</span>,</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">mob_relative =</span> <span class="st">`</span><span class="at">group_qv9zp21/Relative_s_house</span><span class="st">`</span>,</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">mob_bank =</span> <span class="st">`</span><span class="at">group_qv9zp21/Bank</span><span class="st">`</span>,</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">mob_outside  =</span> <span class="st">`</span><span class="at">group_qv9zp21/Outside_locality</span><span class="st">`</span>,</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">theft  =</span> Theft,</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">break_in =</span> Break_in,</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">threat   =</span> Threat,</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">harassment  =</span> Harassment,</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_children =</span> Total_Children)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Gives short, clear names to the survey variables.</p>
 </section>
@@ -385,8 +383,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>W_SLUMS <span class="ot">&lt;-</span> W_SLUMS <span class="sc">%&gt;%</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">age           =</span> <span class="fu">ifelse</span>(age <span class="sc">==</span> <span class="dv">0</span>, <span class="cn">NA</span>, age),</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">education     =</span> <span class="fu">ifelse</span>(education <span class="sc">&gt;</span> <span class="dv">16</span>, <span class="cn">NA</span>, education))</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">age  =</span> <span class="fu">ifelse</span>(age <span class="sc">==</span> <span class="dv">0</span>, <span class="cn">NA</span>, age),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">education  =</span> <span class="fu">ifelse</span>(education <span class="sc">&gt;</span> <span class="dv">16</span>, <span class="cn">NA</span>, education))</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(W_SLUMS<span class="sc">$</span>age)</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>W_SLUMS <span class="sc">|&gt;</span> <span class="fu">count</span>(education)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -401,58 +399,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">widow_sep =</span> <span class="fu">ifelse</span>(marital_status <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">4</span>), <span class="dv">1</span>, <span class="dv">0</span>),</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># age groups</span></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_group =</span> <span class="fu">case_when</span>(</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>      age <span class="sc">&lt;</span> <span class="dv">18</span>               <span class="sc">~</span> <span class="dv">1</span>,    <span class="co"># below 18</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>      age <span class="sc">&gt;=</span> <span class="dv">18</span> <span class="sc">&amp;</span> age <span class="sc">&lt;</span> <span class="dv">25</span>   <span class="sc">~</span> <span class="dv">2</span>,    <span class="co"># 18-24</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>      age <span class="sc">&gt;=</span> <span class="dv">25</span> <span class="sc">&amp;</span> age <span class="sc">&lt;</span> <span class="dv">35</span>   <span class="sc">~</span> <span class="dv">3</span>,    <span class="co"># 25-34</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>      age <span class="sc">&gt;=</span> <span class="dv">35</span> <span class="sc">&amp;</span> age <span class="sc">&lt;</span> <span class="dv">45</span>   <span class="sc">~</span> <span class="dv">4</span>,    <span class="co"># 35-44</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>      age <span class="sc">&gt;=</span> <span class="dv">45</span> <span class="sc">&amp;</span> age <span class="sc">&lt;</span> <span class="dv">55</span>   <span class="sc">~</span> <span class="dv">5</span>,    <span class="co"># 45-54</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>      age <span class="sc">&gt;=</span> <span class="dv">55</span> <span class="sc">&amp;</span> age <span class="sc">&lt;</span> <span class="dv">65</span>   <span class="sc">~</span> <span class="dv">6</span>,    <span class="co"># 55-64</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>      age <span class="sc">&gt;=</span> <span class="dv">65</span>              <span class="sc">~</span> <span class="dv">7</span>     <span class="co"># 65+</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># factors</span></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">slum_id      =</span> <span class="fu">as.factor</span>(slum_id),</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">joint_family =</span> <span class="fu">as.integer</span>(joint_family <span class="sc">==</span> <span class="dv">1</span>),</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">fil_alive    =</span> <span class="fu">as.integer</span>(fil_alive <span class="sc">==</span> <span class="dv">1</span>),</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">mil_alive    =</span> <span class="fu">as.integer</span>(mil_alive <span class="sc">==</span> <span class="dv">1</span>))</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>W_SLUMS <span class="ot">&lt;-</span> W_SLUMS <span class="sc">%&gt;%</span></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">edu_cat =</span> <span class="fu">case_when</span>(</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>      education <span class="sc">==</span> <span class="dv">0</span>                    <span class="sc">~</span> <span class="dv">1</span>,   <span class="co"># Illiterate</span></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>      education <span class="sc">&gt;=</span> <span class="dv">1</span>  <span class="sc">&amp;</span> education <span class="sc">&lt;=</span> <span class="dv">5</span>  <span class="sc">~</span> <span class="dv">2</span>,   <span class="co"># Primary</span></span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>      education <span class="sc">&gt;=</span> <span class="dv">6</span>  <span class="sc">&amp;</span> education <span class="sc">&lt;=</span> <span class="dv">8</span>  <span class="sc">~</span> <span class="dv">3</span>,   <span class="co"># Middle</span></span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>      education <span class="sc">&gt;=</span> <span class="dv">9</span>  <span class="sc">&amp;</span> education <span class="sc">&lt;=</span> <span class="dv">10</span> <span class="sc">~</span> <span class="dv">4</span>,   <span class="co"># Secondary</span></span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>      education <span class="sc">&gt;=</span> <span class="dv">11</span> <span class="sc">&amp;</span> education <span class="sc">&lt;=</span> <span class="dv">12</span> <span class="sc">~</span> <span class="dv">5</span>,   <span class="co"># Higher Secondary</span></span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>      education <span class="sc">&gt;=</span> <span class="dv">13</span> <span class="sc">&amp;</span> education <span class="sc">&lt;=</span> <span class="dv">16</span> <span class="sc">~</span> <span class="dv">6</span>    <span class="co"># Graduate &amp; Above</span></span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>    ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>      age <span class="sc">&lt;</span> <span class="dv">18</span> <span class="sc">~</span> <span class="dv">1</span>,    <span class="co"># below 18</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>      age <span class="sc">&gt;=</span> <span class="dv">18</span> <span class="sc">&amp;</span> age <span class="sc">&lt;</span> <span class="dv">25</span>  <span class="sc">~</span> <span class="dv">2</span>,    <span class="co"># 18-24</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>      age <span class="sc">&gt;=</span> <span class="dv">25</span> <span class="sc">&amp;</span> age <span class="sc">&lt;</span> <span class="dv">35</span> <span class="sc">~</span> <span class="dv">3</span>,    <span class="co"># 25-34</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>      age <span class="sc">&gt;=</span> <span class="dv">35</span> <span class="sc">&amp;</span> age <span class="sc">&lt;</span> <span class="dv">45</span> <span class="sc">~</span> <span class="dv">4</span>,    <span class="co"># 35-44</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>      age <span class="sc">&gt;=</span> <span class="dv">45</span> <span class="sc">&amp;</span> age <span class="sc">&lt;</span> <span class="dv">55</span> <span class="sc">~</span> <span class="dv">5</span>,    <span class="co"># 45-54</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>      age <span class="sc">&gt;=</span> <span class="dv">55</span> <span class="sc">&amp;</span> age <span class="sc">&lt;</span> <span class="dv">65</span> <span class="sc">~</span> <span class="dv">6</span>,    <span class="co"># 55-64</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>      age <span class="sc">&gt;=</span> <span class="dv">65</span> <span class="sc">~</span> <span class="dv">7</span>),</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># factors</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">slum_id      =</span> <span class="fu">as.factor</span>(slum_id),</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">joint_family =</span> <span class="fu">as.integer</span>(joint_family <span class="sc">==</span> <span class="dv">1</span>),</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">fil_alive    =</span> <span class="fu">as.integer</span>(fil_alive <span class="sc">==</span> <span class="dv">1</span>),</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">mil_alive    =</span> <span class="fu">as.integer</span>(mil_alive <span class="sc">==</span> <span class="dv">1</span>))</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>W_SLUMS <span class="ot">&lt;-</span> W_SLUMS <span class="sc">%&gt;%</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">edu_cat =</span> <span class="fu">case_when</span>(</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>      education <span class="sc">==</span> <span class="dv">0</span>                    <span class="sc">~</span> <span class="dv">1</span>,   <span class="co"># Illiterate</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>      education <span class="sc">&gt;=</span> <span class="dv">1</span>  <span class="sc">&amp;</span> education <span class="sc">&lt;=</span> <span class="dv">5</span>  <span class="sc">~</span> <span class="dv">2</span>,   <span class="co"># Primary</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>      education <span class="sc">&gt;=</span> <span class="dv">6</span>  <span class="sc">&amp;</span> education <span class="sc">&lt;=</span> <span class="dv">8</span>  <span class="sc">~</span> <span class="dv">3</span>,   <span class="co"># Middle</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>      education <span class="sc">&gt;=</span> <span class="dv">9</span>  <span class="sc">&amp;</span> education <span class="sc">&lt;=</span> <span class="dv">10</span> <span class="sc">~</span> <span class="dv">4</span>,   <span class="co"># Secondary</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>      education <span class="sc">&gt;=</span> <span class="dv">11</span> <span class="sc">&amp;</span> education <span class="sc">&lt;=</span> <span class="dv">12</span> <span class="sc">~</span> <span class="dv">5</span>,   <span class="co"># Higher Secondary</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>      education <span class="sc">&gt;=</span> <span class="dv">13</span> <span class="sc">&amp;</span> education <span class="sc">&lt;=</span> <span class="dv">16</span> <span class="sc">~</span> <span class="dv">6</span> ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Widowed or separated indicator, age groups and education categories.</p>
 </section>
 <section id="dummy-variables" class="level2">
 <h2 class="anchored" data-anchor-id="dummy-variables">Dummy variables</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ── CREATE DUMMIES ────────────────────────────────────────────────────────────</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>W_SLUMS <span class="ot">&lt;-</span> W_SLUMS <span class="sc">%&gt;%</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># education dummies</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">edu_illiterate   =</span> <span class="fu">as.integer</span>(edu_cat <span class="sc">==</span> <span class="dv">1</span>),</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">edu_primary      =</span> <span class="fu">as.integer</span>(edu_cat <span class="sc">==</span> <span class="dv">2</span>),</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">edu_middle       =</span> <span class="fu">as.integer</span>(edu_cat <span class="sc">==</span> <span class="dv">3</span>),</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">edu_secondary    =</span> <span class="fu">as.integer</span>(edu_cat <span class="sc">==</span> <span class="dv">4</span>),</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">edu_higher_sec   =</span> <span class="fu">as.integer</span>(edu_cat <span class="sc">==</span> <span class="dv">5</span>),</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">edu_graduate     =</span> <span class="fu">as.integer</span>(edu_cat <span class="sc">==</span> <span class="dv">6</span>),</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># age group dummies</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_below_18     =</span> <span class="fu">as.integer</span>(age_group <span class="sc">==</span> <span class="dv">1</span>),</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_18_24        =</span> <span class="fu">as.integer</span>(age_group <span class="sc">==</span> <span class="dv">2</span>),</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_25_34        =</span> <span class="fu">as.integer</span>(age_group <span class="sc">==</span> <span class="dv">3</span>),</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_35_44        =</span> <span class="fu">as.integer</span>(age_group <span class="sc">==</span> <span class="dv">4</span>),</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_45_54        =</span> <span class="fu">as.integer</span>(age_group <span class="sc">==</span> <span class="dv">5</span>),</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_55_64        =</span> <span class="fu">as.integer</span>(age_group <span class="sc">==</span> <span class="dv">6</span>),</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_65plus           =</span> <span class="fu">as.integer</span>(age_group <span class="sc">==</span> <span class="dv">7</span>)</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>W_SLUMS <span class="ot">&lt;-</span> W_SLUMS <span class="sc">%&gt;%</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># education dummies</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">edu_illiterate   =</span> <span class="fu">as.integer</span>(edu_cat <span class="sc">==</span> <span class="dv">1</span>),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">edu_primary      =</span> <span class="fu">as.integer</span>(edu_cat <span class="sc">==</span> <span class="dv">2</span>),</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">edu_middle       =</span> <span class="fu">as.integer</span>(edu_cat <span class="sc">==</span> <span class="dv">3</span>),</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">edu_secondary    =</span> <span class="fu">as.integer</span>(edu_cat <span class="sc">==</span> <span class="dv">4</span>),</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">edu_higher_sec   =</span> <span class="fu">as.integer</span>(edu_cat <span class="sc">==</span> <span class="dv">5</span>),</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">edu_graduate     =</span> <span class="fu">as.integer</span>(edu_cat <span class="sc">==</span> <span class="dv">6</span>),</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># age group dummies</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_below_18     =</span> <span class="fu">as.integer</span>(age_group <span class="sc">==</span> <span class="dv">1</span>),</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_18_24        =</span> <span class="fu">as.integer</span>(age_group <span class="sc">==</span> <span class="dv">2</span>),</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_25_34        =</span> <span class="fu">as.integer</span>(age_group <span class="sc">==</span> <span class="dv">3</span>),</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_35_44        =</span> <span class="fu">as.integer</span>(age_group <span class="sc">==</span> <span class="dv">4</span>),</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_45_54        =</span> <span class="fu">as.integer</span>(age_group <span class="sc">==</span> <span class="dv">5</span>),</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_55_64        =</span> <span class="fu">as.integer</span>(age_group <span class="sc">==</span> <span class="dv">6</span>),</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_65plus           =</span> <span class="fu">as.integer</span>(age_group <span class="sc">==</span> <span class="dv">7</span>)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>One 0/1 variable for each education and age category.</p>
 </section>
@@ -531,18 +525,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="importing-and-merging">Importing and merging</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>W_SLUMS <span class="ot">&lt;-</span> rio<span class="sc">::</span><span class="fu">import</span>(<span class="st">"../data/ddd3/SLUMS/W_SLUMS.dta"</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># data merging</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. 1:1:1 merge (merge by a unique identifier)</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#new_data&lt;- merge(data1, data2, by = c("identifiers"))</span></span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co"># data merging</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. 1:1:1 merge (merge by a unique identifier)</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co">#new_data&lt;- merge(data1, data2, by = c("identifiers"))</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. m:1 merge </span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co"># new_data&lt;- merge(data1, data2 by = c("identifiers"), all.x = TRUE)  : all.x = TRUE means that all rows from data1 will be kept, and only matching rows from data2 will be included.</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co"># in this case we need to at place of data1  we need to keep many rows and at place of data2 we need to keep one row.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. m:1 merge </span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co"># new_data&lt;- merge(data1, data2 by = c("identifiers"), all.x = TRUE)  : all.x = TRUE means that all rows from data1 will be kept, and only matching rows from data2 will be included.</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co"># in this case we need to at place of data1  we need to keep many rows and at place of data2 we need to keep one row.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Imports the women’s data. The merge notes explain a one-to-one and a many-to-one merge.</p>
 </section>
@@ -570,81 +559,79 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="household-data">Household data</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. HH_SLUMS</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>HH_SLUMS <span class="ot">&lt;-</span> HH_SLUMS <span class="sc">%&gt;%</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">hh_index          =</span> <span class="st">`</span><span class="at">_index</span><span class="st">`</span>,</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_interview    =</span> Date_of_interview,</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">team_id           =</span> Team_ID,</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">slum_id           =</span> Slum_ID,</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">household_id      =</span> Household_ID,</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">hh_head_name      =</span> Name_of_the_household_head,</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">religion          =</span> Religion,</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">caste             =</span> Caste,</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">residence         =</span> Residence,</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">house_type        =</span> House_type,</span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_rooms           =</span> Number_of_rooms,</span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">rain_leak         =</span> Rain_leak,</span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">hot_summer        =</span> Hot_summer,</span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">ownership         =</span> Ownership,</span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">electricity       =</span> Electricity,</span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">water_supply      =</span> Water_supply,</span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">toilet_facility   =</span> Toilet_facility,</span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">cooking_fuel      =</span> Cooking_fuel,</span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">ration_card       =</span> Ration_card,</span>
-<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">ration_card_type  =</span> Ration_card_type,</span>
-<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">land              =</span> Land,</span>
-<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">tv                =</span> <span class="st">`</span><span class="at">group_dd5nq69/A1</span><span class="st">`</span>,</span>
-<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">fan               =</span> <span class="st">`</span><span class="at">group_dd5nq69/A2</span><span class="st">`</span>,</span>
-<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">cooler            =</span> <span class="st">`</span><span class="at">group_dd5nq69/A3</span><span class="st">`</span>,</span>
-<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">refrigerator      =</span> <span class="st">`</span><span class="at">group_dd5nq69/A4</span><span class="st">`</span>,</span>
-<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">washing_machine   =</span> <span class="st">`</span><span class="at">group_dd5nq69/A5</span><span class="st">`</span>,</span>
-<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">motorcycle        =</span> <span class="st">`</span><span class="at">group_dd5nq69/A6</span><span class="st">`</span>,</span>
-<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">bicycle           =</span> <span class="st">`</span><span class="at">group_dd5nq69/A7</span><span class="st">`</span>,</span>
-<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">auto_car          =</span> <span class="st">`</span><span class="at">group_dd5nq69/A8</span><span class="st">`</span>,</span>
-<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">smartphone        =</span> <span class="st">`</span><span class="at">group_dd5nq69/A9</span><span class="st">`</span>,</span>
-<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">computer          =</span> <span class="st">`</span><span class="at">group_dd5nq69/A10</span><span class="st">`</span>,</span>
-<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">sewing_machine    =</span> <span class="st">`</span><span class="at">group_dd5nq69/A11</span><span class="st">`</span>,</span>
-<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">livestock         =</span> <span class="st">`</span><span class="at">group_dd5nq69/A12</span><span class="st">`</span>,</span>
-<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">income_source     =</span> Income_Source,</span>
-<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">food_exp          =</span> Food_expenditure,</span>
-<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">non_food_exp      =</span> Non_food_expenditure,</span>
-<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">income            =</span> Income,</span>
-<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">migration         =</span> Migration,</span>
-<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">loan              =</span> Loan,</span>
-<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">loan_purpose      =</span> Loan_purpose,</span>
-<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">loan_source       =</span> Loan_Source,</span>
-<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">loan_amount       =</span> Loan_Amount,</span>
-<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">awas_yojna        =</span> <span class="st">`</span><span class="at">group_uz6ik40/Awas_Yojna</span><span class="st">`</span>,</span>
-<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">ujjwala           =</span> <span class="st">`</span><span class="at">group_uz6ik40/Ujjwala_Yojana</span><span class="st">`</span>,</span>
-<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">pds               =</span> <span class="st">`</span><span class="at">group_uz6ik40/PDS</span><span class="st">`</span>,</span>
-<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">ayushman          =</span> <span class="st">`</span><span class="at">group_uz6ik40/Ayushman_Bharat</span><span class="st">`</span>,</span>
-<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">DAY               =</span> <span class="st">`</span><span class="at">group_uz6ik40/Deendayal_Antyodaya_Yojana</span><span class="st">`</span>,</span>
-<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>    <span class="at">pm_svanidhi       =</span> <span class="st">`</span><span class="at">group_uz6ik40/PM_Street_Vendor_Loan</span><span class="st">`</span>,</span>
-<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a>    <span class="at">pension           =</span> <span class="st">`</span><span class="at">group_uz6ik40/Pension</span><span class="st">`</span>,</span>
-<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a>    <span class="at">swachh_bharat     =</span> <span class="st">`</span><span class="at">group_uz6ik40/Swachh_Bharat_Mission</span><span class="st">`</span>,</span>
-<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a>    <span class="at">ladli_behna       =</span> <span class="st">`</span><span class="at">group_uz6ik40/Ladli_Behna_Yojana</span><span class="st">`</span>,</span>
-<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_members     =</span> Total_members,</span>
-<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a>    <span class="at">rain_leak_yes     =</span> <span class="st">`</span><span class="at">Rain_leak/1</span><span class="st">`</span>,</span>
-<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a>    <span class="at">rain_leak_no      =</span> <span class="st">`</span><span class="at">Rain_leak/0</span><span class="st">`</span>,</span>
-<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a>    <span class="at">hot_summer_yes    =</span> <span class="st">`</span><span class="at">Hot_summer/1</span><span class="st">`</span>,</span>
-<span id="cb9-60"><a href="#cb9-60" aria-hidden="true" tabindex="-1"></a>    <span class="at">hot_summer_no     =</span> <span class="st">`</span><span class="at">Hot_summer/0</span><span class="st">`</span>,</span>
-<span id="cb9-61"><a href="#cb9-61" aria-hidden="true" tabindex="-1"></a>    <span class="at">ownership_own     =</span> <span class="st">`</span><span class="at">Ownership/1</span><span class="st">`</span>,</span>
-<span id="cb9-62"><a href="#cb9-62" aria-hidden="true" tabindex="-1"></a>    <span class="at">ownership_rent    =</span> <span class="st">`</span><span class="at">Ownership/2</span><span class="st">`</span>,</span>
-<span id="cb9-63"><a href="#cb9-63" aria-hidden="true" tabindex="-1"></a>    <span class="at">ownership_informal =</span> <span class="st">`</span><span class="at">Ownership/3</span><span class="st">`</span>,</span>
-<span id="cb9-64"><a href="#cb9-64" aria-hidden="true" tabindex="-1"></a>    <span class="at">ownership_other   =</span> <span class="st">`</span><span class="at">Ownership/4</span><span class="st">`</span>,</span>
-<span id="cb9-65"><a href="#cb9-65" aria-hidden="true" tabindex="-1"></a>    <span class="at">cooking_lpg       =</span> <span class="st">`</span><span class="at">Cooking_fuel/1</span><span class="st">`</span>,</span>
-<span id="cb9-66"><a href="#cb9-66" aria-hidden="true" tabindex="-1"></a>    <span class="at">cooking_elec      =</span> <span class="st">`</span><span class="at">Cooking_fuel/2</span><span class="st">`</span>,</span>
-<span id="cb9-67"><a href="#cb9-67" aria-hidden="true" tabindex="-1"></a>    <span class="at">cooking_kerosene  =</span> <span class="st">`</span><span class="at">Cooking_fuel/3</span><span class="st">`</span>,</span>
-<span id="cb9-68"><a href="#cb9-68" aria-hidden="true" tabindex="-1"></a>    <span class="at">cooking_firewood  =</span> <span class="st">`</span><span class="at">Cooking_fuel/4</span><span class="st">`</span>,</span>
-<span id="cb9-69"><a href="#cb9-69" aria-hidden="true" tabindex="-1"></a>    <span class="at">cooking_other     =</span> <span class="st">`</span><span class="at">Cooking_fuel/5</span><span class="st">`</span>,</span>
-<span id="cb9-70"><a href="#cb9-70" aria-hidden="true" tabindex="-1"></a>    <span class="at">loan_source_bank  =</span> <span class="st">`</span><span class="at">Loan_Source/1</span><span class="st">`</span>,</span>
-<span id="cb9-71"><a href="#cb9-71" aria-hidden="true" tabindex="-1"></a>    <span class="at">loan_source_ml    =</span> <span class="st">`</span><span class="at">Loan_Source/2</span><span class="st">`</span>,</span>
-<span id="cb9-72"><a href="#cb9-72" aria-hidden="true" tabindex="-1"></a>    <span class="at">loan_source_rel   =</span> <span class="st">`</span><span class="at">Loan_Source/3</span><span class="st">`</span>,</span>
-<span id="cb9-73"><a href="#cb9-73" aria-hidden="true" tabindex="-1"></a>    <span class="at">loan_source_shg   =</span> <span class="st">`</span><span class="at">Loan_Source/4</span><span class="st">`</span>,</span>
-<span id="cb9-74"><a href="#cb9-74" aria-hidden="true" tabindex="-1"></a>    <span class="at">loan_source_other =</span> <span class="st">`</span><span class="at">Loan_Source/5</span><span class="st">`</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>HH_SLUMS <span class="ot">&lt;-</span> HH_SLUMS <span class="sc">%&gt;%</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">hh_index          =</span> <span class="st">`</span><span class="at">_index</span><span class="st">`</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">date_interview    =</span> Date_of_interview,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">team_id           =</span> Team_ID,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">slum_id           =</span> Slum_ID,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">household_id      =</span> Household_ID,</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">hh_head_name      =</span> Name_of_the_household_head,</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">religion          =</span> Religion,</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">caste             =</span> Caste,</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">residence         =</span> Residence,</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">house_type        =</span> House_type,</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_rooms           =</span> Number_of_rooms,</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">rain_leak         =</span> Rain_leak,</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">hot_summer        =</span> Hot_summer,</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">ownership         =</span> Ownership,</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">electricity       =</span> Electricity,</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">water_supply      =</span> Water_supply,</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">toilet_facility   =</span> Toilet_facility,</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">cooking_fuel      =</span> Cooking_fuel,</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">ration_card       =</span> Ration_card,</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">ration_card_type  =</span> Ration_card_type,</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">land              =</span> Land,</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">tv                =</span> <span class="st">`</span><span class="at">group_dd5nq69/A1</span><span class="st">`</span>,</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">fan               =</span> <span class="st">`</span><span class="at">group_dd5nq69/A2</span><span class="st">`</span>,</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">cooler            =</span> <span class="st">`</span><span class="at">group_dd5nq69/A3</span><span class="st">`</span>,</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">refrigerator      =</span> <span class="st">`</span><span class="at">group_dd5nq69/A4</span><span class="st">`</span>,</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">washing_machine   =</span> <span class="st">`</span><span class="at">group_dd5nq69/A5</span><span class="st">`</span>,</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">motorcycle        =</span> <span class="st">`</span><span class="at">group_dd5nq69/A6</span><span class="st">`</span>,</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">bicycle           =</span> <span class="st">`</span><span class="at">group_dd5nq69/A7</span><span class="st">`</span>,</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">auto_car          =</span> <span class="st">`</span><span class="at">group_dd5nq69/A8</span><span class="st">`</span>,</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">smartphone        =</span> <span class="st">`</span><span class="at">group_dd5nq69/A9</span><span class="st">`</span>,</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">computer          =</span> <span class="st">`</span><span class="at">group_dd5nq69/A10</span><span class="st">`</span>,</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">sewing_machine    =</span> <span class="st">`</span><span class="at">group_dd5nq69/A11</span><span class="st">`</span>,</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">livestock         =</span> <span class="st">`</span><span class="at">group_dd5nq69/A12</span><span class="st">`</span>,</span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">income_source     =</span> Income_Source,</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">food_exp          =</span> Food_expenditure,</span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">non_food_exp      =</span> Non_food_expenditure,</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">income            =</span> Income,</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">migration         =</span> Migration,</span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">loan              =</span> Loan,</span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">loan_purpose      =</span> Loan_purpose,</span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">loan_source       =</span> Loan_Source,</span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">loan_amount       =</span> Loan_Amount,</span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">awas_yojna        =</span> <span class="st">`</span><span class="at">group_uz6ik40/Awas_Yojna</span><span class="st">`</span>,</span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">ujjwala           =</span> <span class="st">`</span><span class="at">group_uz6ik40/Ujjwala_Yojana</span><span class="st">`</span>,</span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">pds               =</span> <span class="st">`</span><span class="at">group_uz6ik40/PDS</span><span class="st">`</span>,</span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">ayushman          =</span> <span class="st">`</span><span class="at">group_uz6ik40/Ayushman_Bharat</span><span class="st">`</span>,</span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">DAY               =</span> <span class="st">`</span><span class="at">group_uz6ik40/Deendayal_Antyodaya_Yojana</span><span class="st">`</span>,</span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">pm_svanidhi       =</span> <span class="st">`</span><span class="at">group_uz6ik40/PM_Street_Vendor_Loan</span><span class="st">`</span>,</span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>    <span class="at">pension           =</span> <span class="st">`</span><span class="at">group_uz6ik40/Pension</span><span class="st">`</span>,</span>
+<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a>    <span class="at">swachh_bharat     =</span> <span class="st">`</span><span class="at">group_uz6ik40/Swachh_Bharat_Mission</span><span class="st">`</span>,</span>
+<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a>    <span class="at">ladli_behna       =</span> <span class="st">`</span><span class="at">group_uz6ik40/Ladli_Behna_Yojana</span><span class="st">`</span>,</span>
+<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_members     =</span> Total_members,</span>
+<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a>    <span class="at">rain_leak_yes     =</span> <span class="st">`</span><span class="at">Rain_leak/1</span><span class="st">`</span>,</span>
+<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a>    <span class="at">rain_leak_no      =</span> <span class="st">`</span><span class="at">Rain_leak/0</span><span class="st">`</span>,</span>
+<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a>    <span class="at">hot_summer_yes    =</span> <span class="st">`</span><span class="at">Hot_summer/1</span><span class="st">`</span>,</span>
+<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a>    <span class="at">hot_summer_no     =</span> <span class="st">`</span><span class="at">Hot_summer/0</span><span class="st">`</span>,</span>
+<span id="cb9-60"><a href="#cb9-60" aria-hidden="true" tabindex="-1"></a>    <span class="at">ownership_own     =</span> <span class="st">`</span><span class="at">Ownership/1</span><span class="st">`</span>,</span>
+<span id="cb9-61"><a href="#cb9-61" aria-hidden="true" tabindex="-1"></a>    <span class="at">ownership_rent    =</span> <span class="st">`</span><span class="at">Ownership/2</span><span class="st">`</span>,</span>
+<span id="cb9-62"><a href="#cb9-62" aria-hidden="true" tabindex="-1"></a>    <span class="at">ownership_informal =</span> <span class="st">`</span><span class="at">Ownership/3</span><span class="st">`</span>,</span>
+<span id="cb9-63"><a href="#cb9-63" aria-hidden="true" tabindex="-1"></a>    <span class="at">ownership_other   =</span> <span class="st">`</span><span class="at">Ownership/4</span><span class="st">`</span>,</span>
+<span id="cb9-64"><a href="#cb9-64" aria-hidden="true" tabindex="-1"></a>    <span class="at">cooking_lpg       =</span> <span class="st">`</span><span class="at">Cooking_fuel/1</span><span class="st">`</span>,</span>
+<span id="cb9-65"><a href="#cb9-65" aria-hidden="true" tabindex="-1"></a>    <span class="at">cooking_elec      =</span> <span class="st">`</span><span class="at">Cooking_fuel/2</span><span class="st">`</span>,</span>
+<span id="cb9-66"><a href="#cb9-66" aria-hidden="true" tabindex="-1"></a>    <span class="at">cooking_kerosene  =</span> <span class="st">`</span><span class="at">Cooking_fuel/3</span><span class="st">`</span>,</span>
+<span id="cb9-67"><a href="#cb9-67" aria-hidden="true" tabindex="-1"></a>    <span class="at">cooking_firewood  =</span> <span class="st">`</span><span class="at">Cooking_fuel/4</span><span class="st">`</span>,</span>
+<span id="cb9-68"><a href="#cb9-68" aria-hidden="true" tabindex="-1"></a>    <span class="at">cooking_other     =</span> <span class="st">`</span><span class="at">Cooking_fuel/5</span><span class="st">`</span>,</span>
+<span id="cb9-69"><a href="#cb9-69" aria-hidden="true" tabindex="-1"></a>    <span class="at">loan_source_bank  =</span> <span class="st">`</span><span class="at">Loan_Source/1</span><span class="st">`</span>,</span>
+<span id="cb9-70"><a href="#cb9-70" aria-hidden="true" tabindex="-1"></a>    <span class="at">loan_source_ml    =</span> <span class="st">`</span><span class="at">Loan_Source/2</span><span class="st">`</span>,</span>
+<span id="cb9-71"><a href="#cb9-71" aria-hidden="true" tabindex="-1"></a>    <span class="at">loan_source_rel   =</span> <span class="st">`</span><span class="at">Loan_Source/3</span><span class="st">`</span>,</span>
+<span id="cb9-72"><a href="#cb9-72" aria-hidden="true" tabindex="-1"></a>    <span class="at">loan_source_shg   =</span> <span class="st">`</span><span class="at">Loan_Source/4</span><span class="st">`</span>,</span>
+<span id="cb9-73"><a href="#cb9-73" aria-hidden="true" tabindex="-1"></a>    <span class="at">loan_source_other =</span> <span class="st">`</span><span class="at">Loan_Source/5</span><span class="st">`</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Renames the household variables.</p>
 
 
 </section>

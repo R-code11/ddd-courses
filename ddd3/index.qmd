@@ -6,12 +6,16 @@ format:
     toc: false
 ---
 
-Field work in urban slums, followed by data work to understand what shapes women's employment.
+Fieldwork in urban slums, followed by data analysis to understand the factors shaping women's employment.
+
+I am not sharing the data cleaning process, graphs, or datasets here because the university has not granted permission to share the primary data collected from urban slums in Bhopal and nearby villages. This data is intended strictly for educational and university-related purposes and cannot be shared with external individuals or organisations.
+
+You can view the data-cleaning process to understand how the data was prepared, but I cannot share the actual graphs, results, or datasets because I do not have permission from the university to disclose them.
 
 | Material | Open |
 |:---|:---|
 | Data cleaning | [Cleaning the survey data](data_clean.qmd) |
-| Presentation | [View slides](women_employment.html) · [Print or save as PDF](women_employment.html?print-pdf) |
+| Presentation | [View slides](women_employment.html) |
 
 : {tbl-colwidths="[30,70]"}
 
